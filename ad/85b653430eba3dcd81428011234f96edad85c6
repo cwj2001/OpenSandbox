@@ -1,0 +1,33 @@
+components/egress/tests/test_signer_ca.py
+  s_8d8e31f54a2d82::t_740cb430d5c269 1-16,18-38,53-65,67-77,79,81-84,87-90
+  s_8d8e31f54a2d82::t_ac8144c8408482 17,39-52,66,78,80,85-86
+components/egress/pkg/mitmproxy/signer_ca.go
+  s_8d8e31f54a2d82::t_8b6e5113a61925 1-102
+components/egress/mitmscripts/signer_ca.py
+  s_8d8e31f54a2d82::t_dba504b3c547e6 1-49
+components/egress/pkg/mitmproxy/cacert_export_test.go
+  s_8d8e31f54a2d82::t_71ea05e0af3a94 355-367,369-370,372-377,440
+  s_8d8e31f54a2d82::t_bbf6da2792df7a 84,89,105,119,130,160,178-179,183,209,215,226,256,302,310,312,335,348,368,371,378-439
+components/egress/pkg/mitmproxy/cacert_source.go
+  s_8d8e31f54a2d82::t_2599dbeec672d0 1-201
+components/egress/mitmproxy_ca_binding_test.go
+  s_8d8e31f54a2d82::t_495442425ab651 1-62
+components/egress/pkg/mitmproxy/signer_ca_test.go
+  s_8d8e31f54a2d82::t_cd54083039b890 1-106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ad85b653430eba3dcd81428011234f96edad85c6",
+  "prompts": {},
+  "sessions": {
+    "s_8d8e31f54a2d82": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a1fe7b-5dac-7765-b12c-d765d12f8fb9",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
