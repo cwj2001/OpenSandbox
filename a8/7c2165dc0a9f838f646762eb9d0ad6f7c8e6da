@@ -1,0 +1,26 @@
+components/egress/pkg/mitmproxy/cacert_export.go
+  s_8d8e31f54a2d82::t_45ea3e0e1ae6cb 19,205-206,216-288,290-291
+  s_8d8e31f54a2d82::t_54733a1f8a80bd 21,23,104,108,111-114,116,121,128-132,136,139-140,146-149,151-152,154-167,171,173-174,176-177,179-198
+components/egress/pkg/mitmproxy/cacert_bundle_test.go
+  s_8d8e31f54a2d82::t_e820ed8fc3c9a5 1-72
+components/egress/pkg/mitmproxy/signer_ca_test.go
+  s_8d8e31f54a2d82::t_0d6081880f6029 19
+components/egress/pkg/mitmproxy/cacert_trust_test.go
+  s_8d8e31f54a2d82::t_ee3cb9f25bf1e5 1-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a87c2165dc0a9f838f646762eb9d0ad6f7c8e6da",
+  "prompts": {},
+  "sessions": {
+    "s_8d8e31f54a2d82": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a1fe7b-5dac-7765-b12c-d765d12f8fb9",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
