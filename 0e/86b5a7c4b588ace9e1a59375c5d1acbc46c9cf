@@ -1,0 +1,17 @@
+server/opensandbox_server/services/templates/template_service.py
+  h_80542e13e8372a 20,58-91,364-380,525-535
+  h_80542e13e8372a 92-93,381-382,393,536-551
+server/tests/test_templates.py
+  h_80542e13e8372a 39,289-413
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0e86b5a7c4b588ace9e1a59375c5d1acbc46c9cf",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
