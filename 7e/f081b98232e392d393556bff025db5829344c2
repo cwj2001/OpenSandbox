@@ -1,0 +1,17 @@
+oseps/0007-fast-sandbox-runtime-support.md
+  h_80542e13e8372a 37,83-84,482-493
+  h_80542e13e8372a 7
+oseps/README.md
+  h_80542e13e8372a 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7ef081b98232e392d393556bff025db5829344c2",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
