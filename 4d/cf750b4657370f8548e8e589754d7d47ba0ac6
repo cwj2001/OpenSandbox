@@ -1,0 +1,34 @@
+components/egress/drop_telemetry.go
+  h_80542e13e8372a 56,72-74
+components/egress/drop_telemetry_test.go
+  h_80542e13e8372a 19,22-24,29-32,64,72,164-244
+components/egress/pkg/droptelemetry/kernel_linux_test.go
+  h_80542e13e8372a 160
+components/egress/pkg/droptelemetry/nflog_linux.go
+  h_80542e13e8372a 48,51-52,55-57,59,72-74
+components/egress/pkg/droptelemetry/packet.go
+  h_80542e13e8372a 20,24-47,122
+components/egress/pkg/droptelemetry/packet_test.go
+  h_80542e13e8372a 44,50,81-82,89,104-134
+components/egress/pkg/telemetry/drop.go
+  h_80542e13e8372a 28,45-48,73-77,105-113
+components/egress/pkg/telemetry/drop_test.go
+  h_80542e13e8372a 46-47,54,104-109
+components/internal/logger/unsampled_test.go
+  h_80542e13e8372a 1-120
+components/internal/logger/zap.go
+  h_80542e13e8372a 142-147,157-158,163,222-275,277-279,307-311,316-320
+docs/guides/egress-drop-telemetry.md
+  h_80542e13e8372a 57-58,63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4dcf750b4657370f8548e8e589754d7d47ba0ac6",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
