@@ -1,0 +1,23 @@
+components/execd/pkg/workspace/init_linux.go
+  h_80542e13e8372a 1-1107
+  h_80542e13e8372a 1108-1152
+components/execd/pkg/workspace/init_other.go
+  h_80542e13e8372a 1-24
+components/execd/main.go
+  h_80542e13e8372a 43,82-83
+  h_80542e13e8372a 84-87
+components/execd/pkg/workspace/workspace_linux_test.go
+  h_80542e13e8372a 1-474
+  h_80542e13e8372a 475-477
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5c8db9a2bc7376a9cd7abf97c982e97d014fa73d",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
