@@ -46,6 +46,7 @@ components/egress/pkg/nftables/scoped_leases.go
   s_bd1695d1bce4ad::t_b6994bc611fc0b 268,274
   s_bd1695d1bce4ad::t_f962eceb1b5a2e 71-72
   s_bd1695d1bce4ad::t_4fd63eb47cbe70 80-103,106,120-140,143,147-154,156-166,168-178,239-240,247,301-320,331-333,335-338,340-424,426-450,453-459,461-464,468-503
+  s_bd1695d1bce4ad::t_ff69c4b21d6cc6 155,167,451-452
 components/egress/pkg/nftables/withdrawal_echo_linux_test.go
   h_80542e13e8372a 30,42-54,97-99,101-102,105,114
   s_bd1695d1bce4ad::t_149cdb6d817e8e 57-74,81-85,89
@@ -55,6 +56,7 @@ components/egress/pkg/nftables/connection_tracker.go
   s_bd1695d1bce4ad::t_80b3d4ad229d8d 225-228
   s_bd1695d1bce4ad::t_c30a1bc9b518da 88,135-136,140-141,159,162,259
   s_bd1695d1bce4ad::t_d91def6c1d5821 22,32-36,53-57,81,86,90-118,122,137-139,142-144,153-158,160-161,163-171,174-177,180-194,204-209,281-284,329-331
+  s_bd1695d1bce4ad::t_91120c201c1f39 172-173,178-179,262,268-277
 docs/architecture/network/egress.md
   h_80542e13e8372a 18,42,44
   s_bd1695d1bce4ad::t_647fbbe536c412 43
@@ -64,6 +66,7 @@ components/egress/pkg/nftables/dynamic.go
   h_80542e13e8372a 170-171,365-366
   s_bd1695d1bce4ad::t_c68940c1fc80e6 175-184,190-192,197-199,403-404,407-408,414,432-433
   s_bd1695d1bce4ad::t_16ddc9bac4885d 56-60,136,155,206-217,419,421-425,434-435
+  s_bd1695d1bce4ad::t_939f476d9eefb5 20,126,185-189,409-413
 .github/workflows/egress-test.yml
   s_bd1695d1bce4ad::t_783993736a05f8 107,109
   s_bd1695d1bce4ad::t_c7fff5db3559e3 108
@@ -92,11 +95,13 @@ components/egress/pkg/nftables/scoped_leases_linux_test.go
   s_bd1695d1bce4ad::t_639cbfba846df3 591-628,631,633-638,677
   s_bd1695d1bce4ad::t_df44b9d66ed7f4 17,56-74,76,110-121,131-148,188-219,320-324,327-329,331-339,523-590,678-703
   s_9a20989a1e9a59::t_0cc3ad2f11d772 704
+  s_bd1695d1bce4ad::t_6830f96020edb8 629-630,632,639-676
 components/egress/pkg/droptelemetry/runtime.go
   h_80542e13e8372a 287
 components/egress/pkg/nftables/connections_linux_test.go
   s_bd1695d1bce4ad::t_9349d02b7d4a79 212,256,290,318
   s_bd1695d1bce4ad::t_39d76da62242f7 21,31,121-211,213-255,257-289,291-292,294-317,319-324
+  s_bd1695d1bce4ad::t_58076352a904ae 293
 components/egress/pkg/nftables/connections_other.go
   s_bd1695d1bce4ad::t_235a2ccb3b5dff 34-35
   s_9a20989a1e9a59::t_07019ad28180b9 21,33,36
