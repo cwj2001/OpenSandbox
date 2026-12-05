@@ -232,6 +232,10 @@ export default withMermaid(defineConfig({
               text: "Fast Sandbox System Authentication",
               link: "/guides/fast-sandbox-system-auth",
             },
+            {
+              text: "Fast Sandbox Workspace Volumes",
+              link: "/guides/fast-sandbox-workspace-volumes",
+            },
             { text: "Secure Container", link: "/guides/secure-container" },
             {
               text: "Sandbox Network Security",

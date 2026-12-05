@@ -1,0 +1,203 @@
+# Example: opt-in Firecracker SandboxPool with PVC subdirectory workspace volumes.
+#
+# Apply separately from the fast-sandbox Helm chart inside the resourceNamespace
+# of a dedicated, authenticated strict Actions v2 domain
+# (`actionsApiVersion: sandbox.fast.io/actions/v2`). Never flip a live v1 domain.
+# Restrict Pool/Pod mutation, `pods/exec`, `pods/portforward`, and `pods/attach`
+# to trusted operators: `workspace-publisher` runs privileged and `pods/portforward`
+# or co-located sidecars can reach Pod loopback (`127.0.0.1:18082`).
+# Replace `workspace-v2-local` tags with operator-built or released images.
+apiVersion: sandbox.fast.io/v1alpha2
+kind: SandboxPool
+metadata:
+  name: workspace-firecracker
+  namespace: opensandbox-dataplane
+spec:
+  runtime: firecracker
+  capacity:
+    poolMin: 1
+    poolMax: 1
+    bufferMin: 0
+    bufferMax: 0
+  maxSandboxesPerPod: 4
+  sandboxResources:
+    cpu: "1"
+    memory: 512Mi
+    pids: 128
+  infraComponents:
+    - name: egress
+      delivery: host-process
+      process:
+        command: [/bin/egress]
+        healthCheck:
+          tcpConnect: {}
+          timeoutSeconds: 10
+      endpoint:
+        protocol: HTTP
+        port: 18080
+  actionHandlers:
+    - name: egress
+      targetHTTPPort: 18080
+      hooks: [sandbox.runtime-ready, sandbox.data-plane-ready]
+    - name: workspace
+      targetHTTPPort: 18082
+      hooks: [sandbox.runtime-ready]
+  fastletTemplate:
+    metadata:
+      labels:
+        opensandbox.io/pool-purpose: workspaces
+      annotations:
+        # Allowed PVC sources matching the `/pvc/<claim>` mounts below. To scope
+        # a claim to an existing subtree, set `"subPath":"team-a"` here AND
+        # `subPath: team-a` on the publisher volumeMount (requests are relative to it).
+        storage.opensandbox.io/sources: '[{"claim":"project-store","readOnly":false}]'
+    spec:
+      hostNetwork: false
+      hostPID: false
+      shareProcessNamespace: false
+      nodeSelector:
+        fast-sandbox.io/firecracker-node: "true"
+      containers:
+        - name: fastlet
+          image: opensandbox/fsb-fastlet:workspace-v2-local
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: FAST_SANDBOX_RUNTIME_AGENT_SOCKET
+              value: /run/fast-sandbox/firecracker/runtime.sock
+          volumeMounts:
+            - name: agent-socket
+              mountPath: /run/fast-sandbox/firecracker
+        - name: egress
+          image: opensandbox/egress:release-1.3.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: OPENSANDBOX_EGRESS_PROFILE
+              value: fast-sandbox
+            - name: OPENSANDBOX_EGRESS_ACTIONS_API_VERSION
+              value: sandbox.fast.io/actions/v2
+            - name: OPENSANDBOX_EGRESS_MODE
+              value: dns+nft
+            # Explicit `all` mode is required in a strict Actions v2 domain:
+            # first-stage `credential-bound` guarantees cover Actions v1 only.
+            - name: OPENSANDBOX_EGRESS_FSB_INTERCEPTION_MODE
+              value: all
+            - name: OPENSANDBOX_EGRESS_POLICY_DIR
+              value: /var/lib/opensandbox-egress/policy
+            - name: OPENSANDBOX_EGRESS_VAULT_DIR
+              value: /var/lib/opensandbox-egress/vault
+            - name: OPENSANDBOX_EGRESS_MITMPROXY_TRANSPARENT
+              value: "true"
+            - name: OPENSANDBOX_EGRESS_MITM_CA_SEED_DIR
+              value: /var/egress/mitm-ca-seed
+          volumeMounts:
+            - name: egress-vault
+              mountPath: /var/lib/opensandbox-egress
+            - name: firecracker-state
+              mountPath: /var/lib/fast-sandbox/firecracker
+            - name: mitm-ca-seed
+              mountPath: /var/egress/mitm-ca-seed
+              readOnly: true
+          securityContext:
+            capabilities:
+              add: [NET_ADMIN, NET_RAW]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+        - name: workspace-publisher
+          image: opensandbox/workspace-publisher:workspace-v2-local
+          imagePullPolicy: IfNotPresent
+          args:
+            - --listen=127.0.0.1:18082
+            - --sources=/etc/opensandbox/workspaces/sources.json
+            - --state=/var/lib/opensandbox/workspace
+            - --pvc-root=/pvc
+            - --netns-root=/run/netns
+            - --runtime-root=/var/lib/fast-sandbox/firecracker
+          securityContext:
+            privileged: true
+            runAsUser: 0
+            runAsNonRoot: false
+          # Kubelet httpGet targets the Pod IP, not 127.0.0.1; probe via exec curl.
+          livenessProbe:
+            exec:
+              command: [/usr/bin/curl, --fail, --silent, --show-error, --noproxy, '*', --max-time, '2', 'http://127.0.0.1:18082/healthz']
+            periodSeconds: 10
+            timeoutSeconds: 3
+          # 503 while startup cutoffs are pending; 200 with sourceRevision when ready.
+          readinessProbe:
+            exec:
+              command: [/usr/bin/curl, --fail, --silent, --show-error, --noproxy, '*', --max-time, '2', 'http://127.0.0.1:18082/_fastlet/v2/actions/status']
+            periodSeconds: 3
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          volumeMounts:
+            - name: workspace-sources
+              mountPath: /etc/opensandbox/workspaces
+              readOnly: true
+            # Pod-scoped journal (local FS or emptyDir/tmpfs; NFS/FUSE rejected).
+            - name: workspace-state
+              mountPath: /var/lib/opensandbox/workspace
+            # Shared runtime-injected Firecracker stateRoot matching --runtime-root.
+            - name: firecracker-state
+              mountPath: /var/lib/fast-sandbox/firecracker
+              readOnly: true
+            # HostToContainer (:rslave) exposes per-VM netns created after Pod start.
+            - name: fast-sandbox-netns
+              mountPath: /run/netns
+              mountPropagation: HostToContainer
+              readOnly: true
+            # Mount each claim at `/pvc/<claim>`. If scoping with `subPath`, note
+            # Kubernetes forbids combining `subPath` with `mountPropagation: HostToContainer`,
+            # and `workspace-publisher` rejects nested submounts at mount time.
+            - name: workspace-pvc-0
+              mountPath: /pvc/project-store
+              readOnly: false
+      volumes:
+        - name: agent-socket
+          hostPath:
+            path: /run/fast-sandbox/firecracker
+            type: DirectoryOrCreate
+        - name: egress-vault
+          emptyDir:
+            medium: Memory
+        # Required by this manifest while transparent MITM is enabled (`tls.crt`,
+        # `tls.key` in `opensandbox-dataplane`). Create it (or update `secretName`)
+        # before applying, or disable MITM and remove this volume and its mount.
+        - name: mitm-ca-seed
+          secret:
+            secretName: workspace-egress-ca
+            defaultMode: 0400
+            items:
+              - key: tls.crt
+                path: tls.crt
+              - key: tls.key
+                path: tls.key
+        - name: workspace-sources
+          downwardAPI:
+            defaultMode: 0400
+            items:
+              - path: sources.json
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.annotations['storage.opensandbox.io/sources']
+        - name: workspace-state
+          emptyDir: {}
+        # Shared host netns root; align mountPath/--netns-root with Fastlet's netnsPath.
+        - name: fast-sandbox-netns
+          hostPath:
+            path: /run/fast-sandbox/netns
+            type: DirectoryOrCreate
+        - name: workspace-pvc-0
+          persistentVolumeClaim:
+            claimName: project-store
+            readOnly: false

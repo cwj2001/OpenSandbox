@@ -615,6 +615,7 @@ class SandboxSync:
         network_policy: NetworkPolicy | None = None,
         extensions: dict[str, str] | None = None,
         idle_policy: IdlePolicy | None = None,
+        volumes: list[Volume] | None = None,
         connection_config: ConnectionConfigSync | None = None,
         health_check: Callable[["SandboxSync"], bool] | None = None,
         health_check_polling_interval: timedelta = timedelta(milliseconds=200),
@@ -624,10 +625,10 @@ class SandboxSync:
         Create a new sandbox from a ``Succeeded`` fsb template (blocking).
 
         Template mode fixes the workload shape on the server: the entrypoint,
-        env, resources, volumes, platform and lifecycle hooks of the sandbox come
-        from the template's golden image and cannot be overridden here. Only
-        metadata, network policy, extensions and the control-plane
-        ``idle_policy`` (OSEP-0024 ``lifecycle.idlePolicy``) may accompany the
+        env, resources, platform, and lifecycle hooks come from the template's
+        golden image and cannot be overridden here. Optional metadata, network
+        policy, extensions, ``idle_policy`` (OSEP-0024), and existing PVC
+        workspace ``volumes`` (on opted-in Firecracker pools) may accompany the
         template id, and the timeout is required.
 
         Args:
@@ -640,6 +641,11 @@ class SandboxSync:
             extensions: Opaque extension parameters passed through to the server as-is.
                 Prefer namespaced keys (e.g. ``storage.id``).
             idle_policy: Optional idle behavior (OSEP-0024, fast-sandbox only).
+            volumes: Optional list of existing PVC subdirectory mounts for an
+                opted-in native Firecracker workspace pool. Use a non-empty
+                relative ``sub_path`` under the pool's PVC mount, a target
+                ``mount_path`` under ``/workspace/`` or ``/mnt/``, and
+                ``PVC(claim_name=..., create_if_not_exists=False)``.
             connection_config: Connection configuration
             health_check: Custom sync health check function
             health_check_polling_interval: Polling interval used while waiting for endpoint publication and readiness/health.
@@ -680,6 +686,7 @@ class SandboxSync:
                 network_policy=network_policy,
                 extensions=extensions,
                 idle_policy=idle_policy,
+                volumes=volumes,
             ),
             origin=SandboxOrigin.TEMPLATE,
         )

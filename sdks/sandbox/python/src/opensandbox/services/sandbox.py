@@ -109,13 +109,15 @@ class Sandboxes(Protocol):
         network_policy: NetworkPolicy | None = None,
         extensions: dict[str, str] | None = None,
         idle_policy: IdlePolicy | None = None,
+        volumes: list[Volume] | None = None,
     ) -> SandboxCreateResponse:
         """
         Create a sandbox from a ``Succeeded`` fsb template.
 
-        Template mode fixes the workload shape on the server: only metadata,
-        network policy, extensions and the control-plane ``idle_policy``
-        may accompany the template id, and the timeout is required.
+        The template fixes the workload shape on the server, and the timeout is
+        required. Optional metadata, network policy, extensions, control-plane
+        ``idle_policy``, and existing PVC workspace ``volumes`` (on opted-in
+        Firecracker pools) may accompany the template id.
 
         Args:
             template_id: Succeeded fsb template to create the sandbox from
@@ -124,6 +126,8 @@ class Sandboxes(Protocol):
             network_policy: Optional outbound network policy (egress)
             extensions: Opaque extension parameters passed through to the server as-is
             idle_policy: Optional idle behavior (OSEP-0024, fast-sandbox only)
+            volumes: Optional list of existing PVC subdirectory volume mounts
+                for opted-in native Firecracker workspace pools
 
         Returns:
             Sandbox create response

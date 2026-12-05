@@ -1,4 +1,4 @@
-.PHONY: sync sync-dev test test-k8s test-sandbox test-manager test-code test-pool test-credential-vault test-fsb test-fsb-idle-pause lint fmt
+.PHONY: sync sync-dev test test-k8s test-sandbox test-manager test-code test-pool test-credential-vault test-fsb test-fsb-idle-pause test-fsb-workspace lint fmt
 
 sync:
 	uv sync
@@ -7,7 +7,7 @@ sync-dev:
 	uv sync --group dev
 
 test:
-	uv run pytest --ignore=tests/test_execd_hardening_e2e.py --ignore=tests/test_fsb_e2e.py --ignore=tests/test_fsb_idle_pause_e2e.py
+	uv run pytest --ignore=tests/test_execd_hardening_e2e.py --ignore=tests/test_fsb_e2e.py --ignore=tests/test_fsb_idle_pause_e2e.py --ignore=tests/test_fsb_workspace_e2e.py
 
 test-kubernetes-mini:
 	uv run pytest \
@@ -40,6 +40,13 @@ test-fsb:
 # OPENSANDBOX_TEST_IDLE_PAUSE=1; skipped everywhere else.
 test-fsb-idle-pause:
 	uv run pytest tests/test_fsb_idle_pause_e2e.py
+
+# Native Firecracker workspace PVC subPath persistence smoke: requires a
+# workspace-enabled SandboxPool plus OPENSANDBOX_TEST_FSB_WORKSPACE_E2E=1,
+# OPENSANDBOX_TEST_FSB_TEMPLATE_ID, and OPENSANDBOX_TEST_FSB_WORKSPACE_CLAIM;
+# skipped everywhere else.
+test-fsb-workspace:
+	uv run pytest tests/test_fsb_workspace_e2e.py
 
 lint:
 	uv run ruff check tests benchmarks
