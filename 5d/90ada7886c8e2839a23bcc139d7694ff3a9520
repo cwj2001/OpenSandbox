@@ -1,0 +1,29 @@
+.github/workflows/workspace-publisher-test.yml
+  h_80542e13e8372a 1-78
+components/workspace-publisher/cmd/workspace-publisher/main.go
+  h_80542e13e8372a 1-235
+  h_80542e13e8372a 236-247
+components/workspace-publisher/cmd/workspace-publisher/main_test.go
+  h_80542e13e8372a 1-199
+components/workspace-publisher/Dockerfile
+  h_80542e13e8372a 1-71
+components/workspace-publisher/README.md
+  h_80542e13e8372a 1-27
+.github/workflows/detect-changes.yml
+  h_80542e13e8372a 121-123
+components/workspace-publisher/Makefile
+  h_80542e13e8372a 1-39
+AGENTS.md
+  h_80542e13e8372a 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5d90ada7886c8e2839a23bcc139d7694ff3a9520",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
