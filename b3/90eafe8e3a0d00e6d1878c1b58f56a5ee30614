@@ -1,0 +1,34 @@
+.github/workflows/egress-test.yml
+  h_80542e13e8372a 109,111
+components/egress/pkg/nftables/connection_tracker.go
+  h_80542e13e8372a 33-37,54-58,91-103,105,118-121,130-132,144-159,169-172,176-180,186-188,192-195,198-200,210-212
+components/egress/pkg/nftables/connections_linux_test.go
+  h_80542e13e8372a 21,32,140-238
+components/egress/pkg/nftables/connections_other.go
+  h_80542e13e8372a 21,33-36
+components/egress/pkg/nftables/conntrack_linux.go
+  h_80542e13e8372a 20-25,30-31,60-323
+components/egress/pkg/nftables/dynamic.go
+  h_80542e13e8372a 55-59,125,181-185,193-202,397-401
+components/egress/pkg/nftables/manager.go
+  h_80542e13e8372a 101-112,295,381-384,480,489-494,672
+components/egress/pkg/nftables/recovery_clock_linux_test.go
+  h_80542e13e8372a 104-197,203,216,218,228,233
+components/egress/pkg/nftables/scoped_leases.go
+  h_80542e13e8372a 23-25,39,41,72-77,280-287,297-298,308,358,368-387,404-425,430-442,459-578
+components/egress/pkg/nftables/scoped_leases_linux_test.go
+  h_80542e13e8372a 32-50,52,87-98,134-138,151-153,167-208,304-309,312-318,320-333,426-483
+components/egress/pkg/nftables/withdrawal_echo_linux_test.go
+  h_80542e13e8372a 57-73,80-84,91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b390eafe8e3a0d00e6d1878c1b58f56a5ee30614",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
