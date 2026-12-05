@@ -13,6 +13,7 @@ components/egress/pkg/nftables/manager.go
   s_bd1695d1bce4ad::t_5d5173bf9868ce 694
   s_bd1695d1bce4ad::t_63469e0825dbe8 107,109,294,355,383,385,503,516-521,705,709
   s_bd1695d1bce4ad::t_aa9fa4cdd27215 692-693
+  s_bd1695d1bce4ad::t_770b308c63435f 601-602
 components/egress/pkg/droptelemetry/runtime.go
   h_80542e13e8372a 287
 .github/workflows/egress-test.yml
@@ -28,6 +29,7 @@ components/egress/pkg/nftables/connection_tracker.go
   s_bd1695d1bce4ad::t_c30a1bc9b518da 97,204,207,346
   s_bd1695d1bce4ad::t_8cfb70571ae018 90,102,104,113,117,132,145-146,150-151,192,240,254,294,309
   s_bd1695d1bce4ad::t_34b7cdcb43bdd7 154-160,161-176,183-191,211-226,230-232,233-236,278,387
+  s_bd1695d1bce4ad::t_b03c0e027fab2d 32-34,44,177-182,257-261,324
 components/egress/pkg/nftables/quiescence_test.go
   s_bd1695d1bce4ad::t_3273e68aab5e1a 461
 components/egress/pkg/nftables/dynamic.go
@@ -66,6 +68,7 @@ components/egress/pkg/nftables/scoped_leases.go
   s_bd1695d1bce4ad::t_ff69c4b21d6cc6 202,214
   s_bd1695d1bce4ad::t_dd8ff80b305790 154-156,161-162,170-173,176,183-187,373,531,579,581
   s_bd1695d1bce4ad::t_f962eceb1b5a2e 69-70
+  s_bd1695d1bce4ad::t_39a2074784fad8 576,580
 components/egress/pkg/nftables/lease_kernel_linux_test.go
   s_bd1695d1bce4ad::t_990a185df35624 140
   s_bd1695d1bce4ad::t_f8f8367da1d06a 84-93,99-100,132,138-139
