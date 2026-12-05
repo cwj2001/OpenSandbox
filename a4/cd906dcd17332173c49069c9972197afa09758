@@ -1,0 +1,26 @@
+.github/workflows/workspace-publisher-test.yml
+  h_80542e13e8372a 1-49
+components/workspace-publisher/Dockerfile
+  h_80542e13e8372a 1-36
+components/workspace-publisher/Makefile
+  h_80542e13e8372a 1-38
+components/workspace-publisher/README.md
+  h_80542e13e8372a 1-27
+components/workspace-publisher/cmd/workspace-publisher/main.go
+  h_80542e13e8372a 1-140
+components/workspace-publisher/pkg/publisher/publisher.go
+  h_80542e13e8372a 1-1025
+components/workspace-publisher/pkg/publisher/publisher_test.go
+  h_80542e13e8372a 1-563
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a4cd906dcd17332173c49069c9972197afa09758",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
