@@ -1,0 +1,19 @@
+components/egress/pkg/nftables/dynamic.go
+  s_a82cc4fa301e93::t_d238045b7e9e4e 102-103,133,152,166-173,186,334-335,352,360-362,364-367,372,380,442-446,448-454,457
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2bf4d83b6258b803b096356a4466cfe4a637d505",
+  "prompts": {},
+  "sessions": {
+    "s_a82cc4fa301e93": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a23a0d-ed82-7478-9db7-1e533c978998",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
