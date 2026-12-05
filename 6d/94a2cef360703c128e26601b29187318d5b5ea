@@ -66,6 +66,7 @@ components/egress/pkg/nftables/scoped_leases_linux_test.go
   s_bd1695d1bce4ad::t_023155a03e4803 1120,1123-1124,1126-1129,1132,1136-1137,1140-1141,1147-1159,1161-1165,1167
   s_bd1695d1bce4ad::t_cd37fdd5667d89 1180-1181,1187,1192,1197
   s_bd1695d1bce4ad::t_f1ac42765d7228 1202-1203,1229
+  s_bd1695d1bce4ad::t_03afd5d867a276 1016-1033
 components/egress/pkg/nftables/quiescence_test.go
   s_bd1695d1bce4ad::t_3273e68aab5e1a 461
 components/egress/pkg/droptelemetry/runtime.go
@@ -100,6 +101,7 @@ components/egress/pkg/nftables/scoped_leases.go
   s_bd1695d1bce4ad::t_06a18a67067f2c 116-118,122,124,175-177,205,217-218,220,223
   s_bd1695d1bce4ad::t_69ab5c6a735b2d 119-121
   s_bd1695d1bce4ad::t_7ebd7517a5abba 679
+  s_bd1695d1bce4ad::t_59c3e226487431 664-666,668
 components/egress/pkg/nftables/withdrawal_echo_linux_test.go
   s_bd1695d1bce4ad::t_a229d34080adb9 16,30-42,44-69,71-72
   h_80542e13e8372a 118-120,122-123,126,138
@@ -124,6 +126,7 @@ components/egress/pkg/nftables/dynamic.go
   s_bd1695d1bce4ad::t_16ddc9bac4885d 56-60,137,156,214,216-219,221-225,450,461
   s_bd1695d1bce4ad::t_dcebe06a127507 194-196
   s_bd1695d1bce4ad::t_939f476d9eefb5 20,127
+  s_bd1695d1bce4ad::t_08dcc390f6676f 410,412-416,447-449,451
 components/egress/pkg/droptelemetry/runtime_test.go
   h_80542e13e8372a 504
 components/egress/pkg/nftables/connection_tracker.go
