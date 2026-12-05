@@ -1,0 +1,18 @@
+components/workspace-publisher/pkg/publisher/publisher_test.go
+  h_80542e13e8372a 1-908
+  h_80542e13e8372a 909-984
+components/workspace-publisher/pkg/publisher/publisher.go
+  h_80542e13e8372a 1-1480
+  h_80542e13e8372a 1481-1731
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "35ef68ec472a092538d935592141f94da92d023f",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
