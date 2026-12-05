@@ -118,6 +118,9 @@ jobs:
                 workflowChanged(path, "e2b-shim-test.yml") ||
                 path.startsWith("components/e2b-shim/") ||
                 path.startsWith("components/internal/"),
+              "workspace-publisher": (path) =>
+                workflowChanged(path, "workspace-publisher-test.yml") ||
+                path.startsWith("components/workspace-publisher/"),
               execd: (path) =>
                 workflowChanged(path, "execd-test.yml") ||
                 path.startsWith("components/execd/") ||
