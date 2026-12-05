@@ -41,6 +41,7 @@ import (
 	"github.com/alibaba/opensandbox/execd/pkg/telemetry"
 	"github.com/alibaba/opensandbox/execd/pkg/web"
 	"github.com/alibaba/opensandbox/execd/pkg/web/controller"
+	"github.com/alibaba/opensandbox/execd/pkg/workspace"
 )
 
 const (
@@ -77,6 +78,12 @@ func runInternalSubcommand(args []string) (int, bool) {
 		return 0, true
 	case runtime.CgroupWaitArg:
 		if err := runtime.RunCgroupWaitHelper(args[2:]); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			return 1, true
+		}
+		return 0, true
+	case workspace.SubcommandArg:
+		if err := workspace.Run(args[2:]); err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			return 1, true
 		}
