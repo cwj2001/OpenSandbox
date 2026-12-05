@@ -25,6 +25,7 @@ components/egress/pkg/policy/coverage.go
 components/egress/pkg/nftables/established_drop_test.go
   h_80542e13e8372a 593,595-599,601-606,608-610,617-618,636-649
   s_bd1695d1bce4ad::t_412b07a30e9886 594,600,607,611,614-623
+  s_bd1695d1bce4ad::t_52054774159eff 624
 components/egress/pkg/policy/policy_test.go
   h_80542e13e8372a 147-171
 components/egress/pkg/credentialvault/policy_snapshot_test.go
@@ -48,6 +49,7 @@ components/egress/pkg/nftables/scoped_leases.go
   s_bd1695d1bce4ad::t_b6994bc611fc0b 186,192
   s_bd1695d1bce4ad::t_226d83e231672a 22-24,37-41,47-50,52-57,60-61,76-79,91-94,146,164-165,175,178-183,185,189,198-199,201,205,208,210-212,216,229-237,240-242
   h_80542e13e8372a 1-6,8-12,14-21,25-36,42-46,62-75,80-90,95-102,107,147-163,166-174,176-177,184,187-188,190-191,193-197,200,202,204,206-207,209,213-215,217-228,238-239,243-245
+  s_bd1695d1bce4ad::t_b6dc4ebe0e5134 51,58-59,203
 .github/workflows/egress-test.yml
   s_bd1695d1bce4ad::t_783993736a05f8 107-108
 components/egress/pkg/nftables/withdrawal_echo_linux_test.go
