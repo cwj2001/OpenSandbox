@@ -1,0 +1,42 @@
+components/egress/pkg/credentialvault/policy_snapshot_test.go
+  h_80542e13e8372a 25-26,112-118
+components/egress/pkg/credentialvault/vault.go
+  h_80542e13e8372a 1272-1276
+components/egress/pkg/fastsandboxnft/fastsandboxnft.go
+  h_80542e13e8372a 350-352,386,388,512-516
+components/egress/pkg/fastsandboxnft/fastsandboxnft_test.go
+  h_80542e13e8372a 1648-1665
+components/egress/pkg/nftables/dynamic.go
+  h_80542e13e8372a 102
+components/egress/pkg/nftables/established_drop_test.go
+  h_80542e13e8372a 593-609
+components/egress/pkg/nftables/manager.go
+  h_80542e13e8372a 217-219,260-262
+components/egress/pkg/policy/coverage.go
+  h_80542e13e8372a 23-25,38,42
+components/egress/pkg/policy/coverage_test.go
+  h_80542e13e8372a 19,50-53,59,84,88,99
+components/egress/pkg/policy/domain_index.go
+  h_80542e13e8372a 27-31,43-49,87-89,114-180
+components/egress/pkg/policy/domain_index_test.go
+  h_80542e13e8372a 1-119
+components/egress/pkg/policy/domain_ports.go
+  h_80542e13e8372a 1-163
+components/egress/pkg/policy/domain_ports_test.go
+  h_80542e13e8372a 1-81
+components/egress/pkg/policy/policy.go
+  h_80542e13e8372a 19,72-73,85-90,92-108,124,126-135,141-143,145,155,366
+components/egress/pkg/policy/policy_test.go
+  h_80542e13e8372a 147-171
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9a2847cf73568ae3fb6af4a34b47d341bfab8574",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
