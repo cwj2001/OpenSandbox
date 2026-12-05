@@ -72,6 +72,7 @@ from opensandbox_server.services.extension_service import ExtensionService
 from opensandbox_server.services.helpers import is_egress_forward_mode
 from opensandbox_server.services.fast_sandbox.create_mapping import (
     UnsupportedFieldError,
+    WorkspaceUnavailableError,
     map_create_request,
     map_template_create_request,
     resolve_pool_ref,
@@ -105,6 +106,11 @@ from opensandbox_server.services.fast_sandbox import vault as vault_relay
 from opensandbox_server.services.templates.template_service import FastSandboxTemplateService
 from opensandbox_server.services.fast_sandbox.generated import fastpath_pb2 as pb2
 from opensandbox_server.services.fast_sandbox.status_mapping import map_reason, map_state
+from opensandbox_server.services.fast_sandbox.workspace import (
+    has_workspace,
+    valid_workspace_pool_ref,
+    validate_workspace_volumes,
+)
 from opensandbox_server.services.sandbox_service import SandboxService
 from opensandbox_server.services.k8s.client import K8sClient
 from opensandbox_server.services.helpers import build_list_sandboxes_response
@@ -395,22 +401,41 @@ class FastSandboxService(SandboxService, ExtensionService):
         except FastPathError as exc:
             raise self._fastpath_http_error(exc) from exc
 
-    async def _pool_snapshot_async(self, namespace: str, pool_ref: str) -> PoolSnapshot:
+    async def _pool_snapshot_async(
+        self, namespace: str, pool_ref: str, *, include_workspace: bool = False
+    ) -> PoolSnapshot:
         """Read the target SandboxPool without blocking the event loop.
 
         In steady state the shared informer cache answers in memory without a
         thread hop; cold/uncached reads run in a worker thread, and a 403 RBAC
         gap falls back to async FastPath GetPool.
         """
+        if include_workspace and not valid_workspace_pool_ref(namespace, pool_ref):
+            raise self._invalid_parameter(
+                "Workspace poolRef must be a Pool name in the authenticated routing namespace."
+            )
         get_cached = getattr(self._pool_reader, "get_cached", None)
         if callable(get_cached):
-            cached = get_cached(namespace, pool_ref)
+            cached = (
+                get_cached(namespace, pool_ref, include_workspace=True)
+                if include_workspace
+                else get_cached(namespace, pool_ref)
+            )
             if cached is not None:
                 self._pool_rbac_gap_warned = False
                 return cached
         try:
+            if include_workspace:
+                return await asyncio.to_thread(
+                    self._pool_reader.get, namespace, pool_ref, include_workspace=True
+                )
             pool = await asyncio.to_thread(self._pool_reader.get, namespace, pool_ref)
         except ApiException as exc:
+            if include_workspace:
+                raise HTTPException(
+                    status.HTTP_503_SERVICE_UNAVAILABLE,
+                    detail={"code": SandboxErrorCodes.FSB_API_ERROR, "message": "Workspace SandboxPool admission is unavailable: server cannot read SandboxPools."},
+                ) from exc
             if not self._pool_rbac_gap_warned:
                 self._pool_rbac_gap_warned = True
                 logger.warning(
@@ -472,12 +497,18 @@ class FastSandboxService(SandboxService, ExtensionService):
                     template_id
                 )
             )
-            # OSEP-0026: pool mode is the forwarding gate for the template's
-            # recorded machine shape.
-            pool_is_resource_aware = (
-                await self._pool_snapshot_async(namespace, pool_ref)
-            ).is_resource_aware
             try:
+                if request.volumes:
+                    try:
+                        validate_workspace_volumes(request)
+                    except ValueError as exc:
+                        raise UnsupportedFieldError("volumes", str(exc)) from exc
+                # OSEP-0026: pool mode is the forwarding gate for the template's
+                # recorded machine shape.
+                pool = await self._pool_snapshot_async(
+                    namespace, pool_ref, include_workspace=bool(request.volumes)
+                )
+                pool_is_resource_aware = pool.is_resource_aware
                 create_request = map_template_create_request(
                     request,
                     sandbox_id=self.generate_sandbox_id(),
@@ -488,6 +519,11 @@ class FastSandboxService(SandboxService, ExtensionService):
                     fastpath_resource_pool=self._k8s.fastpath_resource_pool,
                     template_machine=template_machine,
                     pool_is_resource_aware=pool_is_resource_aware,
+                    workspace_sources=(
+                        pool.workspace_sources
+                        if pool.namespace == namespace and pool.name == pool_ref
+                        else None
+                    ),
                 )
             except UnsupportedFieldError as exc:
                 raise HTTPException(
@@ -497,7 +533,17 @@ class FastSandboxService(SandboxService, ExtensionService):
                         "message": str(exc),
                     },
                 ) from exc
+            except WorkspaceUnavailableError as exc:
+                raise HTTPException(
+                    status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                    detail={
+                        "code": SandboxErrorCodes.FSB_API_ERROR,
+                        "message": "No eligible Ready Fastlets are currently available for workspace volumes.",
+                    },
+                ) from exc
         else:
+            if request.volumes:
+                raise self._invalid_parameter("volumes: volumes are only supported in template mode on fsb")
             pool = await self._pool_snapshot_async(namespace, pool_ref)
             pool_is_resource_aware = pool.is_resource_aware
             try:
@@ -703,9 +749,17 @@ class FastSandboxService(SandboxService, ExtensionService):
         finally:
             self._cr_reader.invalidate(namespace)
 
+    def _checkpoint_metadata(self, sandbox_id: str) -> dict:
+        cr = self._get_cr(sandbox_id)
+        if has_workspace(cr.get("spec") or {}):
+            raise self._unsupported(
+                "pause/resume with workspace volumes", status.HTTP_409_CONFLICT
+            )
+        return cr["metadata"]
+
     def pause_sandbox(self, sandbox_id: str) -> None:
         """Persist the pause intent; PAUSING -> PAUSED completes asynchronously."""
-        metadata = self._get_cr(sandbox_id)["metadata"]
+        metadata = self._checkpoint_metadata(sandbox_id)
         namespace = metadata["namespace"]
         try:
             self._fastpath.pause_sandbox(
@@ -722,7 +776,7 @@ class FastSandboxService(SandboxService, ExtensionService):
     def resume_sandbox(self, sandbox_id: str) -> None:
         """Persist the resume intent; fast-sandbox restores the checkpoint
         (possibly on another Fastlet) and routes must be re-resolved."""
-        metadata = self._get_cr(sandbox_id)["metadata"]
+        metadata = self._checkpoint_metadata(sandbox_id)
         namespace = metadata["namespace"]
         try:
             self._fastpath.resume_sandbox(
@@ -952,6 +1006,13 @@ class FastSandboxService(SandboxService, ExtensionService):
                     "egress cannot chain through the upstream proxy"
                 ),
             },
+        )
+
+    @staticmethod
+    def _invalid_parameter(message: str) -> HTTPException:
+        return HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail={"code": SandboxErrorCodes.INVALID_PARAMETER, "message": message},
         )
 
     def _unsupported(

@@ -34,6 +34,7 @@ status: implemented
 - [Alternatives](#alternatives)
 - [Infrastructure Needed](#infrastructure-needed)
 - [Upgrade & Migration Strategy](#upgrade--migration-strategy)
+- [Addendum: Retained PVC Subdirectory Volumes via Actions v2](#addendum-retained-pvc-subdirectory-volumes-via-actions-v2)
 
 <!-- /toc -->
 
@@ -78,6 +79,8 @@ The Kubernetes runtime's per-sandbox path includes an API write, scheduler and w
 - Changing the OpenSandbox sandbox lifecycle API or SDKs in a breaking way
 - Direct management of fast-sandbox `Sandbox` / `SandboxPool` CRDs or Fastlet pods (owned by the fast-sandbox controller)
 - Platform-shared (cross-tenant) templates in this revision; templates are tenant-private
+
+These non-goals describe the baseline integration; see the narrow [addendum for retained PVC subdirectory volumes](#addendum-retained-pvc-subdirectory-volumes-via-actions-v2) for opted-in Firecracker workspace pools.
 
 ## Requirements
 
@@ -476,3 +479,11 @@ Single implementation track (the earlier phase 1a/1b split is obsolete: network 
 - **Enable by config**: set `[runtime].type = "kubernetes"`, configure `namespace`, `fastpath_endpoint`, and `fastpath_resource_pool` under `[kubernetes]`, deploy fast-sandbox + ingress gateway (`--provider-type=fast-sandbox`), then build templates before creating sandboxes
 - **Stop using Fast Sandbox**: stop template-based creates and delete its sandboxes before removing its deployment; the Kubernetes pod backend can remain in use
 - **Choosing a backend**: use `kubernetes` for volumes, pause/resume/snapshot, per-request image/entrypoint/env, per-sandbox K8s NetworkPolicy, or per-sandbox node scheduling; use `fast-sandbox` for latency-sensitive, stateless, high-density workloads whose image set is small enough to amortize into templates, needing lifecycle + exec/file + per-sandbox egress policy
+
+## Addendum: Retained PVC Subdirectory Volumes via Actions v2
+
+Template-mode `POST /sandboxes` requests may optionally attach up to 32 existing PVC subdirectories using the existing `volumes` schema (`pvc.claimName`, `pvc.createIfNotExists: false`, `subPath`, `mountPath`, explicit `readOnly`) without adding any new OpenAPI fields. Non-template Fast Sandbox creates and non-PVC volume backends remain rejected with HTTP `400`.
+
+Admission requires an opted-in Firecracker `SandboxPool` in the authenticated routing namespace that declares the `"workspace"` Actions v2 HTTP handler (`sandbox.runtime-ready` hook) and projects its `storage.opensandbox.io/sources` declaration alongside matching `/pvc/<claim>` mounts into Ready Fastlet Pods. Verified Ready Pod PVC mount facts are cached per `(namespace, pool_uid, fastlet_revision, source_revision)` so steady-state creates perform zero extra Kubernetes API round trips and invalidate automatically on pool or pod revision changes.
+
+When admitted, the server emits a `"workspace"` `ActionBinding` carrying the canonical `sourceRevision` digest and validated mount list. Invalid volumes or missing/read-only-mismatched PVCs return `400`, transiently unready Pools or Pods return `503`, capacity exhaustion returns `429`, and pause, resume, or snapshot requests against sandboxes carrying a `"workspace"` binding return `409`.

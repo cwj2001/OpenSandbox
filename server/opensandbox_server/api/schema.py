@@ -1189,7 +1189,10 @@ class CreateSandboxRequest(BaseModel):
         None,
         description=(
             "Storage mounts for the sandbox. Each volume entry specifies a named backend-specific "
-            "storage source and common mount settings. Exactly one backend type must be specified per volume entry."
+            "storage source and common mount settings. Exactly one backend type must be specified per volume entry. "
+            "In Fast Sandbox template mode, up to 32 existing PVC subdirectory mounts are accepted on Firecracker "
+            "pools declaring the workspace Actions v2 handler (createIfNotExists: false, explicit readOnly, "
+            "non-empty relative subPath, mountPath strictly below /workspace or /mnt)."
         ),
     )
     extensions: Optional[Dict[str, str]] = Field(
@@ -1203,10 +1206,11 @@ class CreateSandboxRequest(BaseModel):
             "Fsb template to create the sandbox from. Mutually "
             "exclusive with image and snapshotId; in template mode the workload "
             "shape is fixed by the template's golden image, so entrypoint, env, "
-            "resourceLimits, resourceRequests, volumes, platform, credentialProxy, "
-            "secureAccess and lifecycle hooks are rejected. lifecycle.idlePolicy "
-            "is allowed (control-plane state, not workload shape). timeout is "
-            "required."
+            "resourceLimits, resourceRequests, platform, credentialProxy, "
+            "secureAccess and lifecycle hooks are rejected. Non-empty volumes are "
+            "accepted only for existing PVC subdirectory mounts on opted-in Firecracker "
+            "pools with the workspace Actions v2 handler. lifecycle.idlePolicy is "
+            "allowed except for idle pause with workspace volumes. timeout is required."
         ),
     )
 
@@ -1229,7 +1233,6 @@ class CreateSandboxRequest(BaseModel):
                 "env": self.env is not None,
                 "resourceLimits": self.resource_limits is not None,
                 "resourceRequests": self.resource_requests is not None,
-                "volumes": self.volumes is not None,
                 "platform": self.platform is not None,
                 "credentialProxy": self.credential_proxy is not None,
                 "secureAccess": self.secure_access,

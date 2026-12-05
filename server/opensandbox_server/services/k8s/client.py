@@ -23,7 +23,7 @@ from functools import partial
 from typing import Callable, Any, Dict, List, Optional, Tuple
 
 from kubernetes import client, config
-from kubernetes.client import ApiException, CoreV1Api, CustomObjectsApi, NodeV1Api
+from kubernetes.client import ApiException, CoreV1Api, CustomObjectsApi, NodeV1Api, V1ConfigMap
 
 from opensandbox_server.config import KubernetesRuntimeConfig
 from opensandbox_server.services.k8s.informer import WorkloadInformer
@@ -542,15 +542,33 @@ class K8sClient:
         self,
         namespace: str,
         label_selector: str = "",
+        *,
+        request_timeout: tuple[float, float] | None = None,
     ) -> List[Any]:
         """List pods in a namespace, returning the items list."""
         if self._read_limiter:
             self._read_limiter.acquire()
+        timeout = {"_request_timeout": request_timeout} if request_timeout is not None else {}
         resp = self.get_core_v1_api().list_namespaced_pod(
             namespace=namespace,
             label_selector=label_selector,
+            **timeout,
         )
         return resp.items
+
+    def read_config_map(
+        self, namespace: str, name: str, *, request_timeout: tuple[float, float] | None = None
+    ) -> V1ConfigMap | None:
+        """Read a namespaced ConfigMap, returning None when it does not exist."""
+        if self._read_limiter:
+            self._read_limiter.acquire()
+        timeout = {"_request_timeout": request_timeout} if request_timeout is not None else {}
+        try:
+            return self.get_core_v1_api().read_namespaced_config_map(namespace=namespace, name=name, **timeout)
+        except ApiException as exc:
+            if exc.status == 404:
+                return None
+            raise
 
     def read_pod(self, namespace: str, name: str) -> Any | None:
         """Read a Pod by name, returning None when it no longer exists."""

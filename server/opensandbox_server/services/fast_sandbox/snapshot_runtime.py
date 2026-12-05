@@ -31,6 +31,9 @@ from threading import Lock
 from typing import Callable, Iterable, Optional
 from uuid import UUID
 
+from fastapi import HTTPException
+
+from opensandbox_server.services.constants import SandboxErrorCodes
 from opensandbox_server.services.fast_sandbox.fastpath_client import (
     FastPathClient,
     FastPathError,
@@ -38,6 +41,7 @@ from opensandbox_server.services.fast_sandbox.fastpath_client import (
     namespaced_reference,
 )
 from opensandbox_server.services.fast_sandbox.generated import fastpath_pb2 as pb2
+from opensandbox_server.services.fast_sandbox.workspace import WORKSPACE, has_workspace
 from opensandbox_server.services.k8s.snapshot_runtime import (
     PUBLIC_SNAPSHOT_NAME_PREFIX,
     build_public_snapshot_name,
@@ -137,11 +141,11 @@ class FastSandboxSnapshotRuntime:
         # Mode compatibility (full vs rootfsOnly, native vs OCI artifact
         # paths) is gated authoritatively by fast-sandbox: FastPath persists
         # no intent on rejection, and the Fastlet re-checks node capability
-        # fail-closed. Keep only the existence check here.
+        # fail-closed. Workspace attachments cannot be captured in snapshots.
         del mode
         ns = namespace if namespace is not None else self._namespace
         try:
-            self._fastpath.get_sandbox(ns, sandbox_id)
+            response = self._fastpath.get_sandbox(ns, sandbox_id)
         except FastPathNotFound as exc:
             raise SnapshotRuntimePreflightError(
                 f"Cannot snapshot sandbox {sandbox_id}: the fsb sandbox was not found."
@@ -150,6 +154,17 @@ class FastSandboxSnapshotRuntime:
             raise SnapshotRuntimePreflightError(
                 f"Cannot verify snapshot runtime for sandbox {sandbox_id}."
             ) from exc
+        sandbox_info = getattr(response, "sandbox", None)
+        if any(getattr(b, "handler", None) == WORKSPACE for b in (getattr(sandbox_info, "action_bindings", None) or ())):
+            raise SnapshotRuntimePreflightError("Snapshots are not supported with workspace volumes.")
+        source_spec = self._source_sandbox_spec(ns, sandbox_id)
+        if source_spec is None:
+            raise HTTPException(
+                503,
+                detail={"code": SandboxErrorCodes.FSB_API_ERROR, "message": f"Cannot verify snapshot runtime for sandbox {sandbox_id}: Sandbox CR is unavailable."},
+            )
+        if has_workspace(source_spec):
+            raise SnapshotRuntimePreflightError("Snapshots are not supported with workspace volumes.")
 
     def create_snapshot(
         self,
@@ -163,8 +178,15 @@ class FastSandboxSnapshotRuntime:
         ns = namespace if namespace is not None else self._namespace
         self._ensure_namespace_watch(ns)
 
-        source_image = self._source_sandbox_image(ns, sandbox_id)
-        if source_image is None:
+        source_spec = self._source_sandbox_spec(ns, sandbox_id)
+        if source_spec is not None and has_workspace(source_spec):
+            return SnapshotRuntimeStatus(
+                state=SnapshotState.FAILED,
+                reason=SNAPSHOT_CREATE_CONFLICT_REASON,
+                message="Snapshots are not supported with workspace volumes.",
+            )
+        source_image = source_spec.get("image") if source_spec is not None else None
+        if not isinstance(source_image, str) or not source_image:
             # The encoding decides template_name semantics; guessing wrong is
             # a guaranteed upstream rejection.
             return SnapshotRuntimeStatus(
@@ -253,8 +275,8 @@ class FastSandboxSnapshotRuntime:
             )
             return None
 
-    def _source_sandbox_image(self, namespace: str, sandbox_id: str) -> Optional[str]:
-        """The source Sandbox CR's image, or None when unreadable."""
+    def _source_sandbox_spec(self, namespace: str, sandbox_id: str) -> dict | None:
+        """Read the source Sandbox CR spec, or None when unreadable."""
         try:
             cr = self._k8s_client.get_custom_object(
                 group=GROUP,
@@ -270,8 +292,7 @@ class FastSandboxSnapshotRuntime:
             )
             return None
         spec = cr.get("spec") if isinstance(cr, dict) else None
-        image = spec.get("image") if isinstance(spec, dict) else None
-        return str(image) if image else None
+        return spec if isinstance(spec, dict) else None
 
     def get_snapshot_status(self, snapshot_id: str) -> SnapshotRuntimeStatus:
         return self.inspect_snapshot(snapshot_id)

@@ -236,6 +236,25 @@ class TestRenewalPolicy:
         assert request.lifecycle is not None
         assert request.lifecycle.renewal_policy is not None
 
+    def test_template_mode_allows_volumes_at_schema_level(self):
+        request = CreateSandboxRequest.model_validate(
+            {
+                "templateId": "tpl-1",
+                "timeout": 600,
+                "volumes": [
+                    {
+                        "name": "work",
+                        "pvc": {"claimName": "project-store", "createIfNotExists": False},
+                        "mountPath": "/workspace/data",
+                        "subPath": "runs/1",
+                        "readOnly": False,
+                    }
+                ],
+            }
+        )
+        assert request.volumes is not None
+        assert len(request.volumes) == 1
+
 
 class TestHost:
 
