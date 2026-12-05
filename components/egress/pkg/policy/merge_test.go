@@ -72,6 +72,18 @@ func TestDeleteRuleTargetsAndEmptyJSONArray(t *testing.T) {
 	raw, err := json.Marshal(kept)
 	require.NoError(t, err)
 	require.JSONEq(t, `{"defaultAction":"allow","egress":[]}`, string(raw))
+
+	// Deleting an unrelated target while a scoped domain rule remains must still fail closed.
+	scopedBase, err := ParseClassicPolicy(`{
+		"defaultAction": "deny",
+		"egress": [
+			{"action": "allow", "target": "other.example.com"},
+			{"action": "allow", "target": "db.example.com", "ports": [5432]}
+		]
+	}`)
+	require.NoError(t, err)
+	_, err = DeleteRuleTargets(scopedBase, []string{"other.example.com"})
+	require.ErrorIs(t, err, ErrDomainPortsUnsupported)
 }
 
 func TestValidatePatchRulesRejectsInvalid(t *testing.T) {

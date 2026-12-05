@@ -16,6 +16,7 @@ package policy
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"math"
 	"net/netip"
@@ -68,9 +69,8 @@ type NetworkPolicy struct {
 type EgressRule struct {
 	Action string `json:"action"`
 	Target string `json:"target"`
-	// Ports restricts the rule to TCP destination ports (1-65535); empty
-	// with an empty Target means all destinations. Domain targets with
-	// Ports are rejected by normalizePolicy.
+	// Ports restricts the rule to TCP destination ports (1-65535).
+	// Domain targets are enforced through DNS-learned endpoint leases.
 	Ports []int `json:"ports,omitempty"`
 	// PortRanges is the interval form of Ports, set only by the platform
 	// port floor (never serialized: the always overlay is re-read from file
@@ -82,8 +82,32 @@ type EgressRule struct {
 	prefix     netip.Prefix
 }
 
-// ParsePolicy unmarshals JSON; empty/null/{} → default deny. defaultAction defaults to deny if unset in JSON.
+// ErrDomainPortsUnsupported is returned by profiles without DNS-derived TCP
+// endpoint enforcement for any syntactically valid domain rule carrying ports,
+// even when Classic semantics would also reject its action or defaultAction.
+var ErrDomainPortsUnsupported = errors.New("domain targets with TCP ports are not supported by this policy profile")
+
+// ParsePolicy decodes the policy format for profiles without DNS-derived TCP
+// endpoint enforcement. It never admits domain-plus-port rules.
 func ParsePolicy(raw string) (*NetworkPolicy, error) {
+	return parsePolicy(raw, false)
+}
+
+// ParseClassicPolicy decodes, normalizes, and validates the Classic policy
+// shape (including Classic domain-port semantics). Callers must still check
+// that their deployment supports domain-port rules before installing p.
+func ParseClassicPolicy(raw string) (*NetworkPolicy, error) {
+	p, err := parsePolicy(raw, true)
+	if err != nil {
+		return nil, err
+	}
+	if err := p.ValidateClassicDomainPorts(); err != nil {
+		return nil, err
+	}
+	return p, nil
+}
+
+func parsePolicy(raw string, allowDomainPorts bool) (*NetworkPolicy, error) {
 	trimmed := strings.TrimSpace(raw)
 	if trimmed == "" || trimmed == "null" || trimmed == "{}" {
 		return DefaultDenyPolicy(), nil
@@ -93,31 +117,37 @@ func ParsePolicy(raw string) (*NetworkPolicy, error) {
 	if err := json.Unmarshal([]byte(trimmed), &p); err != nil {
 		return nil, err
 	}
-	if err := normalizePolicy(&p); err != nil {
+	if err := normalizePolicyWithDomainPorts(&p, allowDomainPorts); err != nil {
 		return nil, err
 	}
 	return ensureDefaults(&p), nil
 }
 
-// Evaluate returns allow or deny for a query name (FQDN with or without trailing dot, lowercased).
+// Evaluate returns the DNS admission decision, not a whole-address grant.
+// Parsed and PrepareClassic snapshots evaluate via their compiled domainIndex
+// in O(labels); callers that mutate a parsed policy in place must call
+// PrepareClassic before querying Evaluate or DomainPermissions.
 func (p *NetworkPolicy) Evaluate(domain string) string {
+	if !p.hasIndexedDomainPorts() {
+		return p.evaluateUnscopedDomain(domain)
+	}
+	if p.domainPermissions(domain, false).Allowed {
+		return ActionAllow
+	}
+	return ActionDeny
+}
+
+func (p *NetworkPolicy) evaluateUnscopedDomain(domain string) string {
 	if p == nil {
 		return ActionDeny
 	}
 	domain = strings.ToLower(strings.TrimSuffix(domain, "."))
 
-	if p.domainIndex != nil {
-		if action, ok := p.domainIndex.match(domain); ok {
-			if action == "" {
-				return ActionDeny
-			}
-			return action
+	if rule, ok := p.matchPortlessDomainRule(domain); ok {
+		if rule.action == "" {
+			return ActionDeny
 		}
-	} else {
-		// Keep compatibility for policies built manually without ParsePolicy/ensureDefaults.
-		if action, ok := p.evaluateLinear(domain); ok {
-			return action
-		}
+		return rule.action
 	}
 	if p.DefaultAction == "" {
 		return ActionDeny
@@ -126,18 +156,24 @@ func (p *NetworkPolicy) Evaluate(domain string) string {
 }
 
 func (p *NetworkPolicy) evaluateLinear(domain string) (string, bool) {
-	for _, r := range p.Egress {
-		if r.targetKind != targetDomain {
+	rule, ok := p.evaluateLinearRule(domain)
+	return rule.action, ok
+}
+
+func (p *NetworkPolicy) evaluateLinearRule(domain string) (compiledDomainRule, bool) {
+	for i, r := range p.Egress {
+		if !isDomainRule(r) || len(r.Ports) != 0 {
 			continue
 		}
 		if r.matchesDomain(domain) {
-			if r.Action == "" {
-				return ActionDeny, true
+			action := strings.ToLower(strings.TrimSpace(r.Action))
+			if action == "" {
+				action = ActionDeny
 			}
-			return r.Action, true
+			return compiledDomainRule{index: i, action: action}, true
 		}
 	}
-	return "", false
+	return compiledDomainRule{}, false
 }
 
 func ensureDefaults(p *NetworkPolicy) *NetworkPolicy {
@@ -151,7 +187,17 @@ func ensureDefaults(p *NetworkPolicy) *NetworkPolicy {
 	return p
 }
 
+// normalizePolicy strictly normalizes non-scoped policies (including PATCH
+// rule validation and merge paths), rejecting any domain rule with ports.
 func normalizePolicy(p *NetworkPolicy) error {
+	return normalizePolicyWithDomainPorts(p, false)
+}
+
+func normalizeClassicPolicy(p *NetworkPolicy) error {
+	return normalizePolicyWithDomainPorts(p, true)
+}
+
+func normalizePolicyWithDomainPorts(p *NetworkPolicy, allowDomainPorts bool) error {
 	p.DefaultAction = strings.ToLower(strings.TrimSpace(p.DefaultAction))
 	if p.DefaultAction == "" {
 		p.DefaultAction = ActionDeny
@@ -176,7 +222,7 @@ func normalizePolicy(p *NetworkPolicy) error {
 		}
 
 		if r.Target == "" {
-			if len(r.Ports) == 0 {
+			if len(r.Ports) == 0 && len(r.PortRanges) == 0 {
 				return fmt.Errorf("egress target cannot be empty")
 			}
 			// No target: this rule scopes by port alone, across all destinations.
@@ -194,8 +240,8 @@ func normalizePolicy(p *NetworkPolicy) error {
 			continue
 		}
 		r.targetKind = targetDomain
-		if len(r.Ports) > 0 {
-			return fmt.Errorf("egress target %q: ports are not supported for domain targets yet", r.Target)
+		if len(r.Ports) > 0 && !allowDomainPorts {
+			return fmt.Errorf("egress target %q: %w", r.Target, ErrDomainPortsUnsupported)
 		}
 	}
 	return nil
@@ -341,8 +387,7 @@ func (p *NetworkPolicy) PortScopedRules() (deny, allow []PortScopedRule) {
 		case targetPortOnly:
 			// rule.Target stays "": applies to all destinations.
 		default:
-			// Domain targets never carry ports; normalizePolicy rejects that
-			// combination before a policy reaches this point.
+			// Domain port rules are enforced by DNS-learned endpoint leases.
 			continue
 		}
 		if r.Action == ActionAllow {

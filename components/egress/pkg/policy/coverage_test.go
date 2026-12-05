@@ -16,6 +16,7 @@ package policy
 
 import (
 	"encoding/json"
+	"slices"
 	"testing"
 
 	"github.com/alibaba/opensandbox/egress/pkg/hostselector"
@@ -46,12 +47,16 @@ func TestAllowsEntireHostSelector(t *testing.T) {
 		{"default deny", "*.example.com", "deny", nil, false},
 		{"default allow retains deny", "*.example.com", "allow", []EgressRule{{Action: "deny", Target: "private.example.com"}}, false},
 		{"invalid bound selector", "*.*.example.com", "allow", nil, false},
+		{"scoped wildcard then denied leaf", "*.example.com", "deny", []EgressRule{{Action: "allow", Target: "*.example.com", Ports: []int{443}}, {Action: "deny", Target: "private.example.com"}}, false},
+		{"scoped wildcard alone is not portless coverage", "*.example.com", "deny", []EgressRule{{Action: "allow", Target: "*.example.com", Ports: []int{443}}}, false},
+		{"scoped exact alone is not portless coverage", "api.example.com", "deny", []EgressRule{{Action: "allow", Target: "api.example.com", Ports: []int{443}}}, false},
+		{"portless allow covers despite unrelated scoped rule", "*.example.com", "deny", []EgressRule{{Action: "allow", Target: "*.other.test", Ports: []int{443}}, {Action: "allow", Target: "*.example.com"}, {Action: "deny", Target: "private.example.com"}}, true},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			raw, err := json.Marshal(NetworkPolicy{DefaultAction: tc.fallback, Egress: tc.rules})
 			require.NoError(t, err)
-			pol, err := ParsePolicy(string(raw))
+			pol, err := ParseClassicPolicy(string(raw))
 			require.NoError(t, err)
 			require.Equal(t, tc.want, pol.AllowsEntireHostSelector(tc.host))
 		})
@@ -76,10 +81,11 @@ func TestAllowsEntireHostSelectorPositiveProofMatchesEvaluator(t *testing.T) {
 		fallback := ActionAllow
 		if i&1 == 1 {
 			fallback = ActionDeny
+			rules = slices.Insert(rules, (i/2)%(len(rules)+1), EgressRule{Action: ActionAllow, Target: "*.example.com", Ports: []int{443}})
 		}
 		raw, err := json.Marshal(NetworkPolicy{DefaultAction: fallback, Egress: rules})
 		require.NoError(t, err)
-		pol, err := ParsePolicy(string(raw))
+		pol, err := ParseClassicPolicy(string(raw))
 		require.NoError(t, err)
 		for _, binding := range []string{"*.example.com", "*.secret.example.com", "api.example.com"} {
 			if !pol.AllowsEntireHostSelector(binding) {
@@ -90,8 +96,109 @@ func TestAllowsEntireHostSelectorPositiveProofMatchesEvaluator(t *testing.T) {
 			for _, host := range hosts {
 				if selector.Matches(host) {
 					require.Equal(t, ActionAllow, pol.Evaluate(host), "positive proof for %s permitted denied %s under %s", binding, host, raw)
+					require.True(t, pol.DomainPermissions(host).Unrestricted, "portless proof for %s includes scoped-only %s under %s", binding, host, raw)
 				}
 			}
 		}
+	}
+}
+
+func TestHostCoverageMutatedAndUnindexedEquivalence(t *testing.T) {
+	// Mutating Action or Target on an already-parsed portless policy must not reuse stale domainIndex.
+	mutatedAction, err := ParsePolicy(`{"defaultAction":"deny","egress":[{"action":"allow","target":"api.example.com"}]}`)
+	require.NoError(t, err)
+	mutatedAction.Egress[0].Action = ActionDeny
+	cov := NewHostCoverage(mutatedAction)
+	require.False(t, cov.HasDomainPorts())
+	require.False(t, cov.AllowsDomain("api.example.com"))
+	require.False(t, cov.AllowsEntireHostSelector("api.example.com"))
+	require.False(t, mutatedAction.AllowsEntireHostSelector("api.example.com"))
+
+	mutatedTarget, err := ParsePolicy(`{"defaultAction":"deny","egress":[{"action":"allow","target":"api.example.com"}]}`)
+	require.NoError(t, err)
+	mutatedTarget.Egress[0].Target = "other.example.com"
+	cov = NewHostCoverage(mutatedTarget)
+	require.False(t, cov.AllowsDomain("api.example.com"))
+	require.False(t, cov.AllowsEntireHostSelector("api.example.com"))
+	require.True(t, cov.AllowsDomain("other.example.com"))
+	require.True(t, cov.AllowsEntireHostSelector("other.example.com"))
+
+	// Removing Ports from a parsed scoped policy restores full portless coverage.
+	scopedToPortless, err := ParseClassicPolicy(`{"defaultAction":"deny","egress":[{"action":"allow","target":"api.example.com","ports":[443]}]}`)
+	require.NoError(t, err)
+	scopedToPortless.Egress[0].Ports = nil
+	cov = NewHostCoverage(scopedToPortless)
+	require.False(t, cov.HasDomainPorts())
+	require.True(t, cov.AllowsDomain("api.example.com"))
+	require.True(t, cov.AllowsEntireHostSelector("api.example.com"))
+
+	// Unindexed struct literal with mixed-case actions matches parsed JSON identically.
+	literal := &NetworkPolicy{
+		DefaultAction: "DENY",
+		Egress: []EgressRule{
+			{Action: "DENY", Target: "secret.example.com"},
+			{Action: "ALLOW", Target: "*.EXAMPLE.COM."},
+			{Action: "ALLOW", Target: "db.internal", Ports: []int{5432}},
+		},
+	}
+	parsed, err := ParseClassicPolicy(`{"defaultAction":"deny","egress":[
+		{"action":"deny","target":"secret.example.com"},
+		{"action":"allow","target":"*.example.com"},
+		{"action":"allow","target":"db.internal","ports":[5432]}
+	]}`)
+	require.NoError(t, err)
+	litCov, parsedCov := NewHostCoverage(literal), NewHostCoverage(parsed)
+	require.True(t, litCov.HasDomainPorts())
+	for _, host := range []string{"api.example.com", "secret.example.com", "db.internal", "*.example.com", "*.sub.example.com"} {
+		require.Equal(t, parsedCov.AllowsEntireHostSelector(host), litCov.AllowsEntireHostSelector(host), host)
+		require.Equal(t, parsed.AllowsEntireHostSelector(host), litCov.AllowsEntireHostSelector(host), host)
+	}
+}
+
+func BenchmarkHostCoverageExactHosts(b *testing.B) {
+	makeRules := func(scoped bool) []EgressRule {
+		rules := make([]EgressRule, 0, 200)
+		for i := range 199 {
+			rules = append(rules, EgressRule{Action: ActionAllow, Target: "svc" + string(rune('a'+(i%26))) + string(rune('0'+(i/26))) + ".example.com"})
+		}
+		if scoped {
+			rules = append(rules, EgressRule{Action: ActionAllow, Target: "db.example.com", Ports: []int{5432}})
+		} else {
+			rules = append(rules, EgressRule{Action: ActionAllow, Target: "db.example.com"})
+		}
+		return rules
+	}
+	hosts := []string{"svca0.example.com", "svcz3.example.com", "db.example.com", "missing.example.com"}
+
+	portlessJSON, err := json.Marshal(NetworkPolicy{DefaultAction: ActionDeny, Egress: makeRules(false)})
+	require.NoError(b, err)
+	portless, err := ParsePolicy(string(portlessJSON))
+	require.NoError(b, err)
+
+	mixedJSON, err := json.Marshal(NetworkPolicy{DefaultAction: ActionDeny, Egress: makeRules(true)})
+	require.NoError(b, err)
+	mixed, err := ParseClassicPolicy(string(mixedJSON))
+	require.NoError(b, err)
+
+	unindexed := &NetworkPolicy{DefaultAction: ActionDeny, Egress: makeRules(false)}
+
+	for _, tc := range []struct {
+		name string
+		pol  *NetworkPolicy
+	}{
+		{"portless", portless},
+		{"mixed", mixed},
+		{"unindexed", unindexed},
+	} {
+		b.Run(tc.name, func(b *testing.B) {
+			for b.Loop() {
+				cov := NewHostCoverage(tc.pol)
+				for range 64 {
+					for _, h := range hosts {
+						_ = cov.AllowsEntireHostSelector(h)
+					}
+				}
+			}
+		})
 	}
 }

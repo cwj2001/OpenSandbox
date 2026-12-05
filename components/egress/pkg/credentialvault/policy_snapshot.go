@@ -51,12 +51,16 @@ func (v *Store) FreezeForPolicy(pol *policy.NetworkPolicy) (*PolicySnapshot, err
 	}
 	v.mu.RLock()
 	defer v.mu.RUnlock()
-	if err := v.validateCandidate(v.credentials, v.bindings, pol); err != nil {
+	var coverage policy.HostCoverage
+	if len(v.bindings) > 0 && pol != nil {
+		coverage = policy.NewHostCoverage(pol)
+	}
+	if err := v.validateCandidateWithCoverage(v.credentials, v.bindings, pol, coverage); err != nil {
 		return nil, fmt.Errorf("%w: %w", ErrInvalidCandidate, err)
 	}
 	for _, binding := range v.bindings {
 		for _, host := range binding.Match.Hosts {
-			if !pol.AllowsEntireHostSelector(host) {
+			if !coverage.AllowsEntireHostSelector(host) {
 				return nil, fmt.Errorf("binding %q host %q is not entirely allowed by egress policy: %w", binding.Name, host, ErrInvalidCandidate)
 			}
 		}

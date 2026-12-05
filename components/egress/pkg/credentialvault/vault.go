@@ -526,11 +526,26 @@ func (v *Store) Ready(ctx context.Context) error {
 }
 
 func (v *Store) validateCandidate(credentials map[string]record, bindings map[string]Binding, pol *policy.NetworkPolicy) error {
+	var coverage policy.HostCoverage
+	if len(bindings) > 0 && pol != nil {
+		coverage = policy.NewHostCoverage(pol)
+	}
+	return v.validateCandidateWithCoverage(credentials, bindings, pol, coverage)
+}
+
+func (v *Store) validateCandidateWithCoverage(credentials map[string]record, bindings map[string]Binding, pol *policy.NetworkPolicy, coverage policy.HostCoverage) error {
 	if len(bindings) > 0 && pol == nil {
 		return fmt.Errorf("credential vault bindings require an egress policy")
 	}
-	if len(bindings) > 0 && pol.DefaultAction != policy.ActionDeny {
-		log.Warnf("credential vault: default-allow egress policy is deprecated and may allow credential destination bypass; use defaultAction=deny")
+	if len(bindings) > 0 {
+		if coverage.HasDomainPorts() {
+			if err := pol.ValidateClassicDomainPorts(); err != nil {
+				return fmt.Errorf("invalid egress policy: %w", err)
+			}
+		}
+		if pol.DefaultAction != policy.ActionDeny {
+			log.Warnf("credential vault: default-allow egress policy is deprecated and may allow credential destination bypass; use defaultAction=deny")
+		}
 	}
 	if err := v.validateExchangeAdmission(credentials); err != nil {
 		return err
@@ -542,7 +557,7 @@ func (v *Store) validateCandidate(credentials map[string]record, bindings map[st
 		if err := validateAuthSourceCrossLock(b, credentials); err != nil {
 			return err
 		}
-		if err := v.validateBindingPolicy(b, pol); err != nil {
+		if err := v.validateBindingPolicyWithCoverage(b, pol, coverage); err != nil {
 			return err
 		}
 	}
@@ -581,6 +596,10 @@ func (v *Store) validateExchangeAdmission(credentials map[string]record) error {
 }
 
 func (v *Store) validateBindingPolicy(b Binding, pol *policy.NetworkPolicy) error {
+	return v.validateBindingPolicyWithCoverage(b, pol, policy.NewHostCoverage(pol))
+}
+
+func (v *Store) validateBindingPolicyWithCoverage(b Binding, pol *policy.NetworkPolicy, coverage policy.HostCoverage) error {
 	if v.liveAdmission && slices.Contains(b.Match.Schemes, "https") {
 		for _, host := range b.Match.Hosts {
 			// Match the snapshot's exclusion of wildcards with an empty DNS language.
@@ -597,7 +616,7 @@ func (v *Store) validateBindingPolicy(b Binding, pol *policy.NetworkPolicy) erro
 		}
 	}
 	for _, host := range b.Match.Hosts {
-		if !explicitAllowCoversHost(pol, host) {
+		if !explicitAllowCoversHostWithCoverage(pol, coverage, host) {
 			return fmt.Errorf("binding %q host %q is not allowed by egress policy", b.Name, host)
 		}
 		if !v.liveAdmission && bindingHostMatchesIgnoreHosts(host) {
@@ -1276,6 +1295,10 @@ func isValidCredentialFQDN(host string) bool {
 }
 
 func explicitAllowCoversHost(pol *policy.NetworkPolicy, host string) bool {
+	return explicitAllowCoversHostWithCoverage(pol, policy.NewHostCoverage(pol), host)
+}
+
+func explicitAllowCoversHostWithCoverage(pol *policy.NetworkPolicy, coverage policy.HostCoverage, host string) bool {
 	if pol == nil {
 		return false
 	}
@@ -1283,10 +1306,15 @@ func explicitAllowCoversHost(pol *policy.NetworkPolicy, host string) bool {
 	if host == "" {
 		return false
 	}
-	if strings.HasPrefix(host, "*.") {
-		return pol.Evaluate("probe."+strings.TrimPrefix(host, "*.")) == policy.ActionAllow
+	if coverage.HasDomainPorts() {
+		// No scheme port is supplied here. Use the same portless selector
+		// proof as FreezeForPolicy, not DNS admission for one probe name.
+		return coverage.AllowsEntireHostSelector(host)
 	}
-	return pol.Evaluate(host) == policy.ActionAllow
+	if strings.HasPrefix(host, "*.") {
+		return coverage.AllowsDomain("probe." + strings.TrimPrefix(host, "*."))
+	}
+	return coverage.AllowsDomain(host)
 }
 
 func bindingHostMatchesIgnoreHosts(host string) bool {

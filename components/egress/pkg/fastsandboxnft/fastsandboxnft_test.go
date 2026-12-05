@@ -1645,3 +1645,133 @@ func TestReRegistrationGatewayFamilyAndMappedIPv4(t *testing.T) {
 	require.Contains(t, script, "add element inet opensandbox-fast-sandbox mitm_input_v6 { fd00::5 : jump subj_s_u_1_in }")
 	require.Contains(t, script, "add element inet opensandbox-fast-sandbox mitm_gw_drop_v6 { fd00::5 . fd00::1 }")
 }
+
+func TestFastSandboxRejectsDomainPortPolicies(t *testing.T) {
+	runner := &fakeRunner{}
+	a := NewApplier(runner.Run)
+	ctx := context.Background()
+	s := subject.FromSandboxUID("u-1")
+	require.NoError(t, a.ApplyDenyFirst(ctx, s, testSlot("u-1", "10.0.0.5")))
+	plain, err := policy.ParsePolicy(`{"defaultAction":"deny","egress":[{"action":"allow","target":"8.8.8.8"}]}`)
+	require.NoError(t, err)
+	require.NoError(t, a.ApplyPolicy(ctx, s, plain))
+
+	scoped, err := policy.ParseClassicPolicy(`{"defaultAction":"deny","egress":[{"action":"allow","target":"api.example.com","ports":[443]}]}`)
+	require.NoError(t, err)
+	before := runner.count()
+	err = a.ApplyPolicy(ctx, s, scoped)
+	require.ErrorIs(t, err, policy.ErrDomainPortsUnsupported)
+	require.Equal(t, nftables.ApplyUnchanged, nftables.ApplyEffectOf(err))
+	err = a.ApplyAlwaysRulesReload(ctx, []policy.PortRange{{Lo: 1, Hi: 21}}, map[subject.Subject]*policy.NetworkPolicy{s: scoped})
+	require.ErrorIs(t, err, policy.ErrDomainPortsUnsupported)
+	require.Equal(t, nftables.ApplyUnchanged, nftables.ApplyEffectOf(err))
+
+	// Mutating an already-parsed portless or non-domain rule into a domain-port rule must still fail closed.
+	for _, tc := range []struct {
+		name   string
+		raw    string
+		mutate func(*policy.NetworkPolicy)
+	}{
+		{
+			name:   "portless_domain_add_ports",
+			raw:    `{"defaultAction":"deny","egress":[{"action":"allow","target":"api.example.com"}]}`,
+			mutate: func(p *policy.NetworkPolicy) { p.Egress[0].Ports = []int{443} },
+		},
+		{
+			name:   "ip_with_ports_to_domain",
+			raw:    `{"defaultAction":"deny","egress":[{"action":"allow","target":"1.2.3.4","ports":[5432]}]}`,
+			mutate: func(p *policy.NetworkPolicy) { p.Egress[0].Target = "db.internal" },
+		},
+		{
+			name:   "cidr_with_ports_to_wildcard_domain",
+			raw:    `{"defaultAction":"deny","egress":[{"action":"allow","target":"10.0.0.0/24","ports":[443]}]}`,
+			mutate: func(p *policy.NetworkPolicy) { p.Egress[0].Target = "*.internal" },
+		},
+		{
+			name:   "port_only_to_domain",
+			raw:    `{"defaultAction":"deny","egress":[{"action":"allow","ports":[443]}]}`,
+			mutate: func(p *policy.NetworkPolicy) { p.Egress[0].Target = "api.example.com" },
+		},
+	} {
+		mutated, err := policy.ParsePolicy(tc.raw)
+		require.NoError(t, err, tc.name)
+		tc.mutate(mutated)
+		err = a.ApplyPolicy(ctx, s, mutated)
+		require.ErrorIs(t, err, policy.ErrDomainPortsUnsupported, tc.name)
+		require.Equal(t, nftables.ApplyUnchanged, nftables.ApplyEffectOf(err), tc.name)
+		err = a.ApplyAlwaysRulesReload(ctx, []policy.PortRange{{Lo: 1, Hi: 21}}, map[subject.Subject]*policy.NetworkPolicy{s: mutated})
+		require.ErrorIs(t, err, policy.ErrDomainPortsUnsupported, tc.name)
+		require.Equal(t, nftables.ApplyUnchanged, nftables.ApplyEffectOf(err), tc.name)
+	}
+
+	// Hand-constructed struct-literal domain-port rules must also fail closed as unsupported.
+	literalScoped := &policy.NetworkPolicy{
+		DefaultAction: policy.ActionDeny,
+		Egress: []policy.EgressRule{
+			{Action: policy.ActionDeny, Target: "api.example.com", Ports: []int{443}},
+		},
+	}
+	err = a.ApplyPolicy(ctx, s, literalScoped)
+	require.ErrorIs(t, err, policy.ErrDomainPortsUnsupported)
+	require.Equal(t, nftables.ApplyUnchanged, nftables.ApplyEffectOf(err))
+	err = a.ApplyAlwaysRulesReload(ctx, []policy.PortRange{{Lo: 1, Hi: 21}}, map[subject.Subject]*policy.NetworkPolicy{s: literalScoped})
+	require.ErrorIs(t, err, policy.ErrDomainPortsUnsupported)
+	require.Equal(t, nftables.ApplyUnchanged, nftables.ApplyEffectOf(err))
+	require.Equal(t, before, runner.count(), "rejected domain-port policies must not submit nft scripts")
+
+	// Pre-run unknown-subject and rejected-lease failures also report ApplyUnchanged while preserving sentinel errors.
+	err = a.ApplyPolicy(ctx, subject.FromSandboxUID("ghost"), plain)
+	require.ErrorIs(t, err, ErrUnknownSubject)
+	require.Equal(t, nftables.ApplyUnchanged, nftables.ApplyEffectOf(err))
+	err = a.AddResolvedIPs(ctx, s, "denied.example.com", []nftables.ResolvedIP{{Addr: netip.MustParseAddr("192.0.2.1"), TTL: time.Minute}})
+	require.ErrorIs(t, err, ErrLeaseRejected)
+	require.Equal(t, nftables.ApplyUnchanged, nftables.ApplyEffectOf(err))
+
+	// Canceled contexts must fail fast as ApplyUnchanged before validating policies.
+	canceledCtx, cancel := context.WithCancel(ctx)
+	cancel()
+	beforeCancel := runner.count()
+	err = a.ApplyPolicy(canceledCtx, s, literalScoped)
+	require.ErrorIs(t, err, context.Canceled)
+	require.Equal(t, nftables.ApplyUnchanged, nftables.ApplyEffectOf(err))
+	err = a.ApplyAlwaysRulesReload(canceledCtx, []policy.PortRange{{Lo: 1, Hi: 21}}, map[subject.Subject]*policy.NetworkPolicy{s: literalScoped})
+	require.ErrorIs(t, err, context.Canceled)
+	require.Equal(t, nftables.ApplyUnchanged, nftables.ApplyEffectOf(err))
+	require.Equal(t, beforeCancel, runner.count())
+
+	// An unsupported domain-port policy must fail fast before entering the
+	// policy batch queue, returning before an in-flight batch leader completes.
+	leaderInFlight := make(chan struct{})
+	releaseLeader := make(chan struct{})
+	var blockOnce sync.Once
+	blocking := NewApplier(func(_ context.Context, script string) ([]byte, error) {
+		if strings.Contains(script, "1.1.1.1") {
+			blockOnce.Do(func() {
+				close(leaderInFlight)
+				<-releaseLeader
+			})
+		}
+		return nil, nil
+	})
+	s2 := subject.FromSandboxUID("u-2")
+	require.NoError(t, blocking.ApplyDenyFirst(ctx, s, testSlot("u-1", "10.0.0.5")))
+	require.NoError(t, blocking.ApplyDenyFirst(ctx, s2, testSlot("u-2", "10.0.0.6")))
+	updated, err := policy.ParsePolicy(`{"defaultAction":"deny","egress":[{"action":"allow","target":"1.1.1.1"}]}`)
+	require.NoError(t, err)
+	leaderDone := make(chan error, 1)
+	go func() { leaderDone <- blocking.ApplyPolicy(ctx, s2, updated) }()
+	<-leaderInFlight
+
+	invalidDone := make(chan error, 1)
+	go func() { invalidDone <- blocking.ApplyPolicy(ctx, s, scoped) }()
+	select {
+	case err := <-invalidDone:
+		require.ErrorIs(t, err, policy.ErrDomainPortsUnsupported)
+		require.Equal(t, nftables.ApplyUnchanged, nftables.ApplyEffectOf(err))
+	case <-time.After(2 * time.Second):
+		close(releaseLeader)
+		t.Fatal("unsupported domain-port policy waited behind an in-flight batch leader")
+	}
+	close(releaseLeader)
+	require.NoError(t, <-leaderDone)
+}
