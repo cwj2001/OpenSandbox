@@ -1,0 +1,51 @@
+docs/architecture/network/egress.md
+  s_bd1695d1bce4ad::t_af94662334e960 41
+components/egress/pkg/nftables/connections_linux_test.go
+  s_bd1695d1bce4ad::t_39d76da62242f7 21,31,121-322
+components/egress/pkg/nftables/dynamic.go
+  s_bd1695d1bce4ad::t_16ddc9bac4885d 55-59,125,135,154,184-195,387,389-393,400
+components/egress/pkg/nftables/scoped_leases.go
+  s_bd1695d1bce4ad::t_8fa7e8bdfb2846 416-417
+  s_bd1695d1bce4ad::t_4fd63eb47cbe70 76-99,102,116-136,139,143-174,204-205,212,266-285,296-298,300-303,305-389,391-415,418-424,426-429,433-468
+.github/workflows/egress-test.yml
+  s_bd1695d1bce4ad::t_c7fff5db3559e3 108
+components/egress/pkg/nftables/manager.go
+  s_bd1695d1bce4ad::t_63469e0825dbe8 106,108,278,337,360,362,480,493-498,648,652
+components/egress/pkg/nftables/conntrack_linux.go
+  s_bd1695d1bce4ad::t_f7179af0eb2b12 99-505
+  s_9a20989a1e9a59::t_0f6e09e005d7ef 20-25,30-31,60-98,506-507
+components/egress/pkg/nftables/connections_other.go
+  s_bd1695d1bce4ad::t_235a2ccb3b5dff 34-35
+  s_9a20989a1e9a59::t_07019ad28180b9 21,33,36
+components/egress/pkg/nftables/connection_tracker.go
+  s_bd1695d1bce4ad::t_d91def6c1d5821 22,32-36,53-57,81,86,90-118,122,135-142,151-188,198-203,263-266,311-313
+components/egress/pkg/nftables/scoped_leases_linux_test.go
+  s_bd1695d1bce4ad::t_df44b9d66ed7f4 17,56-74,76,110-121,131-148,188-219,320-324,327-329,331-339,469-562
+  s_9a20989a1e9a59::t_0cc3ad2f11d772 563
+components/egress/pkg/nftables/withdrawal_echo_linux_test.go
+  s_bd1695d1bce4ad::t_149cdb6d817e8e 57-74,81-85,89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cfd0a91f6148d8293d9c5118a76c43ac1fb91a4b",
+  "prompts": {},
+  "sessions": {
+    "s_9a20989a1e9a59": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "1cedd2d5-9d75-4cb4-932c-c84d3fc51ac7",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_bd1695d1bce4ad": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "0d272cd8-0ad4-4dd3-a689-58622828ad81",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
