@@ -39,6 +39,7 @@ components/egress/pkg/nftables/connection_tracker.go
   s_9a20989a1e9a59::t_e97dd37f234788 271
   s_bd1695d1bce4ad::t_a90ab26433ca87 252-253,260-261
   s_bd1695d1bce4ad::t_91120c201c1f39 267
+  s_bd1695d1bce4ad::t_73ef1a300e3369 161-166
 components/egress/pkg/nftables/quiescence_test.go
   s_bd1695d1bce4ad::t_3273e68aab5e1a 461
 components/egress/pkg/nftables/scoped_leases_linux_test.go
@@ -98,6 +99,7 @@ components/egress/pkg/nftables/scoped_leases_linux_test.go
   s_bd1695d1bce4ad::t_03afd5d867a276 1037,1039-1040,1055,1057-1063
   s_bd1695d1bce4ad::t_bcbfa966df91a9 1121,1130,1133-1137,1258
   s_bd1695d1bce4ad::t_023155a03e4803 1150,1153-1154,1156-1159,1162,1166-1167,1170-1171,1177-1189,1191-1195,1197
+  s_bd1695d1bce4ad::t_9ce925fb8f0262 1036,1038,1041-1054,1056
 components/egress/pkg/nftables/scoped_leases.go
   s_bd1695d1bce4ad::t_52704f65f4a6d8 71,77-78,97-100
   s_bd1695d1bce4ad::t_b6dc4ebe0e5134 51,58-59,431
