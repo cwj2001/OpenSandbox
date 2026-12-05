@@ -1,0 +1,60 @@
+docs/guides/egress-drop-telemetry.md
+  h_80542e13e8372a 57-58,63
+.github/workflows/egress-test.yml
+  h_80542e13e8372a 65
+components/egress/pkg/droptelemetry/runtime.go
+  h_80542e13e8372a 38-46,49-65,106,110,112,126,128-130,132,136-144,147-154,157-158,161-168,171-175,195,197-199,247-249,252-261,264,268-273,275,279-281,287-290,292-294,297,299,301,305-331,336,348-353,356-370,373,375,377-378,380,385-386,391,394-395,401,404-405,409
+  h_80542e13e8372a 47-48,145-146,155-156,159-160,262-263,265-267,274,276-278,282-286
+components/egress/pkg/subject/registry_test.go
+  h_80542e13e8372a 22,368,388-398,400-402,405,407-410,412,415-416,418-425,427-428,431-435,437-441,451-452,454-456,469
+  h_80542e13e8372a 20,369-387,399,403-404,406,411,413-414,417,426,429-430,436,442-450,453,457-468
+docs/guides/telemetry.md
+  h_80542e13e8372a 264-265,272
+components/egress/pkg/droptelemetry/packet.go
+  h_80542e13e8372a 19,21,24-35,37-60,135
+components/egress/drop_telemetry.go
+  h_80542e13e8372a 22-23,31,34-46,48-83,85-92,96-138,142-168,170-189,193-204,206-217,231-243,248,262-265,267,269,272
+  h_80542e13e8372a 47,84,93-95,139-141
+components/egress/pkg/droptelemetry/nflog_linux.go
+  h_80542e13e8372a 45,49-54,60,64,79,88-110
+components/internal/logger/unsampled_test.go
+  h_80542e13e8372a 1-118,120-121,123-218,221-232,234-276
+  h_80542e13e8372a 119,122,219-220,233
+components/egress/pkg/droptelemetry/kernel_linux_test.go
+  h_80542e13e8372a 160
+components/egress/pkg/subject/registry.go
+  h_80542e13e8372a 21,57,185-187,190,192,200,235,248-252,254-255,259-282
+  h_80542e13e8372a 37-38,115,117-118,188-189,191,197,206,209,222,231-234,236-239,253,256-258
+components/egress/pkg/telemetry/drop.go
+  h_80542e13e8372a 28-38,55-58,83-87,115-123
+components/egress/drop_telemetry_test.go
+  h_80542e13e8372a 19,22-28,33-36,62-63,66,74,166-261,266-276,280-432,441-479
+  h_80542e13e8372a 262-265,277-279,433-440
+components/egress/pkg/droptelemetry/packet_test.go
+  h_80542e13e8372a 44,50,81-82,89,104-117,121-124,126
+  h_80542e13e8372a 118-120,125
+docs/architecture/network/egress-drop-telemetry.md
+  h_80542e13e8372a 32,34,36-42
+components/egress/main.go
+  h_80542e13e8372a 312-313,316-322,325-336,338-342
+components/internal/logger/zap.go
+  h_80542e13e8372a 20,31-33,139,141-145,147,155,157-161,207-390,453-454
+components/egress/pkg/droptelemetry/nflog_linux_test.go
+  h_80542e13e8372a 1-196,198-220,222-247,249-252,260-286,288-307
+  h_80542e13e8372a 197,221,248,253-259,287
+components/egress/pkg/telemetry/drop_test.go
+  h_80542e13e8372a 38,47-50,57,61,107-112,123-127
+components/egress/pkg/droptelemetry/nflog_other.go
+  h_80542e13e8372a 27-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3eb299423ec63343c0aad0720700973c3ee6ac13",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
