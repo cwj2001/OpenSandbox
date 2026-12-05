@@ -1,0 +1,47 @@
+sdks/sandbox/python/src/opensandbox/sync/services/sandbox.py
+  h_80542e13e8372a 113,118-121
+docs/guides/index.md
+  h_80542e13e8372a 21
+sdks/sandbox/python/src/opensandbox/adapters/converter/sandbox_model_converter.py
+  h_80542e13e8372a 376,380-382,406-420,437
+sdks/sandbox/python/src/opensandbox/adapters/sandboxes_adapter.py
+  h_80542e13e8372a 234,249
+sdks/sandbox/python/src/opensandbox/services/sandbox.py
+  h_80542e13e8372a 112,117-120,129-130
+sdks/sandbox/python/tests/test_sandbox_sync_business_logic.py
+  h_80542e13e8372a 679,689
+docs/.vitepress/config.mts
+  h_80542e13e8372a 235-238
+tests/python/Makefile
+  h_80542e13e8372a 1,10,44-50
+sdks/sandbox/python/tests/test_template_adapter.py
+  h_80542e13e8372a 18-19,21,24-26,32,39,44,598-615,617-661,663-666,668-670,672-674,677,679-692,697-735
+  h_80542e13e8372a 616,662,667,671,675-676,678,693-696
+tests/python/tests/test_fsb_workspace_e2e.py
+  h_80542e13e8372a 1-23,25-27,29-52,54-67,72-92,151-158,161-164,166-168,172-196,198-201,203-224,228-231,233-241,243-251,254-256,258,260-266,280,287,293-294
+  h_80542e13e8372a 24,28,53,68-71,93-150,159-160,165,169-171,197,202,225-227,232,242,252-253,257,259,267-279,281-286,288-292
+sdks/sandbox/python/src/opensandbox/sync/sandbox.py
+  h_80542e13e8372a 618,628-631,644-648,689
+sdks/sandbox/python/src/opensandbox/sandbox.py
+  h_80542e13e8372a 637,647-650,663-667,706
+docs/guides/fast-sandbox-workspace-volumes.md
+  h_80542e13e8372a 1-187
+manifests/examples/fast-sandbox-workspace-pool.yaml
+  h_80542e13e8372a 1-172,176-203
+  h_80542e13e8372a 173-175
+sdks/sandbox/python/tests/test_sandbox_business_logic.py
+  h_80542e13e8372a 999,1009
+sdks/sandbox/python/src/opensandbox/sync/adapters/sandboxes_adapter.py
+  h_80542e13e8372a 192,207
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "064c406d08061542acac807aef0098ac84e536b7",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
