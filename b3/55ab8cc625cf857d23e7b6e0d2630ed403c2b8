@@ -1,0 +1,62 @@
+.github/workflows/egress-test.yml
+  h_80542e13e8372a 107-112
+components/egress/pkg/credentialvault/policy_snapshot_test.go
+  h_80542e13e8372a 25-26,112-118
+components/egress/pkg/credentialvault/vault.go
+  h_80542e13e8372a 1272-1276
+components/egress/pkg/nftables/connection_tracker.go
+  h_80542e13e8372a 22,111-122,124-133,143,160-163,201
+components/egress/pkg/nftables/connections_linux.go
+  h_80542e13e8372a 26,31-33,95-100
+components/egress/pkg/nftables/connections_linux_test.go
+  h_80542e13e8372a 41
+components/egress/pkg/nftables/connections_other.go
+  h_80542e13e8372a 25-27
+components/egress/pkg/nftables/containment_test.go
+  h_80542e13e8372a 45,50
+components/egress/pkg/nftables/dynamic.go
+  h_80542e13e8372a 55-59,103-104,125,135,154,168-172,178-182,190-199,346-347,364,373-376,381,389,391-395,456-469,471
+components/egress/pkg/nftables/established_drop_test.go
+  h_80542e13e8372a 295-301
+components/egress/pkg/nftables/manager.go
+  h_80542e13e8372a 93-94,104-106,108-110,204-207,228-230,239-242,259-260,277-287,294,302-303,321-322,338-339,345,375,388-389,398-402,441-443,447-448,454,456-462,522-530,564,620-621,626,664-667,780-782
+components/egress/pkg/nftables/quiescence_linux_test.go
+  h_80542e13e8372a 26,169-174,177,196,233
+components/egress/pkg/nftables/recovery_clock_linux_test.go
+  h_80542e13e8372a 1-242
+components/egress/pkg/nftables/scoped_leases.go
+  h_80542e13e8372a 1-263
+components/egress/pkg/nftables/scoped_leases_linux_test.go
+  h_80542e13e8372a 1-287
+components/egress/pkg/nftables/upstream_test.go
+  h_80542e13e8372a 38,60,86,117
+components/egress/pkg/policy/coverage.go
+  h_80542e13e8372a 23-25,38,42
+components/egress/pkg/policy/coverage_test.go
+  h_80542e13e8372a 19,50-53,59,84,88,99
+components/egress/pkg/policy/domain_index.go
+  h_80542e13e8372a 17-20,30-34,46-52,90-92,117-208
+components/egress/pkg/policy/domain_index_test.go
+  h_80542e13e8372a 1-190
+components/egress/pkg/policy/domain_ports.go
+  h_80542e13e8372a 1-154
+components/egress/pkg/policy/domain_ports_test.go
+  h_80542e13e8372a 1-71
+components/egress/pkg/policy/policy.go
+  h_80542e13e8372a 19,72-73,85-90,92-108,124,126-135,141-143,145,155,366
+components/egress/pkg/policy/policy_test.go
+  h_80542e13e8372a 147-171
+docs/architecture/network/egress.md
+  h_80542e13e8372a 41-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b355ab8cc625cf857d23e7b6e0d2630ed403c2b8",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
