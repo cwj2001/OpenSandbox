@@ -1,0 +1,135 @@
+components/egress/pkg/nftables/scoped_leases.go
+  s_bd1695d1bce4ad::t_0ae23424b9b2e3 71
+  s_bd1695d1bce4ad::t_1ee945ff5c2ee4 99,101-103,113-121,127,198-206,209,212,265-269,278-279
+  s_bd1695d1bce4ad::t_14154728499a61 183-192,196-197,207-208,210-211
+  s_bd1695d1bce4ad::t_226d83e231672a 22-24,37-41,47-50,52-57,60-61,83-86,124-126,128,180,223-224,234,237-242,244,248,257-258,260,264,272,274-276,283,296-304,307-309
+  s_bd1695d1bce4ad::t_43b727987c7df7 98,100,104-112,122-123,277
+  s_bd1695d1bce4ad::t_b6994bc611fc0b 245,251
+  s_bd1695d1bce4ad::t_7529957c67cb74 7,13,137-140,142-179
+  s_bd1695d1bce4ad::t_52704f65f4a6d8 69,75-80
+  h_80542e13e8372a 1-6,8-12,14-21,25-36,42-46,62-68,70,72-74,81-82,87-97,129-136,141,181-182,193-195,213-222,225-233,235-236,243,246-247,249-250,252-256,259,261,263,270-271,273,280-282,284-295,305-306,310-312
+  s_bd1695d1bce4ad::t_b6dc4ebe0e5134 51,58-59,262
+components/egress/pkg/droptelemetry/runtime.go
+  h_80542e13e8372a 287
+docs/architecture/network/egress.md
+  s_bd1695d1bce4ad::t_647fbbe536c412 43
+  h_80542e13e8372a 18,41-42,44
+  s_bd1695d1bce4ad::t_089c64b7b8325e 37
+components/egress/pkg/nftables/withdrawal_echo_linux_test.go
+  s_bd1695d1bce4ad::t_a229d34080adb9 16,30-42,44-69,71-72
+  h_80542e13e8372a 92-94,96-97,100,109
+components/egress/pkg/nftables/quiescence_test.go
+  s_bd1695d1bce4ad::t_3273e68aab5e1a 461
+components/egress/pkg/nftables/connection_tracker.go
+  s_bd1695d1bce4ad::t_a8ea3c6a16940a 186,190-192
+  s_bd1695d1bce4ad::t_997d096c965d55 146
+  s_bd1695d1bce4ad::t_80b3d4ad229d8d 178-181
+  s_bd1695d1bce4ad::t_985de11548f41a 187
+  s_bd1695d1bce4ad::t_2fcbbc250f79c2 30,34-35,42-43,46-48,151-156,200-202,204-210,263,277-293,297-299,303-304,310
+  s_bd1695d1bce4ad::t_d0e2a183f52b42 31-33,87,93,98,111-115,124-130,132,134,137-145,173,188,203,225,228
+components/egress/pkg/nftables/manager.go
+  h_80542e13e8372a 445-446
+  s_bd1695d1bce4ad::t_0149fb2f8f16bf 640,642-644,648
+  s_bd1695d1bce4ad::t_6d19b3345fa184 22,372-378,572-578,582-585,588-590,593-595,597-598,600,645
+  s_bd1695d1bce4ad::t_219024d71e22df 646-647
+  s_bd1695d1bce4ad::t_f55812cd02ddc1 108-109,145-151,353,382,586-587,591-592,602-603,628-632,689-690,702
+  s_bd1695d1bce4ad::t_da1aff80c1a0b5 94-95,106-107,110-112,226-231,265-266,292-293,312-317,325,333-334,380-381,386-387,410-412,420,433-434,443-444,447,483-485,492-493,496,500-510,601,636,700-701,703-704,719,722-725,763-766,876-878,882-884
+  s_8b987055336051::t_2c3c90f50fee38 720
+  s_bd1695d1bce4ad::t_6f4435b85913d8 351-352,718
+  s_bd1695d1bce4ad::t_9929ac2a2d322c 685-688,691,711-717
+components/egress/pkg/droptelemetry/runtime_test.go
+  h_80542e13e8372a 504
+.github/workflows/egress-test.yml
+  s_bd1695d1bce4ad::t_783993736a05f8 107-108
+components/egress/pkg/nftables/dynamic.go
+  s_bd1695d1bce4ad::t_d7ec370783aa8d 167,375-381,389
+  s_bd1695d1bce4ad::t_45fa88fa7f9517 103-104,170,354,357-358,390-391,393
+  s_bd1695d1bce4ad::t_70a6ce79b2530b 64-67,174-188,190,193-195,400-401,405-406,423-425
+  s_ad9196a56e9693::t_ecc3751ec81058 171
+  s_bd1695d1bce4ad::t_8abd6e85231f28 172-173,189,191-192,204-205,207,399,404,407-410
+  h_80542e13e8372a 355-356
+components/egress/pkg/nftables/established_drop_test.go
+  s_bd1695d1bce4ad::t_52054774159eff 624
+  s_bd1695d1bce4ad::t_412b07a30e9886 594,600,607,611,615-623
+components/egress/pkg/nftables/lease_kernel_linux_test.go
+  s_bd1695d1bce4ad::t_f8f8367da1d06a 84-93,99-100,132,138-139
+  s_bd1695d1bce4ad::t_990a185df35624 140
+components/egress/pkg/nftables/scoped_leases_linux_test.go
+  s_bd1695d1bce4ad::t_67e148ef57dada 382
+  s_bd1695d1bce4ad::t_9d00d5193a3482 268-271
+  s_bd1695d1bce4ad::t_ca2db1c3de0781 519-537,585-599
+  s_bd1695d1bce4ad::t_c8745336f4473a 117
+  s_bd1695d1bce4ad::t_4c1801de2ef694 26-32
+  s_bd1695d1bce4ad::t_2bf39e0328598c 381
+  s_bd1695d1bce4ad::t_b6e703a021df79 420
+  s_bd1695d1bce4ad::t_48740043717125 538-547,600-607
+  s_bd1695d1bce4ad::t_6da98daefb29fd 35,419,651
+  s_bd1695d1bce4ad::t_139beb10b14df3 209,214-217,394-396,401,410
+  s_bd1695d1bce4ad::t_6011d90a081230 77,248-249,254-256,258-261,272,274,276,282,284,287,348
+  s_bd1695d1bce4ad::t_84ff36060aaf12 471-482,548-584
+  s_bd1695d1bce4ad::t_4d01e8e285868a 399
+  s_bd1695d1bce4ad::t_cca73ba1b59de3 10,137-168
+  s_9a20989a1e9a59::t_54fc34e4fcf1ba 36
+  h_80542e13e8372a 1-9,11-15,17-25,33-34,48-55,70-73,78,81-89,91,94-98,108-111,118-122,134-136,169-173,175-184,186-196,200,205,219-222,225,227-229,231-232,237-238,243-244,275,277,283,285,349-350,353,371,385-388,397-398,400,405,408-409,414
+  s_bd1695d1bce4ad::t_70aabc29784cef 116
+  s_bd1695d1bce4ad::t_56a254338e0f79 174,273
+  s_bd1695d1bce4ad::t_c4bef20d3c7423 483-505,507-518
+  s_bd1695d1bce4ad::t_628a2e517813e7 506
+  s_bd1695d1bce4ad::t_dd802fd12004b9 236,415
+  s_bd1695d1bce4ad::t_66fc507d4db6dd 393
+  s_bd1695d1bce4ad::t_deeb0ee96d213f 68-69,74-75
+  s_bd1695d1bce4ad::t_75659592853f80 608-636
+  s_bd1695d1bce4ad::t_04c2e2af3132dc 293-294,299-309,323-345
+  s_bd1695d1bce4ad::t_96124a97f6c50f 37-47,56-67,76,79-80,90,92-93,99-107,112-115,123-133,197-199,201-204,210-212,218,223-224,226,230,233-235,239-242,245-247,250-253,257,262-267,278-281,286,288-292,347,351-352,354-370,372-380,383-384,389-392,402-404,411-413,416-418,421-423
+  s_bd1695d1bce4ad::t_721e60a373f85a 457-458,462-463
+  s_bd1695d1bce4ad::t_f92c891f6ee622 185,406-407
+  s_bd1695d1bce4ad::t_0055959ad60438 16,206-208,213
+  s_bd1695d1bce4ad::t_861a15e2a1b813 637-650
+  s_bd1695d1bce4ad::t_6fdc1f97b94a9a 295-298,310-322,346
+  s_bd1695d1bce4ad::t_a0292b10cac3f5 424-456,459-461,464-470
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9c78e57e1b2a6bc045e707e7ea77adcfc6215c62",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  },
+  "sessions": {
+    "s_8b987055336051": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "c33aa884-ae56-45e6-b7f6-cefeefe7b836",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_9a20989a1e9a59": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "1cedd2d5-9d75-4cb4-932c-c84d3fc51ac7",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_ad9196a56e9693": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "ca7b7fdd-d1fb-45c3-9970-f68cd725141a",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_bd1695d1bce4ad": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "0d272cd8-0ad4-4dd3-a689-58622828ad81",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": null
+    }
+  }
+}
