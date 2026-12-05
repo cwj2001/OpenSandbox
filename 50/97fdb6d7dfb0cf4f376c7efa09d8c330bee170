@@ -1,0 +1,86 @@
+components/egress/pkg/nftables/withdrawal_echo_linux_test.go
+  s_bd1695d1bce4ad::t_149cdb6d817e8e 57-74,81-85,89
+components/egress/pkg/nftables/connections_linux_test.go
+  s_bd1695d1bce4ad::t_9349d02b7d4a79 212,261,298,326
+  s_bd1695d1bce4ad::t_58076352a904ae 301
+  s_bd1695d1bce4ad::t_84e629330935f1 198,202,208,226,231-232,234,236-239,241,274,278,282-284,290
+  s_bd1695d1bce4ad::t_39d76da62242f7 21,31,121-197,199-201,203-207,209-211,213-225,227-230,233,235,240,242-260,262-273,275-277,279-281,285-289,291-297,299-300,302-325,327-332
+components/egress/pkg/nftables/manager.go
+  s_bd1695d1bce4ad::t_63469e0825dbe8 106,108,293,354,375,377,495,508-513,669,673
+  s_bd1695d1bce4ad::t_aa9fa4cdd27215 656-657
+  s_bd1695d1bce4ad::t_52d1562c287b48 109,145-151
+  s_bd1695d1bce4ad::t_5d5173bf9868ce 658
+components/egress/pkg/nftables/connection_tracker.go
+  s_bd1695d1bce4ad::t_91120c201c1f39 226-227,312,318-327
+  s_bd1695d1bce4ad::t_c30a1bc9b518da 88,189,192,309
+  s_bd1695d1bce4ad::t_c909915e5a0b18 285
+  s_bd1695d1bce4ad::t_8cfb70571ae018 81,93,95,104,108,123,136-137,141-142,177,225,239,268,281-282,284
+  s_bd1695d1bce4ad::t_b57f0f4bdf9ce6 385
+  s_bd1695d1bce4ad::t_d91def6c1d5821 22,32-36,53-57,86,90-92,94,96-103,105-107,109-119,138-140,143-144,186-188,190-191,193-195,212-214,222-224,228-238,240-242,253-257,328,331-334,379-381
+  s_bd1695d1bce4ad::t_7af0c47b74f244 329
+  s_bd1695d1bce4ad::t_34b7cdcb43bdd7 145-176,196-211,215-221,252,362
+.github/workflows/egress-test.yml
+  s_bd1695d1bce4ad::t_c7fff5db3559e3 108
+components/egress/pkg/nftables/connections_other.go
+  s_9a20989a1e9a59::t_07019ad28180b9 21,33,36
+  s_bd1695d1bce4ad::t_235a2ccb3b5dff 34-35
+components/egress/pkg/nftables/scoped_leases.go
+  s_bd1695d1bce4ad::t_f962eceb1b5a2e 69-70
+  s_bd1695d1bce4ad::t_ff69c4b21d6cc6 166,178
+  s_bd1695d1bce4ad::t_fefc93c161ebbd 425-428,430
+  s_bd1695d1bce4ad::t_226d83e231672a 469,504
+  h_80542e13e8372a 505-506
+  s_bd1695d1bce4ad::t_4fd63eb47cbe70 78-95,97-98,100-101,117,131-151,154,158-165,167-174,176-177,180-182,184-188,272-273,280,333,339-358,369-371,373-376,378-424,431-438,440-461,463-468,470-485,488,492-498,501-503,507-541
+  s_bd1695d1bce4ad::t_1e545be809d9d3 96,99,102-114,175,179,183,189,329-332,439,486-487,489-491
+docs/architecture/network/egress.md
+  s_bd1695d1bce4ad::t_af94662334e960 41
+components/egress/pkg/nftables/conntrack_linux.go
+  s_bd1695d1bce4ad::t_0cf1838ddb6633 250,255,403,495-500,512
+  s_9a20989a1e9a59::t_0f6e09e005d7ef 20-25,30-31,60-98,517-518
+  s_bd1695d1bce4ad::t_5fdd4284030748 188,192-194,196,200-203,291-292,298-299,302,307,488-494
+  s_bd1695d1bce4ad::t_f7179af0eb2b12 99-187,189-191,195,197-199,204-249,251-254,256-290,293-297,300-301,303-306,308-402,404-487,501-511,513-516
+components/egress/pkg/nftables/scoped_leases_linux_test.go
+  s_bd1695d1bce4ad::t_93abd71b2c65b2 711-729,736,738-739,744-747
+  s_bd1695d1bce4ad::t_e65868fb72dd67 709
+  s_bd1695d1bce4ad::t_b0800b8d274508 605,617,623,631,639-640,643,646-649,652-656,659-669,676,682-684,692-693,698,704,706-708,710,730-735,737,740-743,748-750,780,810
+  s_bd1695d1bce4ad::t_df44b9d66ed7f4 17,56-74,76,110-121,131-148,188-219,320-324,327-329,331-339,571-604,606-616,618-622,624-630,632-638,786-809,811
+  s_bd1695d1bce4ad::t_6830f96020edb8 695,702-703,705,751-779,781-784
+  s_9a20989a1e9a59::t_0cc3ad2f11d772 812
+  s_bd1695d1bce4ad::t_639cbfba846df3 641-642,644-645,650-651,657-658,670-675,677-681,685-691,694,696-697,699-701,785
+  s_bd1695d1bce4ad::t_a4f6fed76141e2 479
+components/egress/pkg/nftables/dynamic.go
+  s_bd1695d1bce4ad::t_c68940c1fc80e6 177,198-200,417,422,433
+  s_bd1695d1bce4ad::t_dcebe06a127507 66-69,176,178-189,193-196,201-203,418-419,423-424,451-452
+  s_bd1695d1bce4ad::t_16ddc9bac4885d 56-60,137,156,214-225,438,440-444,453-454
+  s_bd1695d1bce4ad::t_1dadd9559497f9 190-192,425-427
+  s_bd1695d1bce4ad::t_939f476d9eefb5 20,127,197,428-432
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5097fdb6d7dfb0cf4f376c7efa09d8c330bee170",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  },
+  "sessions": {
+    "s_9a20989a1e9a59": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "1cedd2d5-9d75-4cb4-932c-c84d3fc51ac7",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_bd1695d1bce4ad": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "0d272cd8-0ad4-4dd3-a689-58622828ad81",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": null
+    }
+  }
+}
