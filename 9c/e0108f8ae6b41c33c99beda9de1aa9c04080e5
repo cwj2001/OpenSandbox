@@ -1,0 +1,50 @@
+.github/workflows/egress-test.yml
+  h_80542e13e8372a 107-112
+components/egress/pkg/droptelemetry/runtime.go
+  h_80542e13e8372a 287
+components/egress/pkg/droptelemetry/runtime_test.go
+  h_80542e13e8372a 504
+components/egress/pkg/nftables/connection_tracker.go
+  h_80542e13e8372a 22,111-124,126-142,152,169-172,210
+components/egress/pkg/nftables/connections_linux.go
+  h_80542e13e8372a 30-32,64-68
+components/egress/pkg/nftables/connections_linux_test.go
+  h_80542e13e8372a 26,120-136
+components/egress/pkg/nftables/connections_other.go
+  h_80542e13e8372a 25-27
+components/egress/pkg/nftables/conntrack_linux.go
+  h_80542e13e8372a 20-24,29-30,59-214
+components/egress/pkg/nftables/containment_test.go
+  h_80542e13e8372a 45,50
+components/egress/pkg/nftables/dynamic.go
+  h_80542e13e8372a 55-59,103-104,125,135,154,168-172,178-182,190-199,346-347,364,373-376,381,389,391-395,456-460,462-468,471
+components/egress/pkg/nftables/established_drop_test.go
+  h_80542e13e8372a 295-301
+components/egress/pkg/nftables/manager.go
+  h_80542e13e8372a 92-93,97,104-106,108-111,135-141,212-219,239-243,253-256,273-275,292-294,296-304,312,320-321,339-340,356-357,362,364,380-382,390,403-404,410-416,427-428,445-447,451-452,458,460-472,532-540,568,574,630-632,637,675-678,791-793
+components/egress/pkg/nftables/quiescence_linux_test.go
+  h_80542e13e8372a 26,169-174,177,196,233
+components/egress/pkg/nftables/recovery_clock_linux_test.go
+  h_80542e13e8372a 1-281
+components/egress/pkg/nftables/scoped_leases.go
+  h_80542e13e8372a 1-411
+components/egress/pkg/nftables/scoped_leases_linux_test.go
+  h_80542e13e8372a 1-441
+components/egress/pkg/nftables/upstream_test.go
+  h_80542e13e8372a 38,60,86,117
+components/egress/pkg/nftables/withdrawal_echo_linux_test.go
+  h_80542e13e8372a 30,42-54,57-73,80-84,88-92,100-102,104-105,108,117
+docs/architecture/network/egress.md
+  h_80542e13e8372a 18,41-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9ce0108f8ae6b41c33c99beda9de1aa9c04080e5",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
