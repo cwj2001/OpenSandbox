@@ -15,25 +15,33 @@
 #
 from __future__ import annotations
 
-from datetime import datetime, timezone
+import json
+from datetime import datetime, timedelta, timezone
 
+import httpx
 import pytest
 
+from opensandbox.adapters.converter.sandbox_model_converter import (
+    SandboxModelConverter,
+)
 from opensandbox.adapters.sandboxes_adapter import SandboxesAdapter
 from opensandbox.config import ConnectionConfig
 from opensandbox.config.connection_sync import ConnectionConfigSync
 from opensandbox.exceptions import SandboxApiException
 from opensandbox.manager import SandboxManager
+from opensandbox.models.sandboxes import PVC, Volume
 from opensandbox.models.templates import (
     CreateTemplateRequest,
     TemplateFilter,
     TemplatePhase,
     TemplateReadiness,
 )
+from opensandbox.sandbox import Sandbox
 from opensandbox.sync.adapters.sandboxes_adapter import (
     SandboxesAdapterSync as SyncSandboxesAdapter,
 )
 from opensandbox.sync.manager import SandboxManagerSync
+from opensandbox.sync.sandbox import SandboxSync
 
 
 class _Resp:
@@ -585,6 +593,144 @@ def test_sync_create_sandbox_from_template_maps_wire_body(
     assert body["timeout"] == 300
     assert "resourceLimits" not in body
     assert "entrypoint" not in body
+
+
+@pytest.fixture
+def template_workspace_transport():
+    bodies: list[dict[str, object]] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        if request.method == "POST" and request.url.path == "/v1/sandboxes":
+            bodies.append(json.loads(request.content))
+            return httpx.Response(
+                202, json=_api_create_sandbox_response("sbx-from-template").to_dict()
+            )
+        assert request.method == "GET"
+        assert request.url.path == "/v1/sandboxes/sbx-from-template/endpoints/44772"
+        return httpx.Response(200, json={"endpoint": "localhost:44772"})
+
+    return httpx.MockTransport(handle), bodies
+
+
+def _template_workspace_volumes() -> list[Volume]:
+    pvc = PVC(
+        claimName="project-store",
+        createIfNotExists=False,
+        deleteOnSandboxTermination=False,
+    )
+    return [
+        Volume(
+            name="reference",
+            mountPath="/workspace/reference-data",
+            subPath="datasets/reference",
+            readOnly=True,
+            pvc=pvc,
+        ),
+        Volume(
+            name="output",
+            mountPath="/mnt/deliverables",
+            subPath="runs/output",
+            readOnly=False,
+            pvc=pvc,
+        ),
+    ]
+
+
+def _assert_template_workspace_bodies(bodies: list[dict[str, object]]) -> None:
+    assert len(bodies) == 3
+    for body in bodies:
+        assert body["templateId"] == "tpl_1"
+        assert body["timeout"] == 300
+        for absent in ("image", "snapshotId", "entrypoint", "env", "resourceLimits"):
+            assert absent not in body
+    mounts = bodies[0]["volumes"]
+    assert isinstance(mounts, list)
+    assert [
+        (m["name"], m["mountPath"], m["subPath"], m["readOnly"]) for m in mounts
+    ] == [
+        ("reference", "/workspace/reference-data", "datasets/reference", True),
+        ("output", "/mnt/deliverables", "runs/output", False),
+    ]
+    for mount in mounts:
+        assert mount["pvc"]["claimName"] == "project-store"
+        assert mount["pvc"]["createIfNotExists"] is False
+        assert mount["pvc"]["deleteOnSandboxTermination"] is False
+    assert "volumes" not in bodies[1] and "volumes" not in bodies[2]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("sync", [False, True], ids=["async", "sync"])
+async def test_create_from_template_serializes_workspace_volumes(
+    template_workspace_transport, sync: bool
+) -> None:
+    transport, bodies = template_workspace_transport
+    cfg_cls = ConnectionConfigSync if sync else ConnectionConfig
+    config = cfg_cls(domain="server.test", transport=transport, disable_metrics=True)
+
+    for kwargs in ({"volumes": _template_workspace_volumes()}, {}, {"volumes": []}):
+        if sync:
+            sandbox = SandboxSync.create_from_template(
+                "tpl_1",
+                timeout=timedelta(minutes=5),
+                connection_config=config,  # type: ignore[arg-type]
+                skip_health_check=True,
+                **kwargs,
+            )
+            sandbox.close()
+        else:
+            sandbox = await Sandbox.create_from_template(
+                "tpl_1",
+                timeout=timedelta(minutes=5),
+                connection_config=config,  # type: ignore[arg-type]
+                skip_health_check=True,
+                **kwargs,
+            )
+            await sandbox.close()
+
+    _assert_template_workspace_bodies(bodies)
+
+
+@pytest.mark.parametrize(
+    ("bad_volumes", "pattern"),
+    [("not-a-list", "volumes must be a list"), ([{"name": "bad"}], "Volume instances")],
+)
+def test_template_converter_rejects_invalid_volumes_type(
+    bad_volumes: object, pattern: str
+) -> None:
+    with pytest.raises(TypeError, match=pattern):
+        SandboxModelConverter.to_api_create_template_sandbox_request(
+            template_id="tpl_1",
+            timeout=timedelta(minutes=5),
+            metadata=None,
+            network_policy=None,
+            extensions=None,
+            volumes=bad_volumes,  # type: ignore[arg-type]
+        )
+
+
+@pytest.mark.asyncio
+async def test_template_workspace_503_surfaces_retryable_api_exception() -> None:
+    transport = httpx.MockTransport(
+        lambda _: httpx.Response(
+            503,
+            json={
+                "code": "FSB::POOL_NOT_READY",
+                "message": "The Pool has no Ready Fastlet for its current configuration.",
+            },
+        )
+    )
+    with pytest.raises(SandboxApiException) as exc_info:
+        await Sandbox.create_from_template(
+            "tpl_1",
+            timeout=timedelta(minutes=5),
+            connection_config=ConnectionConfig(
+                domain="server.test", transport=transport, disable_metrics=True
+            ),
+            volumes=_template_workspace_volumes(),
+        )
+    assert exc_info.value.status_code == 503
+    assert exc_info.value.is_retryable is True
+    assert "no Ready Fastlet" in str(exc_info.value)
 
 
 @pytest.mark.asyncio

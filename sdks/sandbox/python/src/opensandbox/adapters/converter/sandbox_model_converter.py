@@ -373,11 +373,13 @@ class SandboxModelConverter:
         network_policy: NetworkPolicy | None,
         extensions: dict[str, str] | None,
         idle_policy: IdlePolicy | None = None,
+        volumes: list[Volume] | None = None,
     ) -> CreateSandboxRequest:
         """Convert template-mode parameters to API CreateSandboxRequest.
 
-        Template mode fixes the workload shape on the server; the exception
-        is ``lifecycle.idlePolicy`` (OSEP-0024, control-plane state).
+        Template mode fixes the workload shape on the server; control-plane
+        ``lifecycle.idlePolicy`` (OSEP-0024) and Firecracker workspace PVC
+        ``volumes`` are forwarded without workload overrides.
         """
         from opensandbox.api.lifecycle.models.create_sandbox_request_extensions import (
             CreateSandboxRequestExtensions,
@@ -401,6 +403,21 @@ class SandboxModelConverter:
                 {"idlePolicy": idle_policy.model_dump(by_alias=True, exclude_none=True)}
             )
 
+        api_volumes = UNSET
+        if volumes is not None:
+            if not isinstance(volumes, list):
+                raise TypeError(
+                    f"volumes must be a list of Volume or None, got {type(volumes).__name__}"
+                )
+            if volumes:
+                api_volumes = []
+                for volume in volumes:
+                    if not isinstance(volume, Volume):
+                        raise TypeError(
+                            f"volumes items must be Volume instances, got {type(volume).__name__}"
+                        )
+                    api_volumes.append(SandboxModelConverter.to_api_volume(volume))
+
         request = CreateSandboxRequest(
             template_id=template_id,
             metadata=(
@@ -417,6 +434,7 @@ class SandboxModelConverter:
                 else UNSET
             ),
             lifecycle=api_lifecycle,
+            volumes=api_volumes,
         )
         request.timeout = int(timeout.total_seconds())
         return request
