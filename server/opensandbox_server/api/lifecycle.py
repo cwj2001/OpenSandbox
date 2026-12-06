@@ -81,6 +81,7 @@ snapshot_service.start_background_sync()
             },
         },
         500: {"model": ErrorResponse, "description": "An unexpected server error occurred"},
+        503: {"model": ErrorResponse, "description": "Service temporarily unavailable (e.g. no eligible Ready workspace Fastlet)"},
     },
 )
 async def create_sandbox(

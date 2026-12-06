@@ -678,3 +678,48 @@ def test_inspect_in_progress_does_not_read_source_limits() -> None:
     assert status.state == SnapshotState.CREATING
     assert status.resource_limits is None
     assert fastpath.get_sandbox_calls == []
+
+
+def test_workspace_sandbox_rejects_snapshot_preflight_and_create_with_conflict(tmp_path) -> None:
+    from fastapi import HTTPException
+    from opensandbox_server.api.schema import Sandbox, SandboxStatus
+
+    k8s = WatchRecordingK8sClient()
+    k8s.sandbox_crs[("default", SANDBOX_ID)] = {
+        "spec": {
+            "image": "oci://reg/tpl@sha256:a",
+            "actionBindings": [{"handler": "workspace", "input": "{}"}],
+        }
+    }
+    runtime, fastpath, _ = _runtime(k8s=k8s)
+
+    with pytest.raises(SnapshotRuntimePreflightError, match="workspace volumes"):
+        runtime.preflight_create_snapshot(SANDBOX_ID, namespace="default")
+
+    status = runtime.create_snapshot(SNAPSHOT_ID, SANDBOX_ID, namespace="default")
+    assert status.state == SnapshotState.FAILED
+    assert status.reason == SNAPSHOT_CREATE_CONFLICT_REASON
+    assert fastpath.create_requests == []
+
+    class _StubSandboxService:
+        def get_sandbox(self, sandbox_id: str) -> Sandbox:
+            return Sandbox(
+                id=sandbox_id,
+                status=SandboxStatus(state="Running"),
+                createdAt="2026-01-01T00:00:00Z",
+                entrypoint=["/bin/app"],
+            )
+
+    repo = SQLiteSnapshotRepository(str(tmp_path / "snaps.db"))
+    svc = PersistedSnapshotService(
+        repo, _StubSandboxService(), snapshot_runtime=runtime, recover_unfinished_snapshots=False
+    )
+    with pytest.raises(HTTPException) as exc_info:
+        svc.create_snapshot(SANDBOX_ID, CreateSnapshotRequest(name="ws-snap"))
+    assert exc_info.value.status_code == 409
+
+    # Transient CR read failure after FastPath finds the sandbox must fail closed with 503, not 409.
+    k8s.sandbox_cr_error = RuntimeError("apiserver temporarily unavailable")
+    with pytest.raises(HTTPException) as exc_503:
+        svc.create_snapshot(SANDBOX_ID, CreateSnapshotRequest(name="ws-snap-503"))
+    assert exc_503.value.status_code == 503

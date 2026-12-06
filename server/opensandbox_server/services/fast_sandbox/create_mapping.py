@@ -35,6 +35,12 @@ from opensandbox_server.services.fast_sandbox.network_policy import normalized_p
 from opensandbox_server.services.fast_sandbox.generated import (
     fastpath_pb2 as pb2,
 )
+from opensandbox_server.services.fast_sandbox.workspace import (
+    WORKSPACE,
+    WorkspaceAdmission,
+    WorkspaceServing,
+    workspace_input,
+)
 
 # The egress binding input seeded for a sandbox created without a
 # networkPolicy: default-allow (behavior identical to a policy-less
@@ -57,6 +63,10 @@ class UnsupportedFieldError(ValueError):
         super().__init__(f"{field}: {reason}")
         self.field = field
         self.reason = reason
+
+
+class WorkspaceUnavailableError(Exception):
+    """The request is valid but the Pool has no eligible Ready workspace Fastlet."""
 
 
 def resolve_pool_ref(request: CreateSandboxRequest, fastpath_resource_pool: str) -> str:
@@ -104,6 +114,10 @@ def map_create_request(
     ResourceAware pool replays them as per-sandbox ``resources.limits``.
     """
     _reject_unsupported_fields(request)
+    if request.volumes:
+        raise UnsupportedFieldError(
+            "volumes", "volumes are only supported in template mode on fsb"
+        )
 
     if request._resolved_rootfs_only and pool_is_resource_aware:
         if pool_resources is not None and request.resource_limits is not None and "pids" in request.resource_limits.root:
@@ -203,6 +217,7 @@ def map_template_create_request(
     expires_at_unix_seconds: Optional[int] = None,
     template_machine: Optional[dict] = None,
     pool_is_resource_aware: bool = False,
+    workspace_sources: WorkspaceAdmission = None,
 ) -> pb2.CreateSandboxRequest:
     """Map a template-mode CreateSandboxRequest to FastPath v2.
 
@@ -217,6 +232,10 @@ def map_template_create_request(
     ``resources.limits``; any other pool mode leaves the field unset.
     """
     _reject_unsupported_fields(request)
+    try:
+        storage_input = workspace_input(request, workspace_sources)
+    except ValueError as exc:
+        raise UnsupportedFieldError("volumes", str(exc)) from exc
     if request.timeout is None:
         raise UnsupportedFieldError("timeout", ERROR_TIMEOUT_REQUIRED)
 
@@ -255,6 +274,11 @@ def map_template_create_request(
 
     if pool_is_resource_aware:
         _set_resource_limits(create, template_machine, "templateMachine")
+
+    if storage_input is WorkspaceServing.PENDING:
+        raise WorkspaceUnavailableError
+    if isinstance(storage_input, str):
+        create.action_bindings.add(handler=WORKSPACE, input=storage_input)
 
     return create
 
@@ -419,10 +443,6 @@ def _reject_unsupported_fields(request: CreateSandboxRequest) -> None:
     # credentialProxy is accepted and ignored at create time (OSEP-0022):
     # the vault is not carried at create — it is set after creation through
     # the server vault API over the FastPath handler relay.
-    if request.volumes:
-        raise UnsupportedFieldError(
-            "volumes", "Fastlet child containers cannot receive dynamic mounts"
-        )
     if request.secure_access:
         raise UnsupportedFieldError(
             "secureAccess",

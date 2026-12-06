@@ -870,6 +870,15 @@ paths:
               $ref: '#/components/headers/RetryAfter'
         '500':
           $ref: '#/components/responses/InternalServerError'
+        '503':
+          description: Service temporarily unavailable (e.g. workspace Pool has no eligible Ready Fastlet Pod yet).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestId'
   /snapshots:
     get:
       tags: [Snapshots]
@@ -2307,8 +2316,9 @@ components:
         provided, `entrypoint` is optional. If omitted, the server defaults the
         sandbox entrypoint to `["tail", "-f", "/dev/null"]`.
 
-        **Pool mode**: When `extensions.poolRef` is set, the sandbox is created from
-        a pre-configured on-demand Pool. In this case `image` and `resourceLimits`
+        **Kubernetes pod pool mode**: When `extensions.poolRef` is set without
+        `templateId`, a Kubernetes pod sandbox is created from a pre-configured on-demand
+        Pool. In this case `image` and `resourceLimits`
         are optional and defined by the Pool CRD template. `entrypoint` is also
         optional; when omitted, the server creates a per-allocation task using
         `['tail', '-f', '/dev/null']`. The Pool must run task-executor and provide
@@ -2339,14 +2349,17 @@ components:
             Mutually exclusive with `image` and `snapshotId`; in template mode
             the workload shape is fixed by the template's golden image, so
             `entrypoint`, `env`, `resourceLimits`, `resourceRequests`,
-            `volumes`, `platform`, `secureAccess` and
+            `platform`, `secureAccess` and
             lifecycle hooks are rejected (400), and `timeout` is required.
             `credentialProxy` is accepted and ignored: the vault is not
             carried at create time — it is configured after creation through
             the server-routed Credential Vault API
             (`/sandboxes/{sandboxId}/credential-vault`).
-            `lifecycle.idlePolicy` is allowed: it is control-plane state,
-            not workload shape.
+            `lifecycle.idlePolicy` is allowed except for idle pause with workspace
+            volumes: it is control-plane state, not workload shape.
+            Non-empty `volumes` are accepted only for existing PVC subdirectory
+            mounts on Firecracker pools declaring the `workspace` Actions v2
+            handler in the authenticated routing namespace.
             The template must belong to the requester's tenant and be
             `Succeeded`; anything else yields 404 (no existence leak).
 
@@ -2510,6 +2523,12 @@ components:
             Storage mounts for the sandbox. Each volume entry specifies a named backend-specific
             storage source and common mount settings. Exactly one backend type must be specified
             per volume entry.
+            In Fast Sandbox template mode, up to 32 existing `pvc` mounts are accepted on a
+            Firecracker Pool declaring the `workspace` Actions v2 handler (`createIfNotExists: false`,
+            `deleteOnSandboxTermination` omitted or false, no provisioning hints, explicit `readOnly`,
+            non-empty canonical relative `subPath`, canonical `mountPath` strictly under `/workspace`
+            or `/mnt`, unique names, no overlapping targets or conflicting RO/RW source access).
+            Pause, resume, idle pause, and snapshots are unsupported with workspace volumes (409).
           items:
             $ref: '#/components/schemas/Volume'
 
