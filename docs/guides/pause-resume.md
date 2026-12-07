@@ -175,7 +175,7 @@ Configure the controller manager deployment with snapshot flags:
 |-----|------|---------|-------------|
 | `--snapshot-registry` | string | `""` | **Required.** OCI registry prefix. By default, images are stored as `<registry>/<sandboxName>-<container>:snap-gen<N>`. |
 | `--snapshot-image-uri-template` | string | `""` | Go named-field template for snapshot image URIs; empty uses the default naming rule below. |
-| `--snapshot-exclude-containers` | string | `""` | Comma-separated container names to skip during `SandboxSnapshot` commits (for example `egress`). Empty snapshots all containers. Excluded containers are not frozen or pushed, and keep their original images on resume. Primary workload containers (`sandbox` and the QEMU VM container) cannot be excluded. |
+| `--snapshot-exclude-containers` | string | `""` | Comma-separated container names to skip during `SandboxSnapshot` commits (for example `egress`). Empty snapshots all containers. Excluded containers are not frozen or pushed, and keep their original images on resume. Primary workload containers (`sandbox`, the first regular container in custom templates, and the QEMU VM container) cannot be excluded. |
 | `--snapshot-registry-insecure` | bool | `false` | Enables insecure registry mode for snapshot push operations. Use only for HTTP or self-signed local registries. |
 | `--snapshot-push-secret` | string | `""` | Kubernetes Secret name for pushing snapshots. Must be `kubernetes.io/dockerconfigjson` type. |
 | `--image-committer-pod-template-file` | string | `""` | Path to a PodTemplateSpec overlay for commit Job Pods. |

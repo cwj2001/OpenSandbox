@@ -110,19 +110,9 @@ func (r *SandboxSnapshotReconciler) handlePending(ctx context.Context, snapshot 
 		return ctrl.Result{}, nil
 	}
 	excluded := r.excludedSnapshotContainerSet()
-	if snapshotFormat == sandboxv1alpha1.SandboxSnapshotFormatQEMUV1 &&
-		workloadContract.QEMU != nil {
-		if _, ok := excluded[strings.TrimSpace(workloadContract.QEMU.ContainerName)]; ok {
-			msg := fmt.Sprintf("QEMU snapshot container %q cannot be excluded by snapshot-exclude-containers", workloadContract.QEMU.ContainerName)
-			if statusErr := r.updateSnapshotStatus(ctx, snapshot, sandboxv1alpha1.SandboxSnapshotPhaseFailed, "InvalidSnapshotContainerFilter", msg); statusErr != nil {
-				return ctrl.Result{}, fmt.Errorf("persist snapshot container filter failure: %w", statusErr)
-			}
-			return ctrl.Result{}, nil
-		}
-	}
-	if hasContainerNamed(sourceContainers, primarySandboxContainerName) {
-		if _, ok := excluded[primarySandboxContainerName]; ok {
-			msg := fmt.Sprintf("primary workload container %q cannot be excluded by snapshot-exclude-containers", primarySandboxContainerName)
+	if protected := protectedSnapshotContainerName(snapshotFormat, workloadContract, sourceContainers); protected != "" {
+		if _, ok := excluded[protected]; ok {
+			msg := fmt.Sprintf("primary workload container %q cannot be excluded by snapshot-exclude-containers", protected)
 			if statusErr := r.updateSnapshotStatus(ctx, snapshot, sandboxv1alpha1.SandboxSnapshotPhaseFailed, "InvalidSnapshotContainerFilter", msg); statusErr != nil {
 				return ctrl.Result{}, fmt.Errorf("persist snapshot container filter failure: %w", statusErr)
 			}
@@ -1005,6 +995,27 @@ func (r *SandboxSnapshotReconciler) excludedSnapshotContainerSet() map[string]st
 		return nil
 	}
 	return excluded
+}
+
+// protectedSnapshotContainerName returns the primary container that must never
+// be excluded from a snapshot: the QEMU VM container for qemu-v1 snapshots,
+// OpenSandbox's "sandbox" container when present, or the first regular
+// container matching BatchSandbox's primary-container convention.
+func protectedSnapshotContainerName(
+	snapshotFormat sandboxv1alpha1.SandboxSnapshotFormat,
+	workloadContract snapshotcontract.WorkloadContract,
+	sourceContainers []corev1.Container,
+) string {
+	if snapshotFormat == sandboxv1alpha1.SandboxSnapshotFormatQEMUV1 && workloadContract.QEMU != nil {
+		return strings.TrimSpace(workloadContract.QEMU.ContainerName)
+	}
+	if hasContainerNamed(sourceContainers, primarySandboxContainerName) {
+		return primarySandboxContainerName
+	}
+	if len(sourceContainers) > 0 {
+		return strings.TrimSpace(sourceContainers[0].Name)
+	}
+	return ""
 }
 
 func hasContainerNamed(containers []corev1.Container, name string) bool {
