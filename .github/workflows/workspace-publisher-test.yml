@@ -1,0 +1,26 @@
+name: Workspace Publisher Tests
+on: { pull_request: { branches: [main] } }
+permissions: { contents: read, pull-requests: read }
+concurrency: { group: '${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}', cancel-in-progress: true }
+jobs:
+  changes:
+    uses: ./.github/workflows/detect-changes.yml
+    with: { area: workspace-publisher }
+  test:
+    needs: changes
+    if: needs.changes.outputs.relevant == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with: { go-version: '1.26.11', cache-dependency-path: components/workspace-publisher/go.sum }
+      - working-directory: components/workspace-publisher
+        run: test -z "$(gofmt -l .)" && go vet ./... && make build && GOOS=darwin GOARCH=arm64 go build ./... && go test -race -cover ./...
+  required:
+    name: Workspace Publisher CI
+    if: always()
+    needs: [changes, test]
+    runs-on: ubuntu-latest
+    steps:
+      - run: '[[ "${{ needs.changes.result }}" == "success" ]] && { [[ "${{ needs.changes.outputs.relevant }}" == "true" && "${{ needs.test.result }}" == "success" ]] || [[ "${{ needs.changes.outputs.relevant }}" == "false" && "${{ needs.test.result }}" == "skipped" ]]; }'

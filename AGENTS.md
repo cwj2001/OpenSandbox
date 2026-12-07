@@ -8,6 +8,7 @@ Use this file as the root router for the monorepo. Prefer the nearest `AGENTS.md
 - `components/execd/`: in-sandbox execution daemon
 - `components/egress/`: per-sandbox network egress policy sidecar
 - `components/ingress/`: ingress gateway and endpoint routing
+- `components/workspace-publisher/`: Pod-local Fast Sandbox Actions v2 sidecar publishing authorized PVC subdirectories over slot-scoped NFSv4.1
 - `components/internal/`: shared Go helpers used by runtime components
 - `sdks/`: sandbox, code-interpreter, and MCP SDKs plus generated clients
 - `specs/`: public OpenAPI contracts and examples
