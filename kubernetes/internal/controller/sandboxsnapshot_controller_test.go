@@ -929,3 +929,528 @@ func TestBuildCommitJob_InternalQEMUSnapshotLeavesSourceFrozen(t *testing.T) {
 	require.NoError(t, json.Unmarshal(requestData, &request))
 	assert.True(t, request.LeaveSourceFrozen)
 }
+
+func TestSandboxSnapshotHandlePending_ExcludesConfiguredSidecarContainers(t *testing.T) {
+	bs := &sandboxv1alpha1.BatchSandbox{
+		ObjectMeta: metav1.ObjectMeta{
+			Name:       "vault-bs",
+			Namespace:  "default",
+			Generation: 1,
+		},
+		Spec: sandboxv1alpha1.BatchSandboxSpec{
+			Template: &corev1.PodTemplateSpec{
+				Spec: corev1.PodSpec{
+					Containers: []corev1.Container{
+						{Name: "sandbox", Image: "registry.internal/agent:v1"},
+						{Name: "egress", Image: "registry.internal/egress@sha256:" + fmt.Sprintf("%064d", 1)},
+					},
+				},
+			},
+		},
+	}
+	pod := &corev1.Pod{
+		ObjectMeta: metav1.ObjectMeta{
+			Name:      "vault-bs-0",
+			Namespace: "default",
+			UID:       types.UID("vault-pod-uid"),
+			Labels: map[string]string{
+				labelBatchSandboxNameKey: "vault-bs",
+			},
+		},
+		Spec: corev1.PodSpec{
+			NodeName: "node-a",
+			Containers: []corev1.Container{
+				{Name: "sandbox", Image: "registry.internal/agent:v1"},
+				{Name: "egress", Image: "registry.internal/egress@sha256:" + fmt.Sprintf("%064d", 1)},
+			},
+		},
+		Status: corev1.PodStatus{
+			Phase: corev1.PodRunning,
+		},
+	}
+	snapshot := &sandboxv1alpha1.SandboxSnapshot{
+		ObjectMeta: metav1.ObjectMeta{
+			Name:      "osb-snap-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+			Namespace: "default",
+		},
+		Spec: sandboxv1alpha1.SandboxSnapshotSpec{
+			SandboxName: "vault-bs",
+		},
+		Status: sandboxv1alpha1.SandboxSnapshotStatus{
+			Phase: sandboxv1alpha1.SandboxSnapshotPhasePending,
+		},
+	}
+
+	r := newTestSnapshotReconciler(bs, pod, snapshot)
+	r.SnapshotRegistry = "registry.internal/snapshots"
+	r.SnapshotExcludeContainers = []string{"egress"}
+
+	result, err := r.handlePending(context.Background(), snapshot)
+	require.NoError(t, err)
+	assert.Equal(t, time.Second, result.RequeueAfter)
+
+	updated := &sandboxv1alpha1.SandboxSnapshot{}
+	require.NoError(t, r.Get(context.Background(), types.NamespacedName{Name: snapshot.Name, Namespace: "default"}, updated))
+	assert.Equal(t, sandboxv1alpha1.SandboxSnapshotPhaseCommitting, updated.Status.Phase)
+	require.Len(t, updated.Status.Containers, 1)
+	assert.Equal(t, "sandbox", updated.Status.Containers[0].ContainerName)
+	assert.Equal(t, "registry.internal/snapshots/vault-bs-sandbox:snap-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", updated.Status.Containers[0].ImageURI)
+
+	job := &batchv1.Job{}
+	require.NoError(t, r.Get(context.Background(), types.NamespacedName{Name: snapshot.Name + "-commit", Namespace: "default"}, job))
+	require.Len(t, job.Spec.Template.Spec.Containers, 1)
+	assert.Equal(t, []string{
+		"vault-bs-0",
+		"default",
+		"sandbox:registry.internal/snapshots/vault-bs-sandbox:snap-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+	}, job.Spec.Template.Spec.Containers[0].Args)
+
+	unpauseJob, err := r.buildUnpauseJob(updated)
+	require.NoError(t, err)
+	assert.Equal(t, []string{"unpause", "vault-bs-0", "default", "sandbox"}, unpauseJob.Spec.Template.Spec.Containers[0].Args)
+
+	// Completing the commit job with only the non-excluded container digest marks the snapshot Succeed.
+	commitDigest := "sha256:" + fmt.Sprintf("%064d", 9)
+	job.Status.Succeeded = 1
+	require.NoError(t, r.Status().Update(context.Background(), job))
+	commitPod := &corev1.Pod{
+		ObjectMeta: metav1.ObjectMeta{
+			Name:      job.Name + "-pod",
+			Namespace: "default",
+			Labels:    map[string]string{"job-name": job.Name},
+		},
+		Status: corev1.PodStatus{
+			ContainerStatuses: []corev1.ContainerStatus{{
+				Name: commitJobContainerName,
+				State: corev1.ContainerState{
+					Terminated: &corev1.ContainerStateTerminated{
+						ExitCode: 0,
+						Message:  fmt.Sprintf(`{"containers":[{"name":"sandbox","digest":%q}]}`, commitDigest),
+					},
+				},
+			}},
+		},
+	}
+	require.NoError(t, r.Create(context.Background(), commitPod))
+
+	commitResult, err := r.handleCommitting(context.Background(), updated)
+	require.NoError(t, err)
+	assert.Equal(t, ctrl.Result{}, commitResult)
+
+	finalSnap := &sandboxv1alpha1.SandboxSnapshot{}
+	require.NoError(t, r.Get(context.Background(), types.NamespacedName{Name: snapshot.Name, Namespace: "default"}, finalSnap))
+	assert.Equal(t, sandboxv1alpha1.SandboxSnapshotPhaseSucceed, finalSnap.Status.Phase)
+	require.Len(t, finalSnap.Status.Containers, 1)
+	assert.Equal(t, commitDigest, finalSnap.Status.Containers[0].ImageDigest)
+}
+
+func TestSandboxSnapshotHandlePending_ExcludesSidecarForPooledSandbox(t *testing.T) {
+	bs := &sandboxv1alpha1.BatchSandbox{
+		ObjectMeta: metav1.ObjectMeta{
+			Name:      "pooled-vault-bs",
+			Namespace: "default",
+			Annotations: map[string]string{
+				annoAllocStatusKey: `{"pods":["pool-pod-0"]}`,
+			},
+		},
+		Spec: sandboxv1alpha1.BatchSandboxSpec{
+			PoolRef: "pool-a",
+		},
+	}
+	pod := &corev1.Pod{
+		ObjectMeta: metav1.ObjectMeta{
+			Name:      "pool-pod-0",
+			Namespace: "default",
+			UID:       types.UID("pool-pod-uid"),
+		},
+		Spec: corev1.PodSpec{
+			NodeName: "node-b",
+			Containers: []corev1.Container{
+				{Name: "sandbox", Image: "registry.internal/agent:v1"},
+				{Name: "egress", Image: "registry.internal/egress@sha256:" + fmt.Sprintf("%064d", 2)},
+			},
+		},
+		Status: corev1.PodStatus{Phase: corev1.PodRunning},
+	}
+	snapshot := &sandboxv1alpha1.SandboxSnapshot{
+		ObjectMeta: metav1.ObjectMeta{Name: "pooled-vault-bs-pause", Namespace: "default"},
+		Spec:       sandboxv1alpha1.SandboxSnapshotSpec{SandboxName: "pooled-vault-bs"},
+		Status:     sandboxv1alpha1.SandboxSnapshotStatus{Phase: sandboxv1alpha1.SandboxSnapshotPhasePending},
+	}
+
+	r := newTestSnapshotReconciler(bs, pod, snapshot)
+	r.SnapshotRegistry = "registry.internal/snapshots"
+	r.SnapshotExcludeContainers = []string{"egress"}
+
+	_, err := r.handlePending(context.Background(), snapshot)
+	require.NoError(t, err)
+
+	updated := &sandboxv1alpha1.SandboxSnapshot{}
+	require.NoError(t, r.Get(context.Background(), types.NamespacedName{Name: snapshot.Name, Namespace: "default"}, updated))
+	assert.Equal(t, sandboxv1alpha1.SandboxSnapshotPhaseCommitting, updated.Status.Phase)
+	require.Len(t, updated.Status.Containers, 1)
+	assert.Equal(t, "sandbox", updated.Status.Containers[0].ContainerName)
+
+	job := &batchv1.Job{}
+	require.NoError(t, r.Get(context.Background(), types.NamespacedName{Name: snapshot.Name + "-commit", Namespace: "default"}, job))
+	require.Len(t, job.Spec.Template.Spec.Containers, 1)
+	assert.Equal(t, []string{
+		"pool-pod-0",
+		"default",
+		"sandbox:" + updated.Status.Containers[0].ImageURI,
+	}, job.Spec.Template.Spec.Containers[0].Args)
+}
+
+func TestSandboxSnapshotHandlePending_CustomTemplateWithoutContainerNameSucceedsWhenSidecarExcluded(t *testing.T) {
+	tmpl, err := ParseSnapshotImageURITemplate("{{.Registry}}/{{.SandboxName}}:{{.SnapshotTag}}")
+	require.NoError(t, err)
+
+	bs := &sandboxv1alpha1.BatchSandbox{
+		ObjectMeta: metav1.ObjectMeta{Name: "vault-bs", Namespace: "default"},
+		Spec: sandboxv1alpha1.BatchSandboxSpec{
+			Template: &corev1.PodTemplateSpec{
+				Spec: corev1.PodSpec{
+					Containers: []corev1.Container{
+						{Name: "sandbox", Image: "registry.internal/agent:v1"},
+						{Name: "egress", Image: "registry.internal/egress:v1"},
+					},
+				},
+			},
+		},
+	}
+	pod := &corev1.Pod{
+		ObjectMeta: metav1.ObjectMeta{
+			Name:      "vault-bs-0",
+			Namespace: "default",
+			Labels:    map[string]string{labelBatchSandboxNameKey: "vault-bs"},
+		},
+		Spec:   corev1.PodSpec{NodeName: "node-a", Containers: bs.Spec.Template.Spec.Containers},
+		Status: corev1.PodStatus{Phase: corev1.PodRunning},
+	}
+	snapshot := &sandboxv1alpha1.SandboxSnapshot{
+		ObjectMeta: metav1.ObjectMeta{Name: "osb-snap-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", Namespace: "default"},
+		Spec:       sandboxv1alpha1.SandboxSnapshotSpec{SandboxName: "vault-bs"},
+		Status:     sandboxv1alpha1.SandboxSnapshotStatus{Phase: sandboxv1alpha1.SandboxSnapshotPhasePending},
+	}
+
+	r := newTestSnapshotReconciler(bs, pod, snapshot)
+	r.SnapshotRegistry = "registry.internal/snapshots"
+	r.SnapshotImageURITemplate = tmpl
+	r.SnapshotExcludeContainers = []string{"egress"}
+
+	_, err = r.handlePending(context.Background(), snapshot)
+	require.NoError(t, err)
+
+	updated := &sandboxv1alpha1.SandboxSnapshot{}
+	require.NoError(t, r.Get(context.Background(), types.NamespacedName{Name: snapshot.Name, Namespace: "default"}, updated))
+	assert.Equal(t, sandboxv1alpha1.SandboxSnapshotPhaseCommitting, updated.Status.Phase)
+	require.Len(t, updated.Status.Containers, 1)
+	assert.Equal(t, "sandbox", updated.Status.Containers[0].ContainerName)
+	assert.Equal(t, "registry.internal/snapshots/vault-bs:snap-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", updated.Status.Containers[0].ImageURI)
+}
+
+func TestSandboxSnapshotHandlePending_EmptyExcludeListSnapshotsAllContainers(t *testing.T) {
+	bs := &sandboxv1alpha1.BatchSandbox{
+		ObjectMeta: metav1.ObjectMeta{
+			Name:      "multi-bs",
+			Namespace: "default",
+		},
+		Spec: sandboxv1alpha1.BatchSandboxSpec{
+			Template: &corev1.PodTemplateSpec{
+				Spec: corev1.PodSpec{
+					Containers: []corev1.Container{
+						{Name: "sandbox", Image: "registry.internal/agent:v1"},
+						{Name: "sidecar", Image: "registry.internal/sidecar:v1"},
+					},
+				},
+			},
+		},
+	}
+	pod := &corev1.Pod{
+		ObjectMeta: metav1.ObjectMeta{
+			Name:      "multi-bs-0",
+			Namespace: "default",
+			Labels:    map[string]string{labelBatchSandboxNameKey: "multi-bs"},
+		},
+		Spec: corev1.PodSpec{
+			NodeName:   "node-a",
+			Containers: bs.Spec.Template.Spec.Containers,
+		},
+		Status: corev1.PodStatus{Phase: corev1.PodRunning},
+	}
+	snapshot := &sandboxv1alpha1.SandboxSnapshot{
+		ObjectMeta: metav1.ObjectMeta{Name: "multi-snap", Namespace: "default"},
+		Spec:       sandboxv1alpha1.SandboxSnapshotSpec{SandboxName: "multi-bs"},
+		Status:     sandboxv1alpha1.SandboxSnapshotStatus{Phase: sandboxv1alpha1.SandboxSnapshotPhasePending},
+	}
+
+	r := newTestSnapshotReconciler(bs, pod, snapshot)
+	r.SnapshotRegistry = "registry.internal/snapshots"
+
+	_, err := r.handlePending(context.Background(), snapshot)
+	require.NoError(t, err)
+
+	updated := &sandboxv1alpha1.SandboxSnapshot{}
+	require.NoError(t, r.Get(context.Background(), types.NamespacedName{Name: "multi-snap", Namespace: "default"}, updated))
+	require.Len(t, updated.Status.Containers, 2)
+	assert.Equal(t, "sandbox", updated.Status.Containers[0].ContainerName)
+	assert.Equal(t, "sidecar", updated.Status.Containers[1].ContainerName)
+}
+
+func TestSandboxSnapshotHandlePending_FailsWhenAllContainersExcluded(t *testing.T) {
+	bs := &sandboxv1alpha1.BatchSandbox{
+		ObjectMeta: metav1.ObjectMeta{Name: "only-egress-bs", Namespace: "default"},
+		Spec: sandboxv1alpha1.BatchSandboxSpec{
+			Template: &corev1.PodTemplateSpec{
+				Spec: corev1.PodSpec{
+					Containers: []corev1.Container{{Name: "egress", Image: "registry.internal/egress:v1"}},
+				},
+			},
+		},
+	}
+	pod := &corev1.Pod{
+		ObjectMeta: metav1.ObjectMeta{
+			Name:      "only-egress-bs-0",
+			Namespace: "default",
+			Labels:    map[string]string{labelBatchSandboxNameKey: "only-egress-bs"},
+		},
+		Spec:   corev1.PodSpec{NodeName: "node-a", Containers: bs.Spec.Template.Spec.Containers},
+		Status: corev1.PodStatus{Phase: corev1.PodRunning},
+	}
+	snapshot := &sandboxv1alpha1.SandboxSnapshot{
+		ObjectMeta: metav1.ObjectMeta{Name: "excluded-snap", Namespace: "default"},
+		Spec:       sandboxv1alpha1.SandboxSnapshotSpec{SandboxName: "only-egress-bs"},
+		Status:     sandboxv1alpha1.SandboxSnapshotStatus{Phase: sandboxv1alpha1.SandboxSnapshotPhasePending},
+	}
+
+	r := newTestSnapshotReconciler(bs, pod, snapshot)
+	r.SnapshotRegistry = "registry.internal/snapshots"
+	r.SnapshotExcludeContainers = []string{"egress"}
+
+	result, err := r.handlePending(context.Background(), snapshot)
+	require.NoError(t, err)
+	assert.Equal(t, ctrl.Result{}, result)
+
+	updated := &sandboxv1alpha1.SandboxSnapshot{}
+	require.NoError(t, r.Get(context.Background(), types.NamespacedName{Name: "excluded-snap", Namespace: "default"}, updated))
+	assert.Equal(t, sandboxv1alpha1.SandboxSnapshotPhaseFailed, updated.Status.Phase)
+	var failedCond *sandboxv1alpha1.SandboxSnapshotCondition
+	for i := range updated.Status.Conditions {
+		if updated.Status.Conditions[i].Type == sandboxv1alpha1.SandboxSnapshotConditionFailed {
+			failedCond = &updated.Status.Conditions[i]
+			break
+		}
+	}
+	require.NotNil(t, failedCond)
+	assert.Equal(t, "NoSnapshotableContainers", failedCond.Reason)
+	assert.Contains(t, failedCond.Message, "egress")
+	assert.Contains(t, failedCond.Message, "snapshot-exclude-containers")
+
+	jobList := &batchv1.JobList{}
+	require.NoError(t, r.List(context.Background(), jobList, client.InNamespace("default")))
+	assert.Empty(t, jobList.Items)
+}
+
+func TestSandboxSnapshotHandlePending_RejectsExcludingQEMUContainer(t *testing.T) {
+	bs := &sandboxv1alpha1.BatchSandbox{
+		ObjectMeta: metav1.ObjectMeta{Name: "qemu-bs", Namespace: "default"},
+		Spec: sandboxv1alpha1.BatchSandboxSpec{
+			Template: &corev1.PodTemplateSpec{
+				Spec: corev1.PodSpec{
+					Containers: []corev1.Container{
+						{Name: "rootfs", Image: "registry.internal/qemu:release"},
+						{Name: "egress", Image: "registry.internal/egress:v1"},
+					},
+				},
+			},
+		},
+	}
+	pod := &corev1.Pod{
+		ObjectMeta: metav1.ObjectMeta{
+			Name:      "qemu-bs-0",
+			Namespace: "default",
+			Labels:    map[string]string{labelBatchSandboxNameKey: "qemu-bs"},
+			Annotations: map[string]string{
+				"sandbox.opensandbox.io/checkpoint-provider":  "qemu",
+				"sandbox.opensandbox.io/qemu-container":       "rootfs",
+				"sandbox.opensandbox.io/qemu-qmp-socket":      "/run/qemu/qmp.sock",
+				"sandbox.opensandbox.io/qemu-launch-manifest": "/run/qemu/launch.json",
+			},
+		},
+		Spec:   corev1.PodSpec{NodeName: "node-a", Containers: bs.Spec.Template.Spec.Containers},
+		Status: corev1.PodStatus{Phase: corev1.PodRunning},
+	}
+	snapshot := &sandboxv1alpha1.SandboxSnapshot{
+		ObjectMeta: metav1.ObjectMeta{Name: "qemu-snap", Namespace: "default"},
+		Spec:       sandboxv1alpha1.SandboxSnapshotSpec{SandboxName: "qemu-bs"},
+		Status:     sandboxv1alpha1.SandboxSnapshotStatus{Phase: sandboxv1alpha1.SandboxSnapshotPhasePending},
+	}
+
+	r := newTestSnapshotReconciler(bs, pod, snapshot)
+	r.SnapshotRegistry = "registry.internal/snapshots"
+	r.SnapshotExcludeContainers = []string{"rootfs"}
+
+	result, err := r.handlePending(context.Background(), snapshot)
+	require.NoError(t, err)
+	assert.Equal(t, ctrl.Result{}, result)
+
+	updated := &sandboxv1alpha1.SandboxSnapshot{}
+	require.NoError(t, r.Get(context.Background(), types.NamespacedName{Name: "qemu-snap", Namespace: "default"}, updated))
+	assert.Equal(t, sandboxv1alpha1.SandboxSnapshotPhaseFailed, updated.Status.Phase)
+	var failedCond *sandboxv1alpha1.SandboxSnapshotCondition
+	for i := range updated.Status.Conditions {
+		if updated.Status.Conditions[i].Type == sandboxv1alpha1.SandboxSnapshotConditionFailed {
+			failedCond = &updated.Status.Conditions[i]
+			break
+		}
+	}
+	require.NotNil(t, failedCond)
+	assert.Equal(t, "InvalidSnapshotContainerFilter", failedCond.Reason)
+
+	jobList := &batchv1.JobList{}
+	require.NoError(t, r.List(context.Background(), jobList, client.InNamespace("default")))
+	assert.Empty(t, jobList.Items)
+}
+
+func TestSandboxSnapshotHandlePending_QEMUExcludesSidecarWhileKeepingVMContainer(t *testing.T) {
+	bs := &sandboxv1alpha1.BatchSandbox{
+		ObjectMeta: metav1.ObjectMeta{Name: "qemu-vault-bs", Namespace: "default"},
+		Spec: sandboxv1alpha1.BatchSandboxSpec{
+			Template: &corev1.PodTemplateSpec{
+				Spec: corev1.PodSpec{
+					Containers: []corev1.Container{
+						{Name: "rootfs", Image: "registry.internal/qemu:release"},
+						{Name: "egress", Image: "registry.internal/egress:v1"},
+					},
+				},
+			},
+		},
+	}
+	pod := &corev1.Pod{
+		ObjectMeta: metav1.ObjectMeta{
+			Name:      "qemu-vault-bs-0",
+			Namespace: "default",
+			UID:       types.UID("qemu-vault-uid"),
+			Labels:    map[string]string{labelBatchSandboxNameKey: "qemu-vault-bs"},
+			Annotations: map[string]string{
+				"sandbox.opensandbox.io/checkpoint-provider":  "qemu",
+				"sandbox.opensandbox.io/qemu-container":       "rootfs",
+				"sandbox.opensandbox.io/qemu-qmp-socket":      "/run/qemu/qmp.sock",
+				"sandbox.opensandbox.io/qemu-launch-manifest": "/run/qemu/launch.json",
+			},
+		},
+		Spec:   corev1.PodSpec{NodeName: "node-a", Containers: bs.Spec.Template.Spec.Containers},
+		Status: corev1.PodStatus{Phase: corev1.PodRunning},
+	}
+	snapshot := &sandboxv1alpha1.SandboxSnapshot{
+		ObjectMeta: metav1.ObjectMeta{Name: "osb-snap-cccccccccccccccccccccccccccccccc", Namespace: "default"},
+		Spec:       sandboxv1alpha1.SandboxSnapshotSpec{SandboxName: "qemu-vault-bs"},
+		Status:     sandboxv1alpha1.SandboxSnapshotStatus{Phase: sandboxv1alpha1.SandboxSnapshotPhasePending},
+	}
+
+	r := newTestSnapshotReconciler(bs, pod, snapshot)
+	r.SnapshotRegistry = "registry.internal/snapshots"
+	r.SnapshotExcludeContainers = []string{"egress"}
+
+	_, err := r.handlePending(context.Background(), snapshot)
+	require.NoError(t, err)
+
+	updated := &sandboxv1alpha1.SandboxSnapshot{}
+	require.NoError(t, r.Get(context.Background(), types.NamespacedName{Name: snapshot.Name, Namespace: "default"}, updated))
+	assert.Equal(t, sandboxv1alpha1.SandboxSnapshotPhaseCommitting, updated.Status.Phase)
+	assert.Equal(t, sandboxv1alpha1.SandboxSnapshotFormatQEMUV1, updated.Status.Format)
+	require.Len(t, updated.Status.Containers, 1)
+	assert.Equal(t, "rootfs", updated.Status.Containers[0].ContainerName)
+
+	job := &batchv1.Job{}
+	require.NoError(t, r.Get(context.Background(), types.NamespacedName{Name: snapshot.Name + "-commit", Namespace: "default"}, job))
+	require.Len(t, job.Spec.Template.Spec.Containers, 1)
+	args := job.Spec.Template.Spec.Containers[0].Args
+	require.Equal(t, []string{"snapshot", "--request-base64"}, args[:2])
+	requestData, err := base64.StdEncoding.DecodeString(args[2])
+	require.NoError(t, err)
+	var request snapshotcontract.Request
+	require.NoError(t, json.Unmarshal(requestData, &request))
+	require.Len(t, request.Containers, 1)
+	assert.Equal(t, "rootfs", request.Containers[0].Name)
+	assert.Equal(t, "registry.internal/snapshots/qemu-vault-bs-vmstate:snap-cccccccccccccccccccccccccccccccc", request.VMStateImageURI)
+
+	workloadContract, err := snapshotcontract.ContractFromPod(pod)
+	require.NoError(t, err)
+	unpauseJob, err := r.buildUnpauseJob(updated, workloadContract)
+	require.NoError(t, err)
+	assert.Equal(t, []string{
+		"recover-qemu",
+		"qemu-vault-bs-0",
+		"default",
+		"rootfs",
+		"/run/qemu/qmp.sock",
+		"rootfs",
+	}, unpauseJob.Spec.Template.Spec.Containers[0].Args)
+}
+
+func TestSandboxSnapshotHandlePending_RetriesFilterFailureStatusUpdateError(t *testing.T) {
+	bs := &sandboxv1alpha1.BatchSandbox{
+		ObjectMeta: metav1.ObjectMeta{Name: "only-egress-bs", Namespace: "default"},
+		Spec: sandboxv1alpha1.BatchSandboxSpec{
+			Template: &corev1.PodTemplateSpec{
+				Spec: corev1.PodSpec{
+					Containers: []corev1.Container{{Name: "egress", Image: "registry.internal/egress:v1"}},
+				},
+			},
+		},
+	}
+	pod := &corev1.Pod{
+		ObjectMeta: metav1.ObjectMeta{
+			Name:      "only-egress-bs-0",
+			Namespace: "default",
+			Labels:    map[string]string{labelBatchSandboxNameKey: "only-egress-bs"},
+		},
+		Spec:   corev1.PodSpec{NodeName: "node-a", Containers: bs.Spec.Template.Spec.Containers},
+		Status: corev1.PodStatus{Phase: corev1.PodRunning},
+	}
+	snapshot := &sandboxv1alpha1.SandboxSnapshot{
+		ObjectMeta: metav1.ObjectMeta{Name: "retry-excluded-snap", Namespace: "default"},
+		Spec:       sandboxv1alpha1.SandboxSnapshotSpec{SandboxName: "only-egress-bs"},
+		Status:     sandboxv1alpha1.SandboxSnapshotStatus{Phase: sandboxv1alpha1.SandboxSnapshotPhasePending},
+	}
+
+	scheme := k8sruntime.NewScheme()
+	utilruntime.Must(corev1.AddToScheme(scheme))
+	utilruntime.Must(batchv1.AddToScheme(scheme))
+	utilruntime.Must(sandboxv1alpha1.AddToScheme(scheme))
+	failOnce := true
+	fakeClient := fake.NewClientBuilder().
+		WithScheme(scheme).
+		WithStatusSubresource(&sandboxv1alpha1.SandboxSnapshot{}).
+		WithObjects(bs, pod, snapshot).
+		WithInterceptorFuncs(interceptor.Funcs{
+			SubResourceUpdate: func(ctx context.Context, c client.Client, subResourceName string, obj client.Object, opts ...client.SubResourceUpdateOption) error {
+				if failOnce {
+					failOnce = false
+					return fmt.Errorf("transient status update error")
+				}
+				return c.Status().Update(ctx, obj, opts...)
+			},
+		}).
+		Build()
+
+	r := &SandboxSnapshotReconciler{
+		Client:                    fakeClient,
+		APIReader:                 fakeClient,
+		Scheme:                    scheme,
+		Recorder:                  record.NewFakeRecorder(10),
+		SnapshotRegistry:          "registry.internal/snapshots",
+		SnapshotExcludeContainers: []string{"egress"},
+	}
+
+	_, err := r.handlePending(context.Background(), snapshot)
+	require.ErrorContains(t, err, "transient status update error")
+
+	_, err = r.handlePending(context.Background(), snapshot)
+	require.NoError(t, err)
+
+	updated := &sandboxv1alpha1.SandboxSnapshot{}
+	require.NoError(t, r.Get(context.Background(), types.NamespacedName{Name: snapshot.Name, Namespace: "default"}, updated))
+	assert.Equal(t, sandboxv1alpha1.SandboxSnapshotPhaseFailed, updated.Status.Phase)
+}
