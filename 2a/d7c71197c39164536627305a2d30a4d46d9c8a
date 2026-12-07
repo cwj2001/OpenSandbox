@@ -41,6 +41,7 @@ components/egress/pkg/nftables/manager.go
   s_bd1695d1bce4ad::t_63469e0825dbe8 109,280,388,536,549-554,746,751
   s_bd1695d1bce4ad::t_aa9fa4cdd27215 733
   s_bd1695d1bce4ad::t_2f4bdf2658917d 110,389-390,392-395,399-400,734,747
+  s_bd1695d1bce4ad::t_56968d8b01811e 325
 components/egress/pkg/credentialvault/vault.go
   h_80542e13e8372a 522-532,534-542,544-554,1299-1303
 components/egress/pkg/credentialvault/policy_snapshot.go
