@@ -20,6 +20,7 @@ components/egress/pkg/credentialvault/policy_snapshot_test.go
 components/egress/pkg/nftables/established_drop_test.go
   h_80542e13e8372a 686,843-880,893-906
   s_bd1695d1bce4ad::t_bfb6d6f0bcd66e 881-892
+  s_bd1695d1bce4ad::t_1b893b1f6cd328 842
 components/egress/pkg/fastsandboxnft/fastsandboxnft.go
   s_bd1695d1bce4ad::t_baeaacbe6d3361 343-345,349,520-522
   s_bd1695d1bce4ad::t_5bf3b21e056de1 348,363,391,556,573
@@ -29,6 +30,7 @@ components/egress/pkg/fastsandboxnft/fastsandboxnft.go
 components/egress/pkg/nftables/manager.go
   h_80542e13e8372a 155-157,197-200,217-235,264,272-276
   s_bd1695d1bce4ad::t_24b7156b89acad 149-154,191-196
+  s_bd1695d1bce4ad::t_be949800087942 169
 components/egress/pkg/credentialvault/vault.go
   h_80542e13e8372a 522-532,534-542,544-554,1299-1303
 components/egress/pkg/credentialvault/policy_snapshot.go
