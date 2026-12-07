@@ -175,13 +175,15 @@ Configure the controller manager deployment with snapshot flags:
 |-----|------|---------|-------------|
 | `--snapshot-registry` | string | `""` | **Required.** OCI registry prefix. By default, images are stored as `<registry>/<sandboxName>-<container>:snap-gen<N>`. |
 | `--snapshot-image-uri-template` | string | `""` | Go named-field template for snapshot image URIs; empty uses the default naming rule below. |
-| `--snapshot-exclude-containers` | string | `""` | Comma-separated container names to skip during `SandboxSnapshot` commits (for example `egress`). Empty snapshots all containers. Excluded containers are not frozen or pushed, and keep their original images on resume. |
+| `--snapshot-exclude-containers` | string | `""` | Comma-separated container names to skip during `SandboxSnapshot` commits (for example `egress`). Empty snapshots all containers. Excluded containers are not frozen or pushed, and keep their original images on resume. Primary workload containers (`sandbox` and the QEMU VM container) cannot be excluded. |
 | `--snapshot-registry-insecure` | bool | `false` | Enables insecure registry mode for snapshot push operations. Use only for HTTP or self-signed local registries. |
 | `--snapshot-push-secret` | string | `""` | Kubernetes Secret name for pushing snapshots. Must be `kubernetes.io/dockerconfigjson` type. |
 | `--image-committer-pod-template-file` | string | `""` | Path to a PodTemplateSpec overlay for commit Job Pods. |
 | `--resume-pull-secret` | string | `""` | Kubernetes Secret name injected into resumed sandboxes for pulling snapshot images. Can be the same as push secret. |
 | `--image-committer-image` | string | `"image-committer:dev"` | Image used by commit Jobs. |
 | `--commit-job-timeout` | duration | `"10m"` | Timeout for commit Jobs. |
+
+> **Note on excluding `egress`**: An excluded `egress` sidecar resumes from its original template image instead of a committed layer. If runtime network policy updates are written only to the container writable layer (for example via `OPENSANDBOX_EGRESS_POLICY_FILE` on non-persistent storage), that file will be absent after resume and `egress` will fall back to its creation-time environment policy. Exclude `egress` only when runtime policy state lives on persistent storage, is reliably replayed by your control plane on restore, or does not need to persist across pause/resume.
 
 ### Helm chart support
 

@@ -41,6 +41,8 @@ import (
 	"github.com/alibaba/OpenSandbox/sandbox-k8s/internal/utils"
 )
 
+const primarySandboxContainerName = "sandbox"
+
 // handlePending resolves the source Pod and creates the commit Job.
 func (r *SandboxSnapshotReconciler) handlePending(ctx context.Context, snapshot *sandboxv1alpha1.SandboxSnapshot) (ctrl.Result, error) {
 	log := logf.FromContext(ctx)
@@ -112,6 +114,15 @@ func (r *SandboxSnapshotReconciler) handlePending(ctx context.Context, snapshot 
 		workloadContract.QEMU != nil {
 		if _, ok := excluded[strings.TrimSpace(workloadContract.QEMU.ContainerName)]; ok {
 			msg := fmt.Sprintf("QEMU snapshot container %q cannot be excluded by snapshot-exclude-containers", workloadContract.QEMU.ContainerName)
+			if statusErr := r.updateSnapshotStatus(ctx, snapshot, sandboxv1alpha1.SandboxSnapshotPhaseFailed, "InvalidSnapshotContainerFilter", msg); statusErr != nil {
+				return ctrl.Result{}, fmt.Errorf("persist snapshot container filter failure: %w", statusErr)
+			}
+			return ctrl.Result{}, nil
+		}
+	}
+	if hasContainerNamed(sourceContainers, primarySandboxContainerName) {
+		if _, ok := excluded[primarySandboxContainerName]; ok {
+			msg := fmt.Sprintf("primary workload container %q cannot be excluded by snapshot-exclude-containers", primarySandboxContainerName)
 			if statusErr := r.updateSnapshotStatus(ctx, snapshot, sandboxv1alpha1.SandboxSnapshotPhaseFailed, "InvalidSnapshotContainerFilter", msg); statusErr != nil {
 				return ctrl.Result{}, fmt.Errorf("persist snapshot container filter failure: %w", statusErr)
 			}
@@ -994,6 +1005,15 @@ func (r *SandboxSnapshotReconciler) excludedSnapshotContainerSet() map[string]st
 		return nil
 	}
 	return excluded
+}
+
+func hasContainerNamed(containers []corev1.Container, name string) bool {
+	for _, c := range containers {
+		if strings.TrimSpace(c.Name) == name {
+			return true
+		}
+	}
+	return false
 }
 
 func filterSnapshotContainers(sourceContainers []corev1.Container, excluded map[string]struct{}) ([]corev1.Container, []string) {
