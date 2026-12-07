@@ -110,7 +110,7 @@ func (r *SandboxSnapshotReconciler) handlePending(ctx context.Context, snapshot 
 		return ctrl.Result{}, nil
 	}
 	excluded := r.excludedSnapshotContainerSet()
-	if protected := protectedSnapshotContainerName(snapshotFormat, workloadContract, sourceContainers); protected != "" {
+	if protected := protectedSnapshotContainerName(snapshotFormat, workloadContract, sourceContainers, pod.Spec.Containers); protected != "" {
 		if _, ok := excluded[protected]; ok {
 			msg := fmt.Sprintf("primary workload container %q cannot be excluded by snapshot-exclude-containers", protected)
 			if statusErr := r.updateSnapshotStatus(ctx, snapshot, sandboxv1alpha1.SandboxSnapshotPhaseFailed, "InvalidSnapshotContainerFilter", msg); statusErr != nil {
@@ -999,18 +999,26 @@ func (r *SandboxSnapshotReconciler) excludedSnapshotContainerSet() map[string]st
 
 // protectedSnapshotContainerName returns the primary container that must never
 // be excluded from a snapshot: the QEMU VM container for qemu-v1 snapshots,
-// OpenSandbox's "sandbox" container when present, or the first regular
-// container matching BatchSandbox's primary-container convention.
+// OpenSandbox's "sandbox" container when present, or the first container in
+// podContainers that is also present in sourceContainers (honoring shardPatches
+// container ordering while ignoring webhook-injected sidecars absent from the
+// template), falling back to sourceContainers[0].
 func protectedSnapshotContainerName(
 	snapshotFormat sandboxv1alpha1.SandboxSnapshotFormat,
 	workloadContract snapshotcontract.WorkloadContract,
 	sourceContainers []corev1.Container,
+	podContainers []corev1.Container,
 ) string {
 	if snapshotFormat == sandboxv1alpha1.SandboxSnapshotFormatQEMUV1 && workloadContract.QEMU != nil {
 		return strings.TrimSpace(workloadContract.QEMU.ContainerName)
 	}
 	if hasContainerNamed(sourceContainers, primarySandboxContainerName) {
 		return primarySandboxContainerName
+	}
+	for _, c := range podContainers {
+		if name := strings.TrimSpace(c.Name); name != "" && hasContainerNamed(sourceContainers, name) {
+			return name
+		}
 	}
 	if len(sourceContainers) > 0 {
 		return strings.TrimSpace(sourceContainers[0].Name)
