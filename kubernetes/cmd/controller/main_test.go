@@ -171,7 +171,7 @@ func TestParseSnapshotExcludeContainers(t *testing.T) {
 	require.NoError(t, err)
 	require.Nil(t, got)
 
-	got, err = parseSnapshotExcludeContainers("  ,  , ")
+	got, err = parseSnapshotExcludeContainers("   ")
 	require.NoError(t, err)
 	require.Nil(t, got)
 
@@ -179,11 +179,15 @@ func TestParseSnapshotExcludeContainers(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, []string{"egress"}, got)
 
-	got, err = parseSnapshotExcludeContainers(" egress , task-executor , egress , ")
+	got, err = parseSnapshotExcludeContainers(" egress , task-executor , egress ")
 	require.NoError(t, err)
 	require.Equal(t, []string{"egress", "task-executor"}, got)
 
 	for _, invalid := range []string{
+		",",
+		"  ,  , ",
+		"egress,",
+		"egress,,metrics",
 		"egress;metrics",
 		"Egress",
 		"*",

@@ -656,10 +656,11 @@ func parseCacheNamespaces(value string) map[string]cache.Config {
 }
 
 // parseSnapshotExcludeContainers converts a comma-separated list of Kubernetes
-// container names into a deduplicated slice preserving input order. Empty or
-// separator-only input returns nil. Non-empty entries must be valid RFC 1123
-// DNS labels (matching Kubernetes container naming rules) so delimiter or case
-// typos fail fast at startup instead of silently leaving sidecars snapshotted.
+// container names into a deduplicated slice preserving input order. An empty or
+// whitespace-only input returns nil. Non-empty input rejects empty entries (such
+// as "," or "egress,,metrics") and requires every entry to be a valid RFC 1123
+// DNS label so delimiter or case typos fail fast at startup instead of silently
+// leaving sidecars snapshotted.
 func parseSnapshotExcludeContainers(value string) ([]string, error) {
 	if strings.TrimSpace(value) == "" {
 		return nil, nil
@@ -670,7 +671,7 @@ func parseSnapshotExcludeContainers(value string) ([]string, error) {
 	for _, part := range parts {
 		name := strings.TrimSpace(part)
 		if name == "" {
-			continue
+			return nil, fmt.Errorf("empty container name in %q", value)
 		}
 		if errs := validation.IsDNS1123Label(name); len(errs) > 0 {
 			return nil, fmt.Errorf("invalid container name %q: %s", name, strings.Join(errs, "; "))
@@ -680,9 +681,6 @@ func parseSnapshotExcludeContainers(value string) ([]string, error) {
 		}
 		seen[name] = struct{}{}
 		out = append(out, name)
-	}
-	if len(out) == 0 {
-		return nil, nil
 	}
 	return out, nil
 }

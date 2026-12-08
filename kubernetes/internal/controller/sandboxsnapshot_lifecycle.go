@@ -104,9 +104,7 @@ func (r *SandboxSnapshotReconciler) handlePending(ctx context.Context, snapshot 
 
 	if len(sourceContainers) == 0 {
 		msg := fmt.Sprintf("no containers found in BatchSandbox %s template", bs.Name)
-		if statusErr := r.updateSnapshotStatus(ctx, snapshot, sandboxv1alpha1.SandboxSnapshotPhaseFailed, "NoContainers", msg); statusErr != nil {
-			return ctrl.Result{}, fmt.Errorf("persist empty container failure: %w", statusErr)
-		}
+		_ = r.updateSnapshotStatus(ctx, snapshot, sandboxv1alpha1.SandboxSnapshotPhaseFailed, "NoContainers", msg)
 		return ctrl.Result{}, nil
 	}
 	excluded := r.excludedSnapshotContainerSet()
@@ -125,7 +123,7 @@ func (r *SandboxSnapshotReconciler) handlePending(ctx context.Context, snapshot 
 	}
 	if len(targetContainers) == 0 {
 		msg := fmt.Sprintf("all containers in BatchSandbox %s (%s) were excluded by snapshot-exclude-containers", bs.Name, strings.Join(excludedContainers, ", "))
-		if statusErr := r.updateSnapshotStatus(ctx, snapshot, sandboxv1alpha1.SandboxSnapshotPhaseFailed, "NoSnapshotableContainers", msg); statusErr != nil {
+		if statusErr := r.updateSnapshotStatus(ctx, snapshot, sandboxv1alpha1.SandboxSnapshotPhaseFailed, "InvalidSnapshotContainerFilter", msg); statusErr != nil {
 			return ctrl.Result{}, fmt.Errorf("persist excluded container failure: %w", statusErr)
 		}
 		return ctrl.Result{}, nil

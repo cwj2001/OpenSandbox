@@ -115,9 +115,10 @@ spec:
         {{- fail (printf "controller.snapshot.excludeContainers entries must be strings, got %s" (kindOf .)) }}
         {{- end }}
         {{- $trimmed := trim . }}
-        {{- if $trimmed }}
-        {{- $excludeContainers = append $excludeContainers $trimmed }}
+        {{- if or (not $trimmed) (contains "," $trimmed) }}
+        {{- fail (printf "controller.snapshot.excludeContainers entries must be non-empty single container names without commas, got %q" .) }}
         {{- end }}
+        {{- $excludeContainers = append $excludeContainers $trimmed }}
         {{- end }}
         {{- if $excludeContainers }}
         - {{ printf "--snapshot-exclude-containers=%s" (join "," $excludeContainers) | quote }}

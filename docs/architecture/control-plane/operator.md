@@ -112,7 +112,7 @@ Pausing persists the rootfs, pushes it to the configured registry, and releases 
 
 Set `--snapshot-image-uri-template` (Helm: `controller.snapshot.imageURITemplate`) to customize snapshot image names before the initial push. An empty template preserves the default naming rule; see [custom image names](/guides/pause-resume#custom-image-names) for the named fields and date/timezone formatting helpers.
 
-Set `--snapshot-exclude-containers` (for example `egress`; Helm: `controller.snapshot.excludeContainers`, e.g. `["egress"]`) to skip ephemeral platform sidecars during snapshot commits so they are not frozen or pushed to the registry and retain their original images on resume. Primary workload containers (`sandbox`, the first regular template container in runtime Pod order, and the QEMU VM container) cannot be excluded; for pooled rootfs sandboxes without a `sandbox` container, the controller protects the first regular container in the admitted Pod (including a webhook-injected sidecar if injected at index 0). Exclude `egress` only when runtime policy updates (such as `OPENSANDBOX_EGRESS_POLICY_FILE`) live on persistent storage, are replayed by the control plane on restore, or do not need to persist across resume.
+Set `--snapshot-exclude-containers` (Helm: `controller.snapshot.excludeContainers`) to skip ephemeral platform sidecars during snapshot commits so they remain running during commit and retain their template images on resume; primary workload containers cannot be excluded. See [Controller Configuration](/guides/pause-resume#controller-configuration) for primary-container selection rules and `egress` policy prerequisites.
 
 ## Reading status
 

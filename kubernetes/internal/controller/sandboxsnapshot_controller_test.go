@@ -1285,13 +1285,7 @@ func TestSandboxSnapshotHandlePending_RejectsExcludingPrimaryContainer(t *testin
 			updated := &sandboxv1alpha1.SandboxSnapshot{}
 			require.NoError(t, r.Get(context.Background(), types.NamespacedName{Name: snapshot.Name, Namespace: "default"}, updated))
 			assert.Equal(t, sandboxv1alpha1.SandboxSnapshotPhaseFailed, updated.Status.Phase)
-			var failedCond *sandboxv1alpha1.SandboxSnapshotCondition
-			for i := range updated.Status.Conditions {
-				if updated.Status.Conditions[i].Type == sandboxv1alpha1.SandboxSnapshotConditionFailed {
-					failedCond = &updated.Status.Conditions[i]
-					break
-				}
-			}
+			failedCond := findSnapshotCondition(updated.Status.Conditions, sandboxv1alpha1.SandboxSnapshotConditionFailed)
 			require.NotNil(t, failedCond)
 			assert.Equal(t, "InvalidSnapshotContainerFilter", failedCond.Reason)
 			assert.Contains(t, failedCond.Message, tc.wantName)
@@ -1431,13 +1425,7 @@ func TestSandboxSnapshotHandlePending_PodOrderProtectsPrimaryAcrossShardPatchesA
 			updatedReject := &sandboxv1alpha1.SandboxSnapshot{}
 			require.NoError(t, rReject.Get(context.Background(), types.NamespacedName{Name: snapReject.Name, Namespace: "default"}, updatedReject))
 			assert.Equal(t, sandboxv1alpha1.SandboxSnapshotPhaseFailed, updatedReject.Status.Phase)
-			var failedCond *sandboxv1alpha1.SandboxSnapshotCondition
-			for i := range updatedReject.Status.Conditions {
-				if updatedReject.Status.Conditions[i].Type == sandboxv1alpha1.SandboxSnapshotConditionFailed {
-					failedCond = &updatedReject.Status.Conditions[i]
-					break
-				}
-			}
+			failedCond := findSnapshotCondition(updatedReject.Status.Conditions, sandboxv1alpha1.SandboxSnapshotConditionFailed)
 			require.NotNil(t, failedCond)
 			assert.Equal(t, "InvalidSnapshotContainerFilter", failedCond.Reason)
 			assert.Contains(t, failedCond.Message, tc.excludeRejected)
@@ -1590,4 +1578,7 @@ func TestSandboxSnapshotHandlePending_RetriesFilterFailureStatusUpdateError(t *t
 	updated := &sandboxv1alpha1.SandboxSnapshot{}
 	require.NoError(t, r.Get(context.Background(), types.NamespacedName{Name: snapshot.Name, Namespace: "default"}, updated))
 	assert.Equal(t, sandboxv1alpha1.SandboxSnapshotPhaseFailed, updated.Status.Phase)
+	failedCond := findSnapshotCondition(updated.Status.Conditions, sandboxv1alpha1.SandboxSnapshotConditionFailed)
+	require.NotNil(t, failedCond)
+	assert.Equal(t, "InvalidSnapshotContainerFilter", failedCond.Reason)
 }
