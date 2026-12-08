@@ -1,0 +1,26 @@
+docs/architecture/control-plane/operator.md
+  h_80542e13e8372a 115
+docs/guides/pause-resume.md
+  h_80542e13e8372a 178,186-188
+kubernetes/cmd/controller/main.go
+  h_80542e13e8372a 659-663,674
+kubernetes/cmd/controller/main_test.go
+  h_80542e13e8372a 174,182,187-190
+kubernetes/internal/controller/sandboxsnapshot_controller_test.go
+  h_80542e13e8372a 1288,1428,1581-1583
+kubernetes/internal/controller/sandboxsnapshot_lifecycle.go
+  h_80542e13e8372a 107,126
+manifests/charts/controller/templates/deployment.yaml
+  h_80542e13e8372a 118-119,121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "19d04ddb9704713767b4f0353acd75dafd8cd95d",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
