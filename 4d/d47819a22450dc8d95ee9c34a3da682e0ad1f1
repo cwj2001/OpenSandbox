@@ -33,6 +33,7 @@ components/egress/pkg/nftables/manager.go
   s_bd1695d1bce4ad::t_da1aff80c1a0b5 96-97,108-109,112-114,204-209,237-238,263-264,283-288,349-350,355-356,379,381,398,411-412,421-422,425,468-470,477-478,481,485-495,586,621,685-686,688-689,704,707-710,748-751,847-849,853-855
   s_bd1695d1bce4ad::t_9929ac2a2d322c 670-673,676,696-702
   s_bd1695d1bce4ad::t_7fecb19a1619dd 147,292,294-297,305-308,380
+  s_bd1695d1bce4ad::t_bffca70ae1d8f5 201-202
 components/egress/pkg/policy/coverage.go
   h_80542e13e8372a 23-25,38
 components/egress/pkg/policy/domain_ports.go
