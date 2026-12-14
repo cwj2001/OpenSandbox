@@ -65,6 +65,7 @@ components/egress/pkg/nftables/scoped_leases_linux_test.go
   s_bd1695d1bce4ad::t_6c4b85375bec8b 1217
   s_bd1695d1bce4ad::t_cd37fdd5667d89 1262-1263,1269,1274,1279
   s_bd1695d1bce4ad::t_379884eade6d60 1329
+  s_bd1695d1bce4ad::t_062f7fb756ad85 1167-1168,1170-1172,1181-1189
 components/egress/pkg/nftables/connection_tracker.go
   s_bd1695d1bce4ad::t_b03c0e027fab2d 45
   s_bd1695d1bce4ad::t_c30a1bc9b518da 234,237
