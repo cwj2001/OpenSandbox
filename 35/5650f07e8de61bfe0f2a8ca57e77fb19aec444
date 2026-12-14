@@ -16,6 +16,7 @@ components/egress/pkg/fastsandboxnft/fastsandboxnft.go
   s_bd1695d1bce4ad::t_baeaacbe6d3361 411-413,823-825
   s_bd1695d1bce4ad::t_7fad716aa107ba 418
   s_bd1695d1bce4ad::t_7a800907569828 417,830-831
+  s_bd1695d1bce4ad::t_8b04053aadd1eb 457,535,539,548,575
 components/egress/pkg/policy/coverage_test.go
   h_80542e13e8372a 19,50-53,59,84,88,99
 components/egress/pkg/nftables/established_drop_test.go
