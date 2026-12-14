@@ -23,6 +23,7 @@ components/egress/pkg/nftables/established_drop_test.go
   s_bd1695d1bce4ad::t_1b893b1f6cd328 841
   s_bd1695d1bce4ad::t_412b07a30e9886 842,861,868,872,876-884
   s_bd1695d1bce4ad::t_52054774159eff 885
+  s_bd1695d1bce4ad::t_a7eebca6f97f83 843,848-850,852,854-859
 components/egress/pkg/fastsandboxnft/fastsandboxnft_test.go
   s_bd1695d1bce4ad::t_4a0fdfae4666c6 1662-1667,1673-1678,1689,1692
   s_bd1695d1bce4ad::t_46fb22d5f99b48 1702,1704-1706,1708-1709,1711-1713
@@ -59,6 +60,7 @@ components/egress/pkg/nftables/manager.go
   s_bd1695d1bce4ad::t_6f4435b85913d8 321-322,704
   s_bd1695d1bce4ad::t_0149fb2f8f16bf 626,628-630,634
   s_bd1695d1bce4ad::t_bffca70ae1d8f5 197-198
+  s_bd1695d1bce4ad::t_6fcc020838df50 84-87,279-281,285-288
 components/egress/pkg/policy/domain_index.go
   s_bd1695d1bce4ad::t_23d33256296aca 78-81,123
   s_bd1695d1bce4ad::t_8811c5e94c710b 45
@@ -152,6 +154,9 @@ components/egress/pkg/nftables/scoped_leases_linux_test.go
   s_bd1695d1bce4ad::t_ca2db1c3de0781 531-549,597-611
   s_bd1695d1bce4ad::t_75659592853f80 620-648
   s_bd1695d1bce4ad::t_c4bef20d3c7423 495-517,519-530
+  s_bd1695d1bce4ad::t_1371dc0cf759e8 56,204,257,267,295,330,347,352-355,364-383
+docs/architecture/network/egress.md
+  s_bd1695d1bce4ad::t_379219a8e249ee 47-48
 ---
 {
   "schema_version": "authorship/3.0.0",
