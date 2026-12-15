@@ -4127,6 +4127,53 @@ class TestBatchSandboxEndpointCache:
         assert service.get_endpoint("test-id", port, resolve_internal=internal) == endpoint
         live_get.assert_not_called()
 
+    def test_legacy_cache_hit_refreshes_the_matched_name(self, endpoint_runtime) -> None:
+        service, informer, pending, live_get = endpoint_runtime
+        pending["metadata"]["name"] = "sandbox-test-id"
+        informer._full_resync()
+        ready = live_get.return_value
+        ready["metadata"]["name"] = "sandbox-test-id"
+        live_get.side_effect = [ApiException(status=404), ready]
+
+        endpoint = service.get_endpoint("test-id", 22)
+
+        assert endpoint.endpoint == "10.0.0.1:22"
+        assert [call.kwargs["name"] for call in live_get.call_args_list] == [
+            "test-id", "sandbox-test-id"
+        ]
+
+    def test_patch_after_cache_hit_does_not_skip_live_read(self, endpoint_runtime) -> None:
+        service, informer, _, live_get = endpoint_runtime
+        informer._full_resync()
+        read = informer.get_if_synced
+
+        def read_then_patch(name: str):
+            cached = read(name)
+            informer.track_write({"metadata": {"name": name, "resourceVersion": "103"}})
+            return cached
+
+        with patch.object(informer, "get_if_synced", side_effect=read_then_patch):
+            endpoint = service.get_endpoint("test-id", 22)
+
+        assert endpoint.endpoint == "10.0.0.1:22"
+        live_get.assert_called_once()
+
+    def test_list_during_live_get_does_not_trigger_another_get(self, endpoint_runtime) -> None:
+        service, informer, pending, live_get = endpoint_runtime
+
+        def get_during_sync(**kwargs):
+            informer._full_resync()
+            return pending
+
+        live_get.side_effect = get_during_sync
+        with pytest.raises(HTTPException) as exc:
+            service.get_endpoint("test-id", 22)
+
+        assert exc.value.status_code == 404
+        assert isinstance(exc.value.detail, dict)
+        assert exc.value.detail.get("code") == SandboxErrorCodes.K8S_POD_IP_NOT_AVAILABLE
+        live_get.assert_called_once()
+
     @pytest.mark.parametrize(
         "outcome, code",
         [
