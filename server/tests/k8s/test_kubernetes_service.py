@@ -32,6 +32,7 @@ from opensandbox_server.services.k8s import kubernetes_service as kubernetes_ser
 from opensandbox_server.services.k8s.kubernetes_service import KubernetesSandboxService
 from opensandbox_server.services.k8s.agent_sandbox_provider import AgentSandboxProvider
 from opensandbox_server.services.k8s.batchsandbox_provider import BatchSandboxProvider
+from opensandbox_server.services.k8s.informer import WorkloadInformer
 from opensandbox_server.api import lifecycle
 from opensandbox_server.services.constants import (
     EXECD_ACCESS_TOKEN_ENV,
@@ -43,6 +44,7 @@ from opensandbox_server.services.constants import (
     SANDBOX_ID_LABEL,
     SANDBOX_MANAGED_VOLUMES_LABEL,
     SANDBOX_MANUAL_CLEANUP_LABEL,
+    SANDBOX_TENANT_LABEL,
     SandboxErrorCodes,
 )
 from opensandbox_server.api.schema import (
@@ -4056,6 +4058,107 @@ class TestMetadataPodLabelSync:
         assert exc.value.status_code == 400
         custom_api.patch_namespaced_custom_object.assert_not_called()
         pod_request.assert_not_called()
+
+
+class TestBatchSandboxEndpointCache:
+    @pytest.fixture
+    def endpoint_runtime(self, k8s_app_config, mock_batchsandbox_response):
+        from opensandbox_server.tenants.context import get_current_tenant, set_current_tenant
+        from opensandbox_server.tenants.models import TenantEntry
+
+        with patch("kubernetes.config.load_kube_config"):
+            service = KubernetesSandboxService(k8s_app_config)
+        api = MagicMock()
+        service.k8s_client._custom_objects_api = api
+        live_get = api.get_namespaced_custom_object
+        ready = mock_batchsandbox_response["metadata"]
+        ready["resourceVersion"] = "102"
+        ready["annotations"][SANDBOX_SECURE_ACCESS_TOKEN_METADATA_KEY] = "current"
+        live_get.return_value = mock_batchsandbox_response
+        pending = {
+            "metadata": {
+                "name": ready["name"],
+                "uid": ready["uid"],
+                "resourceVersion": "101",
+                "annotations": {SANDBOX_SECURE_ACCESS_TOKEN_METADATA_KEY: "old"},
+            }
+        }
+        informer = WorkloadInformer(
+            list_fn=lambda: {"items": [pending], "metadata": {"resourceVersion": "101"}},
+            enable_watch=False,
+        )
+        provider = cast(BatchSandboxProvider, service.workload_provider)
+        namespace = ready["namespace"]
+        key = (provider.group, provider.version, provider.plural, namespace)
+        service.k8s_client._informers[key] = informer
+        previous = get_current_tenant()
+        set_current_tenant(TenantEntry(name="owner", namespace=namespace, api_keys=("k",)))
+        try:
+            yield service, informer, pending, live_get
+        finally:
+            set_current_tenant(previous)
+
+    @pytest.mark.parametrize("source", ["list", "watch"])
+    @pytest.mark.parametrize("internal, port", [(False, 22), (True, 44772)])
+    def test_endpoint_after_ready_read_with_lagging_informer(
+        self, endpoint_runtime, source: str, internal: bool, port: int
+    ) -> None:
+        service, informer, pending, live_get = endpoint_runtime
+        if source == "watch":
+            informer.list_fn = lambda: {"items": [], "metadata": {"resourceVersion": "100"}}
+            informer._full_resync()
+        # A live read sees the controller's IP before LIST/WATCH delivers the create.
+        informer.track_write(pending)
+        ping = service.get_endpoint("test-id", 44772, resolve_internal=True)
+        assert ping.endpoint == "10.0.0.1:44772"
+        if source == "list":
+            informer._full_resync()
+        else:
+            informer._handle_event({"type": "ADDED", "object": pending})
+        live_get.reset_mock()
+
+        endpoint = service.get_endpoint("test-id", port, resolve_internal=internal)
+
+        assert endpoint.endpoint == f"10.0.0.1:{port}"
+        assert endpoint.headers == {OPEN_SANDBOX_SECURE_ACCESS_HEADER: "current"}
+        live_get.assert_called_once()
+        informer._handle_event({"type": "MODIFIED", "object": live_get.return_value})
+        live_get.reset_mock()
+        assert service.get_endpoint("test-id", port, resolve_internal=internal) == endpoint
+        live_get.assert_not_called()
+
+    @pytest.mark.parametrize(
+        "outcome, code",
+        [
+            ("pending", SandboxErrorCodes.K8S_POD_IP_NOT_AVAILABLE),
+            ("uncached", SandboxErrorCodes.K8S_POD_IP_NOT_AVAILABLE),
+            ("deleted", SandboxErrorCodes.K8S_SANDBOX_NOT_FOUND),
+            ("replaced", SandboxErrorCodes.K8S_SANDBOX_NOT_FOUND),
+            ("other-tenant", SandboxErrorCodes.K8S_SANDBOX_NOT_FOUND),
+        ],
+    )
+    def test_endpoint_errors_use_one_live_read(
+        self, endpoint_runtime, outcome: str, code: str
+    ) -> None:
+        service, informer, pending, live_get = endpoint_runtime
+        if outcome != "uncached":
+            informer._full_resync()
+        if outcome in ("pending", "uncached"):
+            live_get.return_value = pending
+        elif outcome == "deleted":
+            live_get.side_effect = ApiException(status=404)
+        elif outcome == "replaced":
+            live_get.return_value["metadata"]["uid"] = "new-uid"
+        else:
+            live_get.return_value["metadata"]["labels"][SANDBOX_TENANT_LABEL] = "other"
+
+        with pytest.raises(HTTPException) as exc:
+            service.get_endpoint("test-id", 22)
+
+        assert exc.value.status_code == 404
+        assert isinstance(exc.value.detail, dict)
+        assert exc.value.detail.get("code") == code
+        live_get.assert_called_once()
 
 
 class TestSharedNamespaceTenantIsolation:

@@ -65,10 +65,12 @@ from opensandbox_server.services.helpers import (
     format_ingress_endpoint,
     is_egress_forward_mode,
 )
+from opensandbox_server.services.k8s.batchsandbox_provider import BatchSandboxProvider
 from opensandbox_server.services.k8s.create_helpers import _build_create_workload_context
 from opensandbox_server.services.k8s.error_helpers import (
     _build_k8s_api_error,
     _build_quota_exceeded_error,
+    _build_sandbox_not_found_error,
     _is_not_found_error,
     _quota_rejection_message,
 )
@@ -832,7 +834,6 @@ class KubernetesSandboxService(
         """Audit the Pool template. BatchSandbox ignores request image and limits."""
         if not pool_manifest:
             return
-        from opensandbox_server.services.k8s.batchsandbox_provider import BatchSandboxProvider
         from opensandbox_server.services.lifecycle_history import (
             publish_lifecycle_history_shape,
             shape_from_pool_manifest,
@@ -1912,12 +1913,23 @@ class KubernetesSandboxService(
 
             if expires is not None:
                 endpoint = self._build_signed_endpoint(sandbox_id, port, expires)
-            elif resolve_internal:
-                endpoint = self.workload_provider.get_internal_endpoint(
-                    workload, port, sandbox_id
-                )
             else:
-                endpoint = self.workload_provider.get_endpoint_info(workload, port, sandbox_id)
+                provider = self.workload_provider
+                resolve = (
+                    provider.get_internal_endpoint if resolve_internal else provider.get_endpoint_info
+                )
+                endpoint = resolve(workload, port, sandbox_id)
+                if not endpoint and isinstance(provider, BatchSandboxProvider):
+                    # LIST/WATCH can still show the create before the controller's IP update.
+                    # Confirm a negative cache hit once, using the actual (possibly legacy) name.
+                    metadata = workload["metadata"]
+                    key = (provider.group, provider.version, ns, provider.plural, metadata["name"])
+                    if self.k8s_client.get_cached_custom_object(*key) is not None:
+                        workload = self.k8s_client.get_custom_object(*key, use_cache=False)
+                        if not workload or workload["metadata"].get("uid") != metadata.get("uid"):
+                            raise _build_sandbox_not_found_error(sandbox_id)
+                        _enforce_tenant_ownership(workload, sandbox_id)
+                        endpoint = resolve(workload, port, sandbox_id)
 
             if not endpoint:
                 raise HTTPException(
