@@ -1,0 +1,20 @@
+server/opensandbox_server/services/k8s/batchsandbox_provider.py
+  h_ccf8ab871ccace 24,1000-1005,1013-1014,1019,1022-1023,1025-1036
+server/opensandbox_server/services/k8s/client.py
+  h_ccf8ab871ccace 256-273,283,297,300
+server/opensandbox_server/services/k8s/kubernetes_service.py
+  h_ccf8ab871ccace 1908-1918,1927-1928,1930-1937
+server/tests/k8s/test_kubernetes_service.py
+  h_ccf8ab871ccace 4130-4176
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f3aa95bb8abe6eaacb6524d413b3a923dadb66c8",
+  "prompts": {},
+  "humans": {
+    "h_ccf8ab871ccace": {
+      "author": "cwj2001 <74065082+cwj2001@users.noreply.github.com>"
+    }
+  }
+}
