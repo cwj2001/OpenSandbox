@@ -1,0 +1,21 @@
+oseps/0039-shared-pvc-subdirectory-mounts-for-fast-sandbox.md
+  s_42cbc1d7a19531::t_b14d8f8bf6c658 1-319
+oseps/README.md
+  s_42cbc1d7a19531::t_3c05f6d8824619 45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8aa5a4465b88b091704f9a4d91e3f2d09d5f1b9c",
+  "prompts": {},
+  "sessions": {
+    "s_42cbc1d7a19531": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "868ae7e6-aa05-480e-a92e-bd41359a4aa9",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
