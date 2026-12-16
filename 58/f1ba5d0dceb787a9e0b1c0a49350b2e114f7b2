@@ -1,0 +1,68 @@
+docs/guides/pause-resume.md
+  s_b46e68f9c35b43::t_91f002efa2c253 191
+  s_b46e68f9c35b43::t_ee184d16033957 192-193
+kubernetes/internal/controller/sandboxsnapshot_controller_test.go
+  s_b46e68f9c35b43::t_72adc4c119c079 1109-1110,1116,1207-1208,1584,1595-1850
+  s_b46e68f9c35b43::t_25158ceff08dac 1106-1108
+  s_b46e68f9c35b43::t_4d0cb653f4257b 1111-1115
+  s_b46e68f9c35b43::t_75fc1274d1b0d0 1117-1119,1204-1206
+  s_b46e68f9c35b43::t_9b2dd5353771f4 1209
+  s_b46e68f9c35b43::t_79f41a1a0b9155 1583
+  s_b46e68f9c35b43::t_c285d498b8bac3 1585-1587,1592-1594
+  s_b46e68f9c35b43::t_e942c5da987281 1851
+kubernetes/internal/controller/sandboxsnapshot_lifecycle.go
+  s_b46e68f9c35b43::t_c7691972ef466d 66-68,107-115,122-129,132,141,151-155,999-1086,1089,1125,1130,1135,1140,1143-1144,1150,1154
+  s_b46e68f9c35b43::t_22876e7b92d0db 65
+  s_b46e68f9c35b43::t_37baa302a1c5a1 1087-1088
+  s_b46e68f9c35b43::t_d4c1172bd2d595 1090-1092
+  s_b46e68f9c35b43::t_9ad9c7ef527a93 1122-1124
+  s_b46e68f9c35b43::t_cef5bc475c1dd2 1126-1129
+  s_b46e68f9c35b43::t_f2d0975fadf5cd 1131
+  s_b46e68f9c35b43::t_a09773f06cce23 1133-1134
+  s_b46e68f9c35b43::t_49255bc8d7ad2b 1136-1139
+  s_b46e68f9c35b43::t_4d1da680b13f4c 1141-1142
+  s_b46e68f9c35b43::t_c92776bc542383 1145
+  s_b46e68f9c35b43::t_41b7ef192682c0 1147-1149
+  s_b46e68f9c35b43::t_f6d7ad363fe4c7 1152-1153
+  s_b46e68f9c35b43::t_334a5f8c993bb8 1155
+kubernetes/internal/controller/batchsandbox_controller.go
+  s_634dd0012a9765::t_e3b5296ce72962 761-763,787-801
+manifests/charts/controller/README.md
+  s_19b47b279a2565::t_20936969300eb1 106
+manifests/charts/opensandbox/README.md
+  s_19b47b279a2565::t_399357b8570e2c 93
+manifests/release/test-helm-options.py
+  s_634dd0012a9765::t_32c68c98593ffd 93-122,313-317,338-342
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "58f1ba5d0dceb787a9e0b1c0a49350b2e114f7b2",
+  "prompts": {},
+  "sessions": {
+    "s_19b47b279a2565": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "7f8ed70b-00eb-44d7-89e8-378a22688b4e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_634dd0012a9765": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "f4a94a0d-10be-4f13-b84f-3e0490deb592",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_b46e68f9c35b43": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "cdc45a48-1d4d-46f1-aa8e-45c59b4d4f4b",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
