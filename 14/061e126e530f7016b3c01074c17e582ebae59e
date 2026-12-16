@@ -1,0 +1,78 @@
+components/egress/pkg/policy/coverage.go
+  h_80542e13e8372a 23-25,38,42
+components/egress/pkg/nftables/established_drop_test.go
+  h_80542e13e8372a 164,174,176,194,203,210,221,283-289,299,302-306,593,594-605
+components/egress/pkg/policy/policy_test.go
+  h_80542e13e8372a 147-171
+components/egress/pkg/nftables/manager.go
+  h_80542e13e8372a 22,90-94,98-99,110-118,142-144,148-159,166-171,178-180,190,230-233,234-244,261-277,278-282,292-295,312-314,321,329-332,333-341,349,357-358,376-378,397,400-406,422-424,432,445-446,452-456,467,477-479,485-487,491-492,498-525,568,577,583,587-596,599,601,603,604,605,606-609,610,611,612,618-621,623,625-630,632-637,641,643-649,654-658,660,662-664,667,699,701-704,710-721,729-736,740,778-781,894-896
+components/egress/pkg/policy/domain_index_test.go
+  h_80542e13e8372a 1-89,92-121
+components/egress/pkg/policy/domain_ports_test.go
+  h_80542e13e8372a 1-105
+components/egress/pkg/fastsandboxnft/fastsandboxnft_test.go
+  h_80542e13e8372a 447-448,487-488,501-502,536-537,1353-1354,1363-1364,1654-1691,1705
+  h_80542e13e8372a 1692-1704
+components/egress/pkg/credentialvault/vault.go
+  h_80542e13e8372a 522-532,534-542,544-554,1299-1303
+components/egress/pkg/credentialvault/policy_snapshot.go
+  h_80542e13e8372a 54-61
+components/egress/pkg/policy/domain_index.go
+  h_80542e13e8372a 27-31,43-49,87-89,114-180
+components/egress/pkg/policy/policy.go
+  h_80542e13e8372a 19,72-73,85-90,92-108,124,126-135,141-143,145,155,203-213,215,377
+components/egress/pkg/credentialvault/policy_snapshot_test.go
+  h_80542e13e8372a 25-26,112-132
+components/egress/pkg/policy/coverage_test.go
+  h_80542e13e8372a 19,50-53,59,84,88,99
+components/egress/pkg/policy/domain_ports.go
+  h_80542e13e8372a 1-129,136-143,144-190
+components/egress/pkg/fastsandboxnft/fastsandboxnft.go
+  h_80542e13e8372a 347-352,354-357,391,393,517,519-532,534-536,540,555,576
+  h_80542e13e8372a 518,533,537-539
+components/egress/pkg/droptelemetry/runtime_test.go
+  h_80542e13e8372a 504
+components/egress/pkg/nftables/connections_linux_test.go
+  h_80542e13e8372a 26,120-144,155-159,161-164
+  h_80542e13e8372a 145-154,160
+components/egress/pkg/nftables/upstream_test.go
+  h_80542e13e8372a 38,60,86,117
+components/egress/pkg/nftables/recovery_clock_linux_test.go
+  h_80542e13e8372a 1-15,18,28-72,74-133,147-220
+  h_80542e13e8372a 16-17,19-27,73,134-146
+components/egress/pkg/nftables/scoped_leases_linux_test.go
+  h_80542e13e8372a 1-23,28-78,80-83,85-228,230-234,247-260,262,265-317,324-336,338,342,345,348-350,352-353,355-410
+  h_80542e13e8372a 24-27,79,84,229,235-246,261,263-264,318-323,337,339-341,343-344,346-347,351,354
+components/egress/pkg/nftables/quiescence_linux_test.go
+  h_80542e13e8372a 26,169-174,177,196,233
+components/egress/pkg/nftables/scoped_leases.go
+  h_80542e13e8372a 1-12,14,16-104,107-152,154-216,219-262,271-272,274-285,288-308,315-339,341-342,344-372,374-375,377-381,386-457,459-478,480-501,506-528,530-554
+  h_80542e13e8372a 13,15,105-106,153,217-218,263-270,273,286-287,309-314,340,343,373,376,382-385,458,479,502-505,529
+docs/architecture/network/egress.md
+  h_80542e13e8372a 18,41-44
+.github/workflows/egress-test.yml
+  h_80542e13e8372a 107-110
+components/egress/pkg/nftables/containment_test.go
+  h_80542e13e8372a 45,50
+components/egress/pkg/nftables/dynamic.go
+  h_80542e13e8372a 64-68,92,105-106,110,113,122-126,174-182,188-189,192-193,198,201-205,207,350,361-364,367-371,375-377,384,391,399-401,403,405-407,412-413,415-419,423-427,494-498,500-506,509
+  h_80542e13e8372a 129-130,190-191,194-197,199-200,206,404,414
+components/egress/pkg/nftables/withdrawal_echo_linux_test.go
+  h_80542e13e8372a 30,42-54,74-76,78-79,82,91
+components/egress/pkg/droptelemetry/runtime.go
+  h_80542e13e8372a 287
+components/egress/pkg/nftables/connection_tracker.go
+  h_80542e13e8372a 18,21,32,35,37-38,46-59,67,108-111,119-129,133,145-153,156-165,167-177,179-182,188-198,202-217,219-234,261,267-270,275-279,281,283,291,296-300,303,315-320,333-336,342,361,380-382
+  h_80542e13e8372a 33-34,36,39-45,154-155,166,243-248,263,266,292-295,301-302,311
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "14061e126e530f7016b3c01074c17e582ebae59e",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+components/workspace-publisher/pkg/slot/slot_other.go
+  h_80542e13e8372a 1-55
+  h_80542e13e8372a 56-57
+components/workspace-publisher/pkg/slot/slot_linux_test.go
+  h_80542e13e8372a 1-180
+  h_80542e13e8372a 181-230
+components/workspace-publisher/pkg/slot/host_linux.go
+  h_80542e13e8372a 1-356
+  h_80542e13e8372a 357-504
+components/workspace-publisher/pkg/slot/slot.go
+  h_80542e13e8372a 1-108
+  h_80542e13e8372a 109-151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "117ea7ea7391716716c55777adf4887dfe516170",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}

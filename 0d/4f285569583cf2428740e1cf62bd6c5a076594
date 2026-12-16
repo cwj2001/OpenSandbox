@@ -1,0 +1,20 @@
+docs/architecture/control-plane/operator.md
+  h_80542e13e8372a 115
+docs/guides/pause-resume.md
+  h_80542e13e8372a 178
+kubernetes/internal/controller/sandboxsnapshot_controller_test.go
+  h_80542e13e8372a 1200-1221,1223-1224,1226-1247,1251-1257,1260-1303,1307,1309,1315,1323,1325,1331-1332,1338,1340,1344-1347
+kubernetes/internal/controller/sandboxsnapshot_lifecycle.go
+  h_80542e13e8372a 113-115,1000-1020
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0d4f285569583cf2428740e1cf62bd6c5a076594",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}

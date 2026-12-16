@@ -1,0 +1,24 @@
+components/execd/pkg/workspace/protocol_test.go
+  h_80542e13e8372a 1-71
+  h_80542e13e8372a 72-81
+components/execd/pkg/workspace/mount_linux.go
+  h_80542e13e8372a 1-872
+  h_80542e13e8372a 873-1002
+components/execd/pkg/workspace/protocol.go
+  h_80542e13e8372a 1-224
+  h_80542e13e8372a 225-246
+components/execd/pkg/workspace/mount_linux_test.go
+  h_80542e13e8372a 1-111
+  h_80542e13e8372a 112-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "23931ba645224042cdcc074ae6014cf819958a27",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}

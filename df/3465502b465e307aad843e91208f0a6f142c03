@@ -1,0 +1,22 @@
+components/egress/pkg/mitmproxy/cacert_export.go
+  s_8d8e31f54a2d82::t_710df436982855 52
+  s_8d8e31f54a2d82::t_1afe1a61776992 56,128,142-146,148-150,152-172,174,177,179,181,184-186,188-190,192-197,199-200,202-203,205
+components/egress/pkg/mitmproxy/cacert_export_test.go
+  s_8d8e31f54a2d82::t_6cfcdde057fe78 222-352
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "df3465502b465e307aad843e91208f0a6f142c03",
+  "prompts": {},
+  "sessions": {
+    "s_8d8e31f54a2d82": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a1fe7b-5dac-7765-b12c-d765d12f8fb9",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+components/egress/pkg/droptelemetry/nflog_linux.go
+  h_80542e13e8372a 45,49-54,60,64,79,88-110
+components/egress/pkg/telemetry/drop.go
+  h_80542e13e8372a 28-38,55-58,83-87,115-123
+docs/guides/telemetry.md
+  h_80542e13e8372a 264-265,272
+docs/guides/egress-drop-telemetry.md
+  h_80542e13e8372a 57-58,63
+.github/workflows/egress-test.yml
+  h_80542e13e8372a 65
+docs/architecture/network/egress-drop-telemetry.md
+  h_80542e13e8372a 32,34,36-42
+components/egress/drop_telemetry_test.go
+  h_80542e13e8372a 19,22-28,33-36,62-63,66,74,166-310,318-426,441,444-550
+  h_80542e13e8372a 311-317,427-440,442-443
+components/internal/logger/unsampled_test.go
+  h_80542e13e8372a 1-75,81-85,95-96,105-141,143-334
+  h_80542e13e8372a 76-80,86-94,97-104,142
+components/egress/pkg/droptelemetry/kernel_linux_test.go
+  h_80542e13e8372a 160
+components/egress/pkg/droptelemetry/runtime.go
+  h_80542e13e8372a 38-62,103,107,109,123-136,138-139,146,149-153,173,175-177,225-227,230,232,234-256,259-260,263,265,267,271-274,276-297,314-319,323-327,329-333,339,341,349,354,364,367,372
+  h_80542e13e8372a 231,233,258,275,302,322,328,334-336,348,357,368
+components/internal/logger/zap.go
+  h_80542e13e8372a 20,31-33,139,141-145,147,155,157-161,207-307,310-347,350-354,356-390,453-454
+  h_80542e13e8372a 308-309,348-349,355
+components/egress/pkg/droptelemetry/packet_test.go
+  h_80542e13e8372a 44,50,81-82,89,104-138
+components/egress/drop_telemetry.go
+  h_80542e13e8372a 22-23,31,34-162,164,166-176,178-179,181-183,187-198,200-211,225-237,242,256-259,261,263
+  h_80542e13e8372a 165,177,180,266
+components/egress/pkg/telemetry/drop_test.go
+  h_80542e13e8372a 38,47-50,57-62,66,112-117,128-132
+components/egress/main.go
+  h_80542e13e8372a 312-313,316-322,325-336,338-342
+components/egress/pkg/droptelemetry/nflog_other.go
+  h_80542e13e8372a 27-28
+components/egress/pkg/droptelemetry/packet.go
+  h_80542e13e8372a 19,21,24-35,37-60,135
+components/egress/pkg/droptelemetry/nflog_linux_test.go
+  h_80542e13e8372a 1-23,25-100,104-121,123-132,134-218,221-223,227-228,240-259,267-297,299-315,320-321,323,326-327,329-334,336-337,348,351-356,358-360,362
+  h_80542e13e8372a 24,101-103,122,133,219-220,224-226,229-239,260-266,298,316-319,322,324-325,328,335,338-347,349-350,357,361
+components/egress/pkg/subject/registry.go
+  h_80542e13e8372a 19,22,57,215,226,233-253
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "18340971cc92bc2835a9dbcbec12d9b1017ee55d",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}

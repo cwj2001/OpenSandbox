@@ -1,0 +1,70 @@
+server/opensandbox_server/services/fast_sandbox/cr_reader.py
+  h_80542e13e8372a 18,26-35,48-57,84,87,91-92,94-95,116-118,120,141-142,145,161-163,169-173,175,177-180,182,194-196,210-211,215-217,228-229,241-242,245,254,256-257,259,261-265,267,270,274-282
+  s_7d773b46de6928::t_1acd892dbbb851 144,150-154,156,167,271
+  s_7d773b46de6928::t_d935dd7b9aa83d 157,164-166,188,239,260,266
+  s_7d773b46de6928::t_61890711a3a72e 143,146-148,155,158,160,174,176,181,183-185,187,189-192,212-213,224-226,243-244,247-251,253,268-269,272-273
+  s_7d773b46de6928::t_8b00a661598117 149,159,168,186,246,252,255,258
+server/opensandbox_server/api/lifecycle.py
+  h_80542e13e8372a 84
+oseps/0007-fast-sandbox-runtime-support.md
+  h_80542e13e8372a 37,83-84,482-489
+server/opensandbox_server/services/fast_sandbox/workspace.py
+  s_7d773b46de6928::t_94fd24f3d341a1 300-307,363-365,371,373,375,390
+  s_7d773b46de6928::t_6730b573692776 65,310
+  s_9a20989a1e9a59::t_322ec568286c75 79,163-164,202,235,237,356,366-370,372,374,376,388-389,401-405,457
+  h_80542e13e8372a 1-64,66-78,80-162,165-201,203-234,236,238-299,308-309,311-355,357-362,377-387,391-400,406-456,458-468
+  s_7d773b46de6928::t_ecd602cb54ad95 469-471
+server/opensandbox_server/services/fast_sandbox/snapshot_runtime.py
+  h_80542e13e8372a 44,144,148,157-162,164-167,181-189,278-279,295
+  s_9a20989a1e9a59::t_5a666979a5f4fd 34-36,163
+server/opensandbox_server/services/fast_sandbox/create_mapping.py
+  h_80542e13e8372a 38-43,68-71,117-120,220,235-238,278-282
+specs/sandbox-lifecycle.yml
+  h_80542e13e8372a 873-881,2319-2321,2352,2358-2362,2526-2531
+server/opensandbox_server/services/k8s/client.py
+  h_80542e13e8372a 26,545-546,551,555,559-572
+server/tests/test_fsb_snapshot_runtime.py
+  h_80542e13e8372a 681-719
+  s_7d773b46de6928::t_dc3d2a3dac93cd 720-725
+server/tests/test_schema.py
+  h_80542e13e8372a 239-257
+server/opensandbox_server/api/schema.py
+  h_80542e13e8372a 1192-1195,1209-1213
+server/opensandbox_server/services/fast_sandbox/service.py
+  s_9a20989a1e9a59::t_fad988fc56c756 436-437
+  h_80542e13e8372a 75,109-113,404-406,413-416,419-423,428-431,434-435,438,501-511,522-526,536-543,545-546,752-759,762,779,1011-1017
+server/tests/test_fsb_workspace.py
+  s_7d773b46de6928::t_6d9e6681351f9f 343
+  s_7d773b46de6928::t_637331aeccfcd1 518,520,522,524,526,528,530-533,535-537,539,541-543,545,548,550-553,556
+  h_80542e13e8372a 1-342,344-517,519,521,523,525,527,529,534,538,540,544,546-547,549,554-555,557-684
+  s_7d773b46de6928::t_706ec141cbb432 685-692
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eadeab27283f7937494348156a1bdaeb7ba9f2e0",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  },
+  "sessions": {
+    "s_7d773b46de6928": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "4a745936-0b45-44d3-9efa-1d5ca519e142",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": null
+    },
+    "s_9a20989a1e9a59": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "1cedd2d5-9d75-4cb4-932c-c84d3fc51ac7",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}

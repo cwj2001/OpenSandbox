@@ -1,0 +1,21 @@
+docs/architecture/control-plane/operator.md
+  s_51fb278348f75b::t_dc43997d4c2a58 115
+docs/guides/pause-resume.md
+  s_51fb278348f75b::t_7fdbbedbef27f6 178
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4208addc42869a52d20d66e16e0eb3fb49c5dcb0",
+  "prompts": {},
+  "sessions": {
+    "s_51fb278348f75b": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a253ba-a736-77ac-b279-e9793b5d0efb",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}

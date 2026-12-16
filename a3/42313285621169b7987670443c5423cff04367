@@ -1,0 +1,21 @@
+manifests/charts/controller/README.md
+  s_b46e68f9c35b43::t_2be696977cd70f 103,106,205
+manifests/charts/opensandbox/README.md
+  s_b46e68f9c35b43::t_b2855ae5fff3e2 91,93,117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a342313285621169b7987670443c5423cff04367",
+  "prompts": {},
+  "sessions": {
+    "s_b46e68f9c35b43": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "cdc45a48-1d4d-46f1-aa8e-45c59b4d4f4b",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+components/egress/pkg/subject/registry_test.go
+  h_80542e13e8372a 20,22,368-484
+components/egress/drop_telemetry_test.go
+  h_80542e13e8372a 19,22-28,33-36,62-63,66,68,73-74,77,169-476
+components/egress/pkg/droptelemetry/nflog_linux.go
+  h_80542e13e8372a 45,49-54,60,64,79,88-110
+components/egress/pkg/subject/registry.go
+  h_80542e13e8372a 21,37-38,57-58,110,117-127,132,144,160-163,196-203,235,246,253-298
+docs/guides/egress-drop-telemetry.md
+  h_80542e13e8372a 57-58,61,63
+components/internal/logger/unsampled_test.go
+  h_80542e13e8372a 1-251
+components/egress/main.go
+  h_80542e13e8372a 312-313,316-322,325-336,338-342
+docs/guides/telemetry.md
+  h_80542e13e8372a 264-265,272
+components/egress/pkg/droptelemetry/packet.go
+  h_80542e13e8372a 19,21,24-35,37-60,135
+.github/workflows/egress-test.yml
+  h_80542e13e8372a 65
+components/egress/drop_telemetry.go
+  h_80542e13e8372a 22-23,31,34-168,170-194,198-201,203-222,236-244,246-256,262-263,265-268,270,272,275
+components/egress/pkg/droptelemetry/nflog_linux_test.go
+  h_80542e13e8372a 1-283
+components/egress/pkg/telemetry/drop_test.go
+  h_80542e13e8372a 38,47-50,57,61,107-112,123-127
+components/egress/pkg/droptelemetry/runtime.go
+  h_80542e13e8372a 38-66,107,111,113,127,129-131,133,137-169,172-176,196,198-200,248-250,253-292,294-296,299,301,303,307-333,338,350-355,358-372,375,377,379-380,382,387-388,393,396-397,403,406-407,411
+components/egress/fastsandbox.go
+  h_80542e13e8372a 33,89-91
+components/egress/pkg/droptelemetry/packet_test.go
+  h_80542e13e8372a 44,50,81-82,89,104-126
+components/egress/pkg/droptelemetry/kernel_linux_test.go
+  h_80542e13e8372a 160
+docs/architecture/network/egress-drop-telemetry.md
+  h_80542e13e8372a 32,34,36-42
+components/egress/pkg/droptelemetry/nflog_other.go
+  h_80542e13e8372a 27-28
+components/internal/logger/zap.go
+  h_80542e13e8372a 20,31-33,139,141-145,147,155,157-161,207-383,446-447
+components/egress/pkg/telemetry/drop.go
+  h_80542e13e8372a 28-38,55-58,83-87,115-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cb99bcbc834ce4aa175c8f32155c1fad1f6bed68",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}

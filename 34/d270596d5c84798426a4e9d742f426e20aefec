@@ -1,0 +1,56 @@
+components/egress/pkg/credentialvault/policy_snapshot.go
+  h_80542e13e8372a 54-61
+components/egress/pkg/fastsandboxnft/fastsandboxnft.go
+  h_80542e13e8372a 347-352,354-357,391,393,517-540,555,576
+components/egress/pkg/credentialvault/policy_snapshot_test.go
+  h_80542e13e8372a 25-26,112-132
+components/egress/pkg/policy/domain_ports_test.go
+  h_80542e13e8372a 1-105
+components/egress/pkg/policy/coverage.go
+  h_80542e13e8372a 23-25,38,42
+components/egress/pkg/policy/domain_ports.go
+  h_80542e13e8372a 1-129,136-190
+  s_bd1695d1bce4ad::t_abbaabca5a1cd2 130-135
+components/egress/pkg/policy/policy_test.go
+  h_80542e13e8372a 147-171
+components/egress/pkg/fastsandboxnft/fastsandboxnft_test.go
+  h_80542e13e8372a 447-448,487-488,501-502,536-537,1353-1354,1363-1364,1654-1705
+components/egress/pkg/credentialvault/vault.go
+  h_80542e13e8372a 522-532,534-542,544-554,1299-1303
+components/egress/pkg/nftables/manager.go
+  h_80542e13e8372a 147-149,159,199-202,219-237,269,277-281
+components/egress/pkg/nftables/established_drop_test.go
+  h_80542e13e8372a 593-645
+components/egress/pkg/policy/domain_index_test.go
+  h_80542e13e8372a 1-89,92-121
+  s_bd1695d1bce4ad::t_4ede16ff1f58c4 90-91
+components/egress/pkg/policy/coverage_test.go
+  h_80542e13e8372a 19,50-53,59,84,88,99
+components/egress/pkg/policy/policy.go
+  h_80542e13e8372a 19,72-73,85-90,92-108,124,126-135,141-143,145,155,203-213,215,377
+components/egress/pkg/policy/domain_index.go
+  h_80542e13e8372a 27-31,43-49,87-89,114-180
+components/egress/pkg/nftables/dynamic.go
+  h_80542e13e8372a 102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "34d270596d5c84798426a4e9d742f426e20aefec",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  },
+  "sessions": {
+    "s_bd1695d1bce4ad": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "0d272cd8-0ad4-4dd3-a689-58622828ad81",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": null
+    }
+  }
+}
