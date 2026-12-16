@@ -1,0 +1,21 @@
+oseps/README.md
+  s_bd1695d1bce4ad::t_3fb8569247f911 45
+oseps/0037-classic-domain-port-egress.md
+  s_bd1695d1bce4ad::t_c0c1d721f2b2ae 1-175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5310e62f8e352e1d543d4dfd5d7598cf13456d91",
+  "prompts": {},
+  "sessions": {
+    "s_bd1695d1bce4ad": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "0d272cd8-0ad4-4dd3-a689-58622828ad81",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
