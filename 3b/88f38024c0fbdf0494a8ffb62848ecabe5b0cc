@@ -1,0 +1,39 @@
+kubernetes/internal/controller/sandboxsnapshot_controller.go
+  s_b46e68f9c35b43::t_75a2845409addc 19,97-111
+manifests/release/test-helm-options.py
+  s_b46e68f9c35b43::t_37be9923c971c2 359
+kubernetes/internal/controller/pool_recycle_guard_test.go
+  s_b46e68f9c35b43::t_031e20e89c9ae3 313-314
+kubernetes/internal/controller/batchsandbox_controller.go
+  s_b46e68f9c35b43::t_e31a534bdc7009 761-773
+kubernetes/cmd/controller/main.go
+  s_b46e68f9c35b43::t_dcaa89569f75ba 561,575-577
+kubernetes/internal/controller/pool_controller.go
+  s_b46e68f9c35b43::t_964d0aea98f9b6 627,1311,1479
+kubernetes/internal/controller/sandboxsnapshot_lifecycle.go
+  s_b46e68f9c35b43::t_c98d84c737494b 989-990
+  s_b46e68f9c35b43::t_229f5b679d5339 60-61,104,106,112-114,116-120,124-126,129,980-982,984-987,992,995-1001,1003-1004,1007-1008,1010,1021-1022,1027-1029
+kubernetes/internal/controller/batchsandbox_pause_resume_test.go
+  s_b46e68f9c35b43::t_a6c8644e28ce10 4289-4305,4307-4315,4317-4331,4333-4341
+docs/guides/pause-resume.md
+  s_b46e68f9c35b43::t_5e77e6e3cacebf 193,195-199,201,204
+kubernetes/internal/controller/sandboxsnapshot_controller_test.go
+  s_b46e68f9c35b43::t_4015b290bf870c 1019-1020
+  s_b46e68f9c35b43::t_ffd549d72a5cc4 933,935-939,942-944,947-949,951-952,954-965,967-974,976-978,980-990,992-1004,1006-1008,1010-1012,1014-1016,1018,1022-1028,1032-1034,1036-1037,1041,1044-1051,1053-1055,1060-1070,1072-1073,1075-1077,1079-1081,1083-1085,1087-1089,1091-1109,1113-1120,1122-1123,1125-1126,1129-1130,1133-1134,1137-1138,1140-1148,1150-1155,1157-1158,1160-1166,1170-1171,1173-1193,1198,1200,1203,1205-1207,1209-1211,1213-1214,1219-1220,1223,1226-1232,1236,1241-1242,1244-1256,1259-1261,1264,1266-1309,1313-1314,1317-1321,1323,1326,1329
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3b88f38024c0fbdf0494a8ffb62848ecabe5b0cc",
+  "prompts": {},
+  "sessions": {
+    "s_b46e68f9c35b43": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "cdc45a48-1d4d-46f1-aa8e-45c59b4d4f4b",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": null
+    }
+  }
+}
