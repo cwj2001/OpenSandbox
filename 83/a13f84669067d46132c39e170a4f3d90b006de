@@ -1,0 +1,1181 @@
+.github/workflows/dependency-stability.yml
+  s_b46e68f9c35b43::t_c85c11838f3c68 94,111-119
+.github/workflows/detect-changes.yml
+  s_b46e68f9c35b43::t_0a1b31481ab748 55-56
+.github/workflows/egress-test.yml
+  s_b46e68f9c35b43::t_3ed1d650b288b3 120-121
+.github/workflows/execd-test.yml
+  s_b46e68f9c35b43::t_e5376ac2409245 184
+.github/workflows/helm-docs.yml
+  s_b46e68f9c35b43::t_629904e351a574 139-204
+.github/workflows/real-e2e.yml
+  s_b46e68f9c35b43::t_acea9074385bcc 54,128-130,161,190-192,233,313-315,351,427-429,468,527-529,570,629-631
+.github/workflows/sdk-tests.yml
+  s_b46e68f9c35b43::t_f04f2eee11176b 104-106,131-132,201-202,217,219,250,323,327-330,338,350-354,371
+.github/workflows/server-test.yml
+  s_b46e68f9c35b43::t_0686459f06404a 50
+.gitignore
+  s_b46e68f9c35b43::t_44c865a4c286df 237-239,260,299-301
+benchmark/README.md
+  s_b46e68f9c35b43::t_2c819bd6c7cceb 36,39-40,68-71,76-81,142,197
+benchmark/tools/internal/cli/provenance.go
+  s_b46e68f9c35b43::t_1049c1797ae1d8 184-188
+benchmark/tools/internal/cli/run.go
+  s_b46e68f9c35b43::t_6d372fdcbf6f0b 31,98-101,263-264,272,404-468
+benchmark/tools/internal/cli/worker.go
+  s_b46e68f9c35b43::t_3767cce3da0d99 319-321,374,404-419,491-498,504-511,625,636,754-800,891-947,950-961,963-992,995-1031,1128-1147,1149,1155-1161,1163,1165-1166,1175-1180,1187-1189,1192-1244,1247-1253,1256,1260-1266,1268-1271,1387,1389,1409-1440
+benchmark/tools/internal/cli/worker_cmd.go
+  s_b46e68f9c35b43::t_093c6d4c0c68e4 543-547,553,567-569,600,604,607,612-620,668-734
+benchmark/tools/internal/collector/leak_audit.go
+  s_b46e68f9c35b43::t_b31b50756032c7 65-68,90-93,290,551-554,606-617
+benchmark/tools/internal/collector/load_sampler.go
+  s_b46e68f9c35b43::t_06ba8c2dc1b6c1 330-351
+benchmark/tools/internal/collector/rollout_ops.go
+  s_b46e68f9c35b43::t_4569fe649378c5 40,42-43,46,51,54-57,70-87,92-113,116-118,120-121,135-1412,1414-1467,1469,1520,1533,1665,1670,1674,1676-1789,1843-1884,1886-1891,1902-1903,1906-1908,1910,1912,1921-1933,1939,1948,1952,1958-1963,1970,1974,1977,1981-1994,1999-2003,2006-2010,2014,2145,2207,2220-2235,2268-2410,2424-2434,2436-2442,2449-2450,2454-2458,2468,2488-2490,2515-2590
+benchmark/tools/internal/collector/soft_reclaim_ops.go
+  s_b46e68f9c35b43::t_3de6bb9ba13959 78-117,227-228,663-670,674-857
+benchmark/tools/internal/plot/plot.go
+  s_b46e68f9c35b43::t_0d89484b6cdf9a 464-466,479-481,2079-2089
+benchmark/tools/internal/profile/profile.go
+  s_b46e68f9c35b43::t_897a8503650ba4 192-193,339-364,393-470,635-643,660-665,667,672-696,700-706,754-755,997-1004,1011-1034,1040,1042,1101-1197,1257-1264
+benchmark/tools/internal/provisioner/helpers.go
+  s_b46e68f9c35b43::t_27a46c98fb999a 70
+benchmark/tools/internal/provisioner/infra.go
+  s_b46e68f9c35b43::t_46b95ba724702c 49,176-221
+benchmark/tools/internal/provisioner/steps.go
+  s_b46e68f9c35b43::t_660a14e4a349a2 100
+benchmark/tools/internal/provisioner/workload.go
+  s_b46e68f9c35b43::t_d37ec7b9f696d5 974-975
+benchmark/tools/internal/report/markdown.go
+  s_b46e68f9c35b43::t_0057f45e52867d 69,101-106,411-413,852-1112
+benchmark/tools/internal/report/schema.go
+  s_b46e68f9c35b43::t_39c82b382fed63 209-212
+benchmark/tools/internal/runner/k8s_runner.go
+  s_b46e68f9c35b43::t_b478a79824ecd1 561-562,571
+benchmark/tools/internal/suite/builtin.go
+  s_b46e68f9c35b43::t_09af17f8b567ea 30,72-73
+benchmark/tools/internal/suite/client.go
+  s_b46e68f9c35b43::t_c9040660614830 70-81,84-95,100-158,163-173,192,194,326-454,458-477,542-547,638-639,842-846
+benchmark/tools/internal/suite/egress_scale.go
+  s_b46e68f9c35b43::t_96f7da09638a5a 81-94,288,795-806
+benchmark/tools/internal/suite/rollout_disruption.go
+  s_b46e68f9c35b43::t_6b26f736210f13 22,25,35-41,45-68,70-115,125-136,144-146,158,166,204-205,251,253-254,267,274-282,284-288,300-333,338-339,355-510,522-525,527-539,541-557,560,562-584,589,596-607,622-635,648-651,657,671-702,709-714,807-808,811,813-839,842-846,848-854,856,871,882-883,885-897,902-983,985-1069,1073-1078,1116-1148,1153-1166,1173-1183,1203-1216,1218-1222,1224,1226-1233,1235-1240,1242-1245,1247-1249,1251-1274,1276,1278-1281,1283-1325,1327-1359,1361-2995,3019-3053,3056,3066,3081-3151,3239-3240,3242-3272,3295-3300,3307-3337,3344-3350
+benchmark/tools/internal/suite/rollout_disruption_helpers.go
+  s_b46e68f9c35b43::t_49345e6c9a2dd2 1-306
+benchmark/tools/profiles/fast-sandbox-overlaybd-ref.yaml
+  s_b46e68f9c35b43::t_0fd4f6e8b2eed0 154-165
+cli/README.md
+  s_b46e68f9c35b43::t_ce7198910f7d54 16-17,206,208,242,246,350-351,431,444,494,502,517
+cli/pyproject.toml
+  s_b46e68f9c35b43::t_3c529bd0857e63 46,54,122
+cli/src/opensandbox_cli/client.py
+  s_b46e68f9c35b43::t_b0facea1ac5c2c 24,43-45,60-64,71,103-109
+cli/src/opensandbox_cli/commands/command.py
+  s_b46e68f9c35b43::t_ad09b0c48333ed 311-317,322,324-325,422-433
+cli/src/opensandbox_cli/commands/config_cmd.py
+  s_b46e68f9c35b43::t_d3aa49337f3334 106-107
+cli/src/opensandbox_cli/commands/credential_vault.py
+  s_b46e68f9c35b43::t_0dfbf2fc78c5c5 24-30,33-38,42,48-57,71-126,135-143,188-190,193-194,247-252,259-272,277
+cli/src/opensandbox_cli/commands/diagnostics.py
+  s_b46e68f9c35b43::t_a7efb698bcf743 23,28,40-41,75-76,107-112,114,144-149,151
+cli/src/opensandbox_cli/commands/egress.py
+  s_b46e68f9c35b43::t_64d283ef92334f 21,24-30,46-49,84-88,96,101-117
+cli/src/opensandbox_cli/commands/file.py
+  s_b46e68f9c35b43::t_3ee3bc53536f6e 131,157,170-195,199,369-370,372-374
+cli/src/opensandbox_cli/commands/sandbox.py
+  s_b46e68f9c35b43::t_d610e1fe5247fb 84-92,151,158,226,231,234-235,245,296-297,299,308-311,325,329,364-372,374,376-392,394-436,439,449,453-454,509-510,723-754,868-869,925,934,949-950
+cli/src/opensandbox_cli/commands/skills.py
+  s_b46e68f9c35b43::t_9933a6b06d9c51 188,301,307-313,317-321,324,343,360-362,371,375-378,424,428-433,580,721-726,743-744,749,751-752,761-766,770-784
+cli/src/opensandbox_cli/commands/snapshot.py
+  s_b46e68f9c35b43::t_6622690f9c1a2d 19-20,24,43-53,58-62,68,74,86,111,118,183
+cli/src/opensandbox_cli/commands/template.py
+  s_b46e68f9c35b43::t_7d4348a36e267d 29,118,177,181,222,261,322
+cli/src/opensandbox_cli/commands/terminal.py
+  s_b46e68f9c35b43::t_dafc31a96ffa5b 54,102-108,238-239,242-245,248-249,252
+cli/src/opensandbox_cli/config.py
+  s_b46e68f9c35b43::t_6cf4b2d0ecf0e1 45-49,73,134-145,153,156,161,173,179,197-222
+cli/src/opensandbox_cli/main.py
+  s_b46e68f9c35b43::t_e3ccfde798e348 38-42,98-99,138,171-172,177-178
+cli/src/opensandbox_cli/output.py
+  s_b46e68f9c35b43::t_d8870702d6c19a 45,49,62-69,72-73,83-86,124,127,142-147,155,197,258-259,264-265,267,269-271,277,279,285
+cli/src/opensandbox_cli/skill_registry.py
+  s_b46e68f9c35b43::t_586d7a351b2b49 20,102,106,140-142,146-147
+cli/src/opensandbox_cli/skills/opensandbox-network-egress.md
+  s_b46e68f9c35b43::t_471712b2fa6bc4 3,13,66-68,113-130,193
+cli/src/opensandbox_cli/skills/opensandbox-sandbox-lifecycle.md
+  s_b46e68f9c35b43::t_b21d5cd5933bf8 166,170,177-179,288
+cli/src/opensandbox_cli/utils.py
+  s_b46e68f9c35b43::t_24a0d40e2dffa1 102-107
+cli/tests/test_cli_help.py
+  s_b46e68f9c35b43::t_370511fb2ed96e 23-27,78-83
+cli/tests/test_commands.py
+  s_b46e68f9c35b43::t_d274bc9e55e42b 22,27,57,110,154-159,281,574,838-908,911,1032,1042-1044,1049,1067,1070-1098,1178,1188,1470-1481,1698-1754,1804-1809,1814-1851,2291-2313,2426-2449,2543,2545,2556,2561,2737,2770-2813
+cli/tests/test_config.py
+  s_b46e68f9c35b43::t_b1f545ce2dcb61 137-179
+cli/tests/test_output.py
+  s_b46e68f9c35b43::t_79dc8a52563e39 69-79
+cli/tests/test_skills.py
+  s_b46e68f9c35b43::t_689e13c2e91945 21,26,48,50,52,132-153,319-320,331,410-447,470-494,513-515,518,565-566,569,617,631,655,675-676,679
+cli/tests/test_utils.py
+  s_b46e68f9c35b43::t_b9e126109432d4 79-84,101
+cli/uv.lock
+  s_b46e68f9c35b43::t_6985c8d9328016 311,317,321,325,328,342,363,369
+components/egress/fastsandbox_policy.go
+  s_b46e68f9c35b43::t_8ec85a56764e8e 20-25,41-42,86-92,120,191,203,207,213,219,223,229,239,245,249,255,262,268,277,281-283,290,293,302,306,311-313,317-318,331,334,339,342,351-352,357,360-361,363,369,372,376,401,405,409,428-434,442,459,461,489,491,510-515,522,526,541,544
+components/egress/fastsandbox_subject_mutations_test.go
+  s_b46e68f9c35b43::t_7f7f1a9640bbee 255-493,516-524,528-529,540-545
+components/egress/fastsandbox_vault.go
+  s_b46e68f9c35b43::t_d8244d1882785f 335-345,356,360-365
+components/egress/mitmscripts/subject_admission.py
+  s_b46e68f9c35b43::t_493aaefa9ecdd1 20,34,133-140,504,507-511,517,530,532-533,544-549
+components/egress/mitmscripts/subject_revision.py
+  s_b46e68f9c35b43::t_0edb8a087285a8 262-268
+components/egress/pkg/droptelemetry/kernel_linux_test.go
+  s_b46e68f9c35b43::t_0e7cdf321c77ba 132,161-169
+components/egress/pkg/droptelemetry/nflog_linux.go
+  s_b46e68f9c35b43::t_3c0447aa90d903 58-63
+components/egress/pkg/droptelemetry/packet.go
+  s_b46e68f9c35b43::t_cdfaa02772731e 20,24-26
+components/egress/pkg/fastsandboxnft/fastsandboxnft.go
+  s_b46e68f9c35b43::t_8947d7ef5a33af 123-126,168-173,260-265,289,381,394-417,430-434,735-737,793-794,798-806,819,835,880,932,935-939
+components/egress/pkg/fastsandboxnft/quarantine.go
+  s_b46e68f9c35b43::t_f02954bd73558b 1-125
+components/egress/pkg/fastsandboxnft/quarantine_kernel_linux_test.go
+  s_b46e68f9c35b43::t_958da6581185f4 1-321
+components/egress/pkg/fastsandboxnft/quarantine_test.go
+  s_b46e68f9c35b43::t_96a9c035c08085 1-334
+components/egress/pkg/fastsandboxnft/refresh.go
+  s_b46e68f9c35b43::t_ba85f8ec4bff0f 238-243,245,266-270,285-288,332-335,338-351,357,382-383,388,414
+components/egress/pkg/mitmproxy/launch.go
+  s_b46e68f9c35b43::t_acf7637571fceb 210,214-215,217,229-230,317-321,326,492,501-506,547-557,601-605
+components/egress/pkg/mitmproxy/launch_test.go
+  s_b46e68f9c35b43::t_879556c953b639 299-301,321-327
+components/egress/pkg/mitmproxy/subject_admission_test.go
+  s_b46e68f9c35b43::t_9ea18e034e30d4 7-8,10-12,16,109-170
+components/egress/pkg/mitmproxy/tls_admission_test.go
+  s_b46e68f9c35b43::t_fd6c0e3bf49570 73-75,139-141,150-152,160,164-173,198
+components/egress/pkg/mitmproxy/tls_shadow_test.go
+  s_b46e68f9c35b43::t_182f225dc26ae6 55-59
+components/egress/pkg/telemetry/metrics.go
+  s_b46e68f9c35b43::t_6993aeac308e98 85-87,207-212
+components/egress/pkg/telemetry/tls_admission.go
+  s_b46e68f9c35b43::t_87f4bb2fb707f4 19,66-112
+components/egress/pkg/telemetry/tls_admission_test.go
+  s_b46e68f9c35b43::t_0055020e107c9e 249-288
+components/egress/tests/test_subject_admission.py
+  s_b46e68f9c35b43::t_69fe78e83a241f 498-559
+components/execd/bootstrap.sh
+  s_b46e68f9c35b43::t_352faef4fadd05 185-189,884
+components/execd/pkg/web/controller/filesystem_test.go
+  s_b46e68f9c35b43::t_90bcd660a17f54 20,32,998-1052
+components/execd/pkg/web/controller/isolated_session_controller_test.go
+  s_b46e68f9c35b43::t_e6b4b755be5a82 585-612
+components/execd/pkg/web/proxy.go
+  s_b46e68f9c35b43::t_4549fe5388c0f5 86-91,110
+components/execd/pkg/web/proxy_test.go
+  s_b46e68f9c35b43::t_2718620a42d282 64-89
+components/execd/tests/init_mode.sh
+  s_b46e68f9c35b43::t_6ef52c6c73a050 125-148
+components/ingress/DEVELOPMENT.md
+  s_b46e68f9c35b43::t_3cebb0991d8cf8 49
+components/ingress/Dockerfile
+  s_b46e68f9c35b43::t_3fbec9c9dea4bd 69,81-83,85
+components/ingress/Makefile
+  s_b46e68f9c35b43::t_a89216b85f7ea8 16-17,19-20,24-26,28,32-36
+components/ingress/go.mod
+  s_b46e68f9c35b43::t_63ee3b47d24bfb 76
+components/ingress/main.go
+  s_b46e68f9c35b43::t_7f25f34a70b477 22,46-47,74-80,84-98,100-103,106-110,115,126-128,135,139,141,144,147-149,151-152,167,171-178,180-185,187,202-277,279-295,305-347,358-378,380,384,392-393,395-398,401,403,406,410,422,425,428,489-495,497-498
+components/ingress/main_test.go
+  s_b46e68f9c35b43::t_bbebe48c16eb2f 20,143,165-187,338-579
+components/ingress/pkg/activity/redis.go
+  s_b46e68f9c35b43::t_7ed27b09c4d7a5 97,129-133,140-144,155-159,164-168,170-171,189-203,209,215,265,336,338-339,341,354-355,357,359-361,365-367,369
+components/ingress/pkg/activity/redis_test.go
+  s_b46e68f9c35b43::t_b3c4693e3dce52 19,21-23,25,31,35-38,46,49,56-59,179-243
+components/ingress/pkg/flag/flags.go
+  s_b46e68f9c35b43::t_f45a1e0b145e08 33-35
+components/ingress/pkg/flag/parser.go
+  s_b46e68f9c35b43::t_d2b10b08aade61 43,46-47
+components/ingress/pkg/flag/parser_test.go
+  s_b46e68f9c35b43::t_459d04727584a5 39,63-96
+components/ingress/pkg/proxy/connectivity_options_test.go
+  s_b46e68f9c35b43::t_0e6553165baf58 97,124
+components/ingress/pkg/proxy/errors.go
+  s_b46e68f9c35b43::t_8a6f9a6973b309 79
+components/ingress/pkg/proxy/errors_test.go
+  s_b46e68f9c35b43::t_368b092211763f 18,20,23-24,53-101
+components/ingress/pkg/proxy/fastsandbox_dial_retry_test.go
+  s_b46e68f9c35b43::t_9dc81858e98e83 1-820
+components/ingress/pkg/proxy/fastsandbox_proxy_test.go
+  s_b46e68f9c35b43::t_d8aafa46c66147 92,115,141,185,317,332,349,366,385,403,416,440,466,775,808,833,859,903,961,985-1049
+components/ingress/pkg/proxy/fastsandbox_tracing_test.go
+  s_b46e68f9c35b43::t_c4ff10d9e4af6c 83
+components/ingress/pkg/proxy/grpc.go
+  s_b46e68f9c35b43::t_48b38e31ec9f27 29-36
+components/ingress/pkg/proxy/grpc_test.go
+  s_b46e68f9c35b43::t_3a4ebeb313fea0 101,422
+components/ingress/pkg/proxy/host.go
+  s_b46e68f9c35b43::t_f8b7c6c72d2d8d 31,90-91
+components/ingress/pkg/proxy/http.go
+  s_b46e68f9c35b43::t_184b0d3319e7cc 25-26,30-33,45-55,70-72
+components/ingress/pkg/proxy/http_connection_pool_test.go
+  s_b46e68f9c35b43::t_1dd65fc29bd500 194
+components/ingress/pkg/proxy/http_test.go
+  s_b46e68f9c35b43::t_65272ff1bb5c25 95-97,99,101,105,108-111,115,118,122,129,133,137,144,160-162,164,166,170,173-175,179,182,184,191
+components/ingress/pkg/proxy/logger.go
+  s_b46e68f9c35b43::t_1ecc70f4f77d62 21,23-26
+components/ingress/pkg/proxy/metrics_test.go
+  s_b46e68f9c35b43::t_dc285764374a6c 250,277,357,375,393-398,415-416,476
+components/ingress/pkg/proxy/proxy.go
+  s_b46e68f9c35b43::t_7b6059ad4d76ca 28,48-51,85,88,124,128-136,204,218,273-274,276,279-280,282-285,287-316,318-336,338-341,358,360-361,368-530,542,552-607,609,613,669,672,686-689,709-710,713-715
+components/ingress/pkg/proxy/proxy_test.go
+  s_b46e68f9c35b43::t_b044f8a8c1b81d 115,123,157,194,257,364,380,393,409
+components/ingress/pkg/proxy/transport.go
+  s_b46e68f9c35b43::t_a9916d0c2abca9 22-23,35-41,45-53,74-102,112-117
+components/ingress/pkg/proxy/wake.go
+  s_b46e68f9c35b43::t_d22cb0344f5af6 123-128
+components/ingress/pkg/proxy/wake_test.go
+  s_b46e68f9c35b43::t_5044e67e0a5a48 29,408-418,460-476,502-595
+components/ingress/pkg/proxy/websocket.go
+  s_b46e68f9c35b43::t_5834eb5689ea02 25-26,39-41,44-213,215-218,228-229,254-259,297-303,315-318,325,332-349,361-363,443,449-453,459-461
+components/ingress/pkg/proxy/websocket_test.go
+  s_b46e68f9c35b43::t_b6a55542223504 23,53-56,58-62,64-67,69-70,72-81,84,105-108,110-112,114-117,119-120,122-131,134,137,163,165-167,169,172-173,175,563-918
+components/ingress/pkg/renewintent/intent_test.go
+  s_b46e68f9c35b43::t_18ca3afd725571 18,20-22,26-27,29,41-45,48-50,77-176
+components/ingress/pkg/renewintent/redis.go
+  s_b46e68f9c35b43::t_9ddb0b3188a243 55,59-61,64,66,84-88,93-98,100,105-115,123-126,130-132,137
+components/ingress/pkg/sandbox/agent_sandbox_provider.go
+  s_b46e68f9c35b43::t_db19704c259f1c 57-60,63,69,93,100,113-116,119,125
+components/ingress/pkg/sandbox/agent_sandbox_provider_test.go
+  s_b46e68f9c35b43::t_0fab87f2ae577d 72-73,79,110-111,116,146-147,151,177-178,182,208-209,213,253-254,258,295-296,343-344,352
+components/ingress/pkg/sandbox/batchsandbox_provider.go
+  s_b46e68f9c35b43::t_06eb1ad1903370 45-49,51,53-54,56-59,61,76,84
+components/ingress/pkg/sandbox/batchsandbox_provider_test.go
+  s_b46e68f9c35b43::t_d2ee0b8cc42aea 25,27,432-505
+components/ingress/pkg/sandbox/endpoint.go
+  s_b46e68f9c35b43::t_477e9fe9ec478b 44-47
+components/ingress/pkg/sandbox/factory.go
+  s_b46e68f9c35b43::t_38edf1c44db1bf 39,41
+components/ingress/pkg/sandbox/fastpath_auth.go
+  s_b46e68f9c35b43::t_d145b94b08b7c1 30,46-47,72-81,94,160-163
+components/ingress/pkg/sandbox/fastpath_auth_test.go
+  s_b46e68f9c35b43::t_f2b9343715e260 156-159
+components/ingress/pkg/sandbox/fastsandbox_lifecycle.go
+  s_b46e68f9c35b43::t_1ff4405cc2efc0 42-45,57-58,72-79,210-215,217-218,220-221
+components/ingress/pkg/sandbox/fastsandbox_lifecycle_test.go
+  s_b46e68f9c35b43::t_f6fb33b7801e01 59-61,68
+components/ingress/pkg/sandbox/fastsandbox_provider.go
+  s_b46e68f9c35b43::t_85f981fb0babad 280,292,354-356,487-514,520,522-523,534,540-543
+components/ingress/pkg/sandbox/fastsandbox_provider_test.go
+  s_b46e68f9c35b43::t_f6fd5e71d679d1 225-246,369-373,909-970
+components/ingress/pkg/sandbox/provider.go
+  s_b46e68f9c35b43::t_0f70df1f4ceb5a 47-49
+components/ingress/pkg/signature/signature.go
+  s_b46e68f9c35b43::t_7783a5347e8822 212
+components/ingress/pkg/signature/signature_test.go
+  s_b46e68f9c35b43::t_ff938b5ff4b49b 83-86
+components/ingress/pkg/telemetry/metrics.go
+  s_b46e68f9c35b43::t_260564e9b6cd31 228-232,234-235
+components/ingress/pkg/wake/backoff.go
+  s_b46e68f9c35b43::t_f9f18f07ea72bc 19,77
+components/ingress/pkg/wake/flight.go
+  s_b46e68f9c35b43::t_46043623942cf6 64-70,78,131-132,138,221-222,224,272-273,279,302
+components/ingress/pkg/wake/wake.go
+  s_b46e68f9c35b43::t_f7e4202e001619 24-25,44-46,51,112-121,176-178,182-184,196,214-220,222-224,232-234,353-459
+components/ingress/pkg/wake/wake_test.go
+  s_b46e68f9c35b43::t_2b67ee29c81e7d 19,22,31,141-145,647,655-663,1164-1255
+docs/api/implementation-compatibility.md
+  s_b46e68f9c35b43::t_fda03e1ad8b72b 29
+docs/api/index.md
+  s_b46e68f9c35b43::t_7e54b959e6a968 92-93
+docs/cli/index.md
+  s_b46e68f9c35b43::t_1e81b0851d345c 102-103,119,183-197
+docs/guides/credential-vault.md
+  s_b46e68f9c35b43::t_23c95a057c3a76 214,234
+docs/guides/ingress-connection-pool.md
+  s_b46e68f9c35b43::t_553298a31c77bb 8,26-27
+docs/guides/lifecycle-hooks.md
+  s_b46e68f9c35b43::t_d4e96344ebe571 3,19-20
+docs/guides/pause-resume.md
+  s_b46e68f9c35b43::t_7771ee25f9daeb 27-30
+docs/guides/renew-on-access.md
+  s_b46e68f9c35b43::t_2ec476f905d114 20-21
+docs/guides/rootfs-only-snapshots.md
+  s_b46e68f9c35b43::t_c99c50e9266d4f 127-132
+docs/guides/telemetry.md
+  s_b46e68f9c35b43::t_e7f40fea9197ea 13,61,63,69-70,126,131-132
+docs/sdks/csharp.md
+  s_b46e68f9c35b43::t_74e1370142c854 179-188
+docs/sdks/go.md
+  s_b46e68f9c35b43::t_233d4e995755fe 194-211
+docs/sdks/javascript.md
+  s_b46e68f9c35b43::t_1fa2c92e21bdf8 174-180
+docs/sdks/kotlin.md
+  s_b46e68f9c35b43::t_0aaf34bb833fb6 214-227
+docs/sdks/python.md
+  s_b46e68f9c35b43::t_3373d17312a995 218-229
+kubernetes/internal/controller/capacity_metrics.go
+  s_b46e68f9c35b43::t_d709b6d750aea9 37,56,88-95,152-158,181,240-243
+kubernetes/internal/controller/capacity_metrics_test.go
+  s_b46e68f9c35b43::t_93a0fa91ffff49 48-52,103-108,127
+kubernetes/internal/controller/metrics.go
+  s_b46e68f9c35b43::t_b9e2d424030e80 25,46,48,50,52
+kubernetes/internal/scheduler/default_scheduler.go
+  s_b46e68f9c35b43::t_7d066f6b74de63 24-25,32,45-54,65-69,457,495,497-501
+kubernetes/internal/scheduler/default_scheduler_test.go
+  s_b46e68f9c35b43::t_31dcdfe2be60d3 341-344
+kubernetes/internal/scheduler/recovery.go
+  s_b46e68f9c35b43::t_a59f89488c5257 20,38,56-57
+kubernetes/internal/scheduler/startup_metrics_test.go
+  s_b46e68f9c35b43::t_74ec410c780496 1-99
+kubernetes/internal/task-executor/manager/task_manager.go
+  s_b46e68f9c35b43::t_b1a399541d1ac4 107,111-112,128,152,243,256,258-259,263-269
+kubernetes/internal/task-executor/manager/task_manager_test.go
+  s_b46e68f9c35b43::t_172a8cf26fae64 18,21,28,233-265
+kubernetes/internal/telemetry/duration.go
+  s_b46e68f9c35b43::t_a213437bd9f219 7,15-40
+manifests/charts/base/files/fast-sandbox-crds.yaml
+  s_b46e68f9c35b43::t_78f73ac33accc2 66-69
+manifests/charts/controller/templates/deployment.yaml
+  s_b46e68f9c35b43::t_3c47e589370650 227-229
+manifests/charts/controller/values.yaml
+  s_b46e68f9c35b43::t_a52bbafa6d4a6b 34-37,40-41,43-44
+manifests/charts/fast-sandbox/README.md
+  s_b46e68f9c35b43::t_3cc4e42faf925c 87,93-94,100,103,146,149
+manifests/charts/fast-sandbox/templates/controller-deployment.yaml
+  s_b46e68f9c35b43::t_43b14166424ece 48-50
+manifests/charts/fast-sandbox/templates/runtime-daemonset.yaml
+  s_b46e68f9c35b43::t_202c4218fd4f66 293-301,377-385,462-466
+manifests/charts/fast-sandbox/values.yaml
+  s_b46e68f9c35b43::t_278a9a90e98ed8 109-111,114-115,117-118,134,137-138,140-141,154-157,160-161,316
+manifests/charts/ingress-gateway/README.md
+  s_b46e68f9c35b43::t_26c9c62a647e7a 33,35,45-46,50-51,55-58,63,70,77,79-80,94
+manifests/charts/ingress-gateway/templates/deployment.yaml
+  s_b46e68f9c35b43::t_cbcf9f5a7347b9 18-19,22,25,37-39,50-51,53-60,106-107,109-120,130-131,133-142,152-153,155,165,229,231-240,272,278
+manifests/charts/ingress-gateway/templates/pdb.yaml
+  s_b46e68f9c35b43::t_cca445a0b595b8 1-44
+manifests/charts/ingress-gateway/templates/rbac.yaml
+  s_b46e68f9c35b43::t_2457415e743f70 15-16,18-20,28,30,34-39,46-48
+manifests/charts/ingress-gateway/values.yaml
+  s_b46e68f9c35b43::t_0b7495b05ebd21 42-43,49-52,54-66,74,77,156,159,161,171,174,177,220-223,226-237,240
+manifests/charts/node-agent/README.md
+  s_b46e68f9c35b43::t_afe1473f67282b 79,102
+manifests/charts/node-agent/templates/daemonset.yaml
+  s_b46e68f9c35b43::t_23bce71b3ada3c 21-24
+manifests/charts/node-agent/values.yaml
+  s_b46e68f9c35b43::t_2f32e959241766 105-111,114-115,118
+manifests/charts/server/README.md
+  s_b46e68f9c35b43::t_8a839054788687 132,138-142,158,165,169
+manifests/charts/server/templates/_helpers.tpl
+  s_b46e68f9c35b43::t_f5ca500e47617d 132,138-262,266-268,274-278,298
+manifests/charts/server/templates/configmap.yaml
+  s_b46e68f9c35b43::t_491d9ff2ac920b 26-29
+manifests/charts/server/templates/deployment.yaml
+  s_b46e68f9c35b43::t_2302fe7c0a3021 80-81,83-92,104-108
+manifests/charts/server/templates/rbac.yaml
+  s_b46e68f9c35b43::t_291510ebcd7e01 15-25,34,56-119
+manifests/charts/server/values.yaml
+  s_b46e68f9c35b43::t_8fac6045a19d42 15-28,55-57,60,63,66,156
+manifests/release/test-helm-options.py
+  s_b46e68f9c35b43::t_e1a64d3dd69a33 78-81,84-200,204-354,439-563,581-642
+manifests/third-party/fast-sandbox.commit
+  s_b46e68f9c35b43::t_c163faa607332c 14
+oseps/0023-credential-bound-tls-interception.md
+  s_b46e68f9c35b43::t_87189afacbe5a8 519,525
+oseps/0044-openkruise-agents-workload-provider.md
+  s_b46e68f9c35b43::t_aa09fe37f6a8d4 1-263
+oseps/README.md
+  s_b46e68f9c35b43::t_8968c5880b0af8 45-46
+scripts/common/cleanup_e2e_server.py
+  s_b46e68f9c35b43::t_439af4de5b481d 1-578
+scripts/common/docker-e2e-server.sh
+  s_b46e68f9c35b43::t_8cc61a18ebc448 1-134
+scripts/csharp-e2e.sh
+  s_b46e68f9c35b43::t_2b83befbaa73ef 23,27,55
+scripts/fast-sandbox-env/integration-env.sh
+  s_b46e68f9c35b43::t_2f7d6424b2d0a1 1814-1821,3139-3141,4785-4800
+scripts/fast-sandbox-env/tests/test_latency_evidence.py
+  s_b46e68f9c35b43::t_146cdfb3abe97e 170,176-187,266-288
+scripts/go-e2e.sh
+  s_b46e68f9c35b43::t_94bcf290a35c5a 22,26,54
+scripts/java-e2e.sh
+  s_b46e68f9c35b43::t_a80173e48535e4 23,27,55
+scripts/javascript-e2e.sh
+  s_b46e68f9c35b43::t_019cace0c075f2 23,27,55
+scripts/python-e2e.sh
+  s_b46e68f9c35b43::t_bb37b6c8e7fda0 23,28,58
+scripts/python-execd-hardening-e2e.sh
+  s_b46e68f9c35b43::t_ebc2ee94953890 44,47,52,56
+scripts/tests/test_docker_e2e_server.py
+  s_b46e68f9c35b43::t_dfcea0e2c4211a 1-262
+sdks/AGENTS.md
+  s_b46e68f9c35b43::t_714f9a8ac8553c 102-103,119
+sdks/code-interpreter/csharp/src/OpenSandbox.CodeInterpreter/Adapters/CodesAdapter.cs
+  s_b46e68f9c35b43::t_5094b0e654b690 190-208,253-254
+sdks/code-interpreter/csharp/src/OpenSandbox.CodeInterpreter/CodeInterpreter.cs
+  s_b46e68f9c35b43::t_1cfb55a3cb1001 187-188,242-243,246-248,251,261,315-316,332-344
+sdks/code-interpreter/csharp/src/OpenSandbox.CodeInterpreter/Factory/DefaultCodeInterpreterAdapterFactory.cs
+  s_b46e68f9c35b43::t_f74d5c38a8a760 71-72
+sdks/code-interpreter/csharp/src/OpenSandbox.CodeInterpreter/OpenSandbox.CodeInterpreter.csproj
+  s_b46e68f9c35b43::t_017b67f43521ee 63-67
+sdks/code-interpreter/csharp/tests/OpenSandbox.CodeInterpreter.Tests/CodesAdapterTests.cs
+  s_b46e68f9c35b43::t_be692728f40910 209-254
+sdks/code-interpreter/javascript/package.json
+  s_b46e68f9c35b43::t_08479d6b52831f 11-18,34,48,53
+sdks/code-interpreter/javascript/src/adapters/codesAdapter.ts
+  s_b46e68f9c35b43::t_1f75cac18a70dc 16-20,154-156,159
+sdks/code-interpreter/javascript/src/index.ts
+  s_b46e68f9c35b43::t_ff2775658f666e 18,21,34
+sdks/code-interpreter/javascript/src/interpreter.ts
+  s_b46e68f9c35b43::t_e5c05086baa702 19,192,198-199,202-209,213,220,230,237-239,241,258-263,269,272,285
+sdks/code-interpreter/javascript/tsup.config.ts
+  s_b46e68f9c35b43::t_b14a26aa7e75eb 31-32
+sdks/code-interpreter/python/Makefile
+  s_b46e68f9c35b43::t_2af4685d74f378 1,27,46
+sdks/code-interpreter/python/pyproject.toml
+  s_b46e68f9c35b43::t_6592b636b2f553 63
+sdks/code-interpreter/python/src/code_interpreter/adapters/code_adapter.py
+  s_b46e68f9c35b43::t_fba791de00fb59 44,49,146,336-338,344
+sdks/code-interpreter/python/src/code_interpreter/code_interpreter.py
+  s_b46e68f9c35b43::t_ec67120f44b356 29,37,39,48-54,130,134,156,239-240,300-301
+sdks/code-interpreter/python/src/code_interpreter/services/code.py
+  s_b46e68f9c35b43::t_30199fbbb57882 154-163
+sdks/code-interpreter/python/src/code_interpreter/sync/adapters/code_adapter.py
+  s_b46e68f9c35b43::t_75c695bb58aa30 37,46,48,128,312-314,320
+sdks/code-interpreter/python/src/code_interpreter/sync/code_interpreter.py
+  s_b46e68f9c35b43::t_893abcc9372dee 32,34,111,115,137,262-263,275
+sdks/code-interpreter/python/src/code_interpreter/sync/services/code.py
+  s_b46e68f9c35b43::t_ee65f551f30f6e 110-119
+sdks/code-interpreter/python/uv.lock
+  s_b46e68f9c35b43::t_e4996ffc628c19 273,279,283,287,290
+sdks/mcp/sandbox/python/README.md
+  s_b46e68f9c35b43::t_f8c1c58e380765 19
+sdks/mcp/sandbox/python/pyproject.toml
+  s_b46e68f9c35b43::t_de16ebea3e4298 66
+sdks/mcp/sandbox/python/src/opensandbox_mcp/__main__.py
+  s_b46e68f9c35b43::t_8e4b85854f6e51 60,66
+sdks/mcp/sandbox/python/src/opensandbox_mcp/server.py
+  s_b46e68f9c35b43::t_6bfe9905b0fbd6 18,20-21,66,70,72-73,83-91,155,162-164,174-188,210-213,318-334,364-365,375-404,419-422,924,955-964,977,979
+sdks/mcp/sandbox/python/tests/test_mcp2_protocol.py
+  s_b46e68f9c35b43::t_29a2025810c831 75-77
+sdks/mcp/sandbox/python/tests/test_server_tools.py
+  s_b46e68f9c35b43::t_4563ce857dff38 354-445
+sdks/mcp/sandbox/python/uv.lock
+  s_b46e68f9c35b43::t_a8bab8e9c77deb 595,601,605,609,612
+sdks/pnpm-lock.yaml
+  s_b46e68f9c35b43::t_c3823d424c0553 45,54-56
+sdks/sandbox/csharp/README.md
+  s_b46e68f9c35b43::t_782902bfc07538 129,199,227-236
+sdks/sandbox/csharp/src/OpenSandbox/Adapters/CommandsAdapter.cs
+  s_b46e68f9c35b43::t_7a909f9fc1520e 153-157,269-279,281,284,304-310,312,314-317,319-322,431-435
+sdks/sandbox/csharp/src/OpenSandbox/Adapters/FilesystemAdapter.cs
+  s_b46e68f9c35b43::t_f3822ac9763326 15,30,34,50-51,54,67,226-274,293-296,528-531,586-590,593-594,599,602,607-608,611-626
+sdks/sandbox/csharp/src/OpenSandbox/Adapters/FilesystemWatchReader.cs
+  s_b46e68f9c35b43::t_2a69c96be101f4 1-127
+sdks/sandbox/csharp/src/OpenSandbox/Adapters/IsolatedSessionsAdapter.cs
+  s_b46e68f9c35b43::t_559dc1203f28a8 127,147-154,164-176,220-223,225-235,243-251,258-270,305-315,318-319,321,340-349,374-383,399-402,404-413,420-429,437-446,453-457,473-476,479-495,502-503
+sdks/sandbox/csharp/src/OpenSandbox/Adapters/NetworkPolicyCodec.cs
+  s_b46e68f9c35b43::t_12a149d0e4b89c 201-205
+sdks/sandbox/csharp/src/OpenSandbox/Adapters/SandboxesAdapter.cs
+  s_b46e68f9c35b43::t_506ebaafed995f 15,28,95-102,108,115,117,144,152,157,164,172,180,184-195,201,207,215,221,228,233,266,273,282,289,291,312,319,329,360,375,387-406,429-433,440-444,449,476,484,500-504,527-531,534
+sdks/sandbox/csharp/src/OpenSandbox/Adapters/SseParser.cs
+  s_b46e68f9c35b43::t_1ef8da3072cd38 19,49-53,55,57-72,74,76-79,81-82,84-85,88-139,141-152,155-171,173-188,190-194,196,198-202,204-206,212,214,216-223,226,228-230,232-240,242-248,250-260,262-264,266-271,273-277,279-295,298-299
+sdks/sandbox/csharp/src/OpenSandbox/Config/ConnectionConfig.cs
+  s_b46e68f9c35b43::t_a57efadbe3aaf8 250-253,255-258,263,267-270,298,301,367
+sdks/sandbox/csharp/src/OpenSandbox/Core/Exceptions.cs
+  s_b46e68f9c35b43::t_b4f73b1c3d19a5 59-69
+sdks/sandbox/csharp/src/OpenSandbox/Factory/DefaultAdapterFactory.cs
+  s_b46e68f9c35b43::t_ddfe83dc740313 81-82
+sdks/sandbox/csharp/src/OpenSandbox/HttpClientProvider.cs
+  s_b46e68f9c35b43::t_2243bbb2be818e 29-30,41-54,59,65,77-84
+sdks/sandbox/csharp/src/OpenSandbox/Internal/ExecutionEventDispatcher.cs
+  s_b46e68f9c35b43::t_757c8ec17f0e50 181-182,217-237
+sdks/sandbox/csharp/src/OpenSandbox/Internal/HttpClientWrapper.cs
+  s_b46e68f9c35b43::t_f3ed73fcca7aa8 15,259-260,404-405,407-415,662,690,746-749,767,771,773,776,790
+sdks/sandbox/csharp/src/OpenSandbox/Internal/ProtectedRedirectHandler.cs
+  s_b46e68f9c35b43::t_85afe859c70bc0 72,74
+sdks/sandbox/csharp/src/OpenSandbox/Models/Execution.cs
+  s_b46e68f9c35b43::t_45c7de6d8ee546 85-91
+sdks/sandbox/csharp/src/OpenSandbox/Models/Filesystem.cs
+  s_b46e68f9c35b43::t_250c065b5e4ba9 410-528
+sdks/sandbox/csharp/src/OpenSandbox/Models/Isolated.cs
+  s_b46e68f9c35b43::t_5a0b233755996d 145-152
+sdks/sandbox/csharp/src/OpenSandbox/Models/Sandboxes.cs
+  s_b46e68f9c35b43::t_9e74f604ba22f6 859-864
+sdks/sandbox/csharp/src/OpenSandbox/Models/Templates.cs
+  s_b46e68f9c35b43::t_b5dd4f9780b6ce 166
+sdks/sandbox/csharp/src/OpenSandbox/OpenSandbox.csproj
+  s_b46e68f9c35b43::t_479ccbe14c2807 56-60
+sdks/sandbox/csharp/src/OpenSandbox/Options.cs
+  s_b46e68f9c35b43::t_9592131333944f 241-245,294-298
+sdks/sandbox/csharp/src/OpenSandbox/ResolverAuth/CredentialVaultCallerAuth.cs
+  s_b46e68f9c35b43::t_771ec826a15618 68,70-84,86-155,159,180-182,190-198,200,214-215,234,236-243,265,268,279-280,282,288,295-296,299-304,309,316,344,359,370,372-382,405-412,418,421-425,428,435-439,448,486
+sdks/sandbox/csharp/src/OpenSandbox/ResolverAuth/ResolverAuthVerifier.cs
+  s_b46e68f9c35b43::t_dc415b3429ed83 393,407-428,464,469,474,479,484-489,494-495
+sdks/sandbox/csharp/src/OpenSandbox/Sandbox.cs
+  s_b46e68f9c35b43::t_75c21b4f2f40a4 413,457,551-554,595,636,696-699,718,813
+sdks/sandbox/csharp/src/OpenSandbox/SandboxFilesExtensions.cs
+  s_b46e68f9c35b43::t_657863643499db 15,21,49-75
+sdks/sandbox/csharp/src/OpenSandbox/SandboxManager.cs
+  s_b46e68f9c35b43::t_36ab2c3ecc5ee4 201-209
+sdks/sandbox/csharp/src/OpenSandbox/Services/ISandboxFiles.cs
+  s_b46e68f9c35b43::t_78a3d0f87b6175 211-222
+sdks/sandbox/csharp/src/OpenSandbox/Services/ISandboxes.cs
+  s_b46e68f9c35b43::t_1776761c8ed3b6 220-245
+sdks/sandbox/csharp/tests/OpenSandbox.NetStandardCompat.Tests/OpenSandbox.NetStandardCompat.Tests.csproj
+  s_b46e68f9c35b43::t_a58d58fb54bf91 5,28-29,39
+sdks/sandbox/csharp/tests/OpenSandbox.Tests/ConnectionConfigTests.cs
+  s_b46e68f9c35b43::t_c189d5689b055f 240-258
+sdks/sandbox/csharp/tests/OpenSandbox.Tests/EndpointReadinessTests.cs
+  s_b46e68f9c35b43::t_2c2ec7971f3e9e 95-116
+sdks/sandbox/csharp/tests/OpenSandbox.Tests/FilesystemWatchTests.cs
+  s_b46e68f9c35b43::t_df8a4e200e7d3c 1-393
+sdks/sandbox/csharp/tests/OpenSandbox.Tests/OpenSandbox.Tests.csproj
+  s_b46e68f9c35b43::t_c43b75438873fd 5
+sdks/sandbox/csharp/tests/OpenSandbox.Tests/ResolverAuthTests.cs
+  s_b46e68f9c35b43::t_9ff79c4ce7655b 480-577
+sdks/sandbox/csharp/tests/OpenSandbox.Tests/SandboxesAdapterTests.cs
+  s_b46e68f9c35b43::t_ebfaba6de416d5 30-42,874-906
+sdks/sandbox/csharp/tests/OpenSandbox.Tests/SseParserTests.cs
+  s_b46e68f9c35b43::t_627053c035381d 236-263
+sdks/sandbox/csharp/tests/OpenSandbox.Tests/WakeRetryTests.cs
+  s_b46e68f9c35b43::t_30ffea1a63d1af 496-572
+sdks/sandbox/go/Makefile
+  s_b46e68f9c35b43::t_40fddeb9c2be9c 16
+sdks/sandbox/go/README.md
+  s_b46e68f9c35b43::t_29681297bf8758 5,9,379,683
+sdks/sandbox/go/config.go
+  s_b46e68f9c35b43::t_56979f0137bb2d 128-134,147,150-153,156,220,240-242
+sdks/sandbox/go/execd.go
+  s_b46e68f9c35b43::t_02a0d392295ff0 157-159,161,390
+sdks/sandbox/go/filesystem_identity.go
+  s_b46e68f9c35b43::t_a0e8e9b456ec84 26-27
+sdks/sandbox/go/filesystem_identity_test.go
+  s_b46e68f9c35b43::t_2513ce8c0c468e 22,169-201
+sdks/sandbox/go/filesystem_watch.go
+  s_b46e68f9c35b43::t_8b10c376220a1f 20,27-33,74-77,81-87,91-94,108-110,113-119,121-122,124-129,139-150
+sdks/sandbox/go/filesystem_watch_test.go
+  s_b46e68f9c35b43::t_2a2cf7ab06b1a0 71,86,107,167-168,173,180-291
+sdks/sandbox/go/http.go
+  s_b46e68f9c35b43::t_543b2ebca34439 49-56,74-80,211-220,259-260
+sdks/sandbox/go/http_config_test.go
+  s_b46e68f9c35b43::t_9c763ef1ca9a61 102-119
+sdks/sandbox/go/isolated.go
+  s_b46e68f9c35b43::t_44b717acbde92c 221-229
+sdks/sandbox/go/lifecycle.go
+  s_b46e68f9c35b43::t_1c77295bab466c 403-415
+sdks/sandbox/go/lifecycle_metrics.go
+  s_b46e68f9c35b43::t_dd6d992f4bc316 21,25,33-44,79-94,101,103-110,115,123-124,136-137,149
+sdks/sandbox/go/lifecycle_metrics_test.go
+  s_b46e68f9c35b43::t_f3b3e9a636ba46 18,195-256
+sdks/sandbox/go/manager.go
+  s_b46e68f9c35b43::t_359ea81eaef6d1 66-70
+sdks/sandbox/go/opensandbox_test.go
+  s_b46e68f9c35b43::t_2a02bad0058bea 534-552
+sdks/sandbox/go/pool.go
+  s_b46e68f9c35b43::t_57f3e901ae4648 42,111-117,123,706-707,759-760,851-853,861
+sdks/sandbox/go/pool_test.go
+  s_b46e68f9c35b43::t_869a4d673f5468 1229-1286
+sdks/sandbox/go/poolredis/store.go
+  s_b46e68f9c35b43::t_acb21292eecc4a 63-69,72,160-178,326-330,332,460,462-465,470-478,481-482,487,633-635
+sdks/sandbox/go/poolredis/store_unit_test.go
+  s_b46e68f9c35b43::t_ef242b04247190 2,6,8,15-80
+sdks/sandbox/go/resolverauth/jwks.go
+  s_b46e68f9c35b43::t_02a5fb47d21265 233-238
+sdks/sandbox/go/resolverauth/resolverauth_test.go
+  s_b46e68f9c35b43::t_1be2f79215bb1f 372-392
+sdks/sandbox/go/sandbox.go
+  s_b46e68f9c35b43::t_b3ca1661f4a12d 153-156,159,165-168,249,325-328,330,366,472,475-476,490-503,635,638-639,687,690-691
+sdks/sandbox/go/sandbox_env.go
+  s_b46e68f9c35b43::t_6e63af67f9372f 33-40,43
+sdks/sandbox/go/sandbox_isolated.go
+  s_b46e68f9c35b43::t_4e0f4e25a357c7 20-21,165-166,168-169
+sdks/sandbox/go/sandbox_isolated_test.go
+  s_b46e68f9c35b43::t_1ce1c19ce38dad 136,154,156,427,622-629
+sdks/sandbox/go/streaming.go
+  s_b46e68f9c35b43::t_6bc337b6d21d2a 28-32,79
+sdks/sandbox/go/types.go
+  s_b46e68f9c35b43::t_c08cfad3621fdf 35,652-657
+sdks/sandbox/go/wake_retry_inflight_deadline_test.go
+  s_b46e68f9c35b43::t_702fc21147995b 29,295
+sdks/sandbox/javascript/README.md
+  s_b46e68f9c35b43::t_db337c38ade740 245-252
+sdks/sandbox/javascript/package.json
+  s_b46e68f9c35b43::t_43e7fbe0fa30d6 11-18,23-30,35-42,47-54,70
+sdks/sandbox/javascript/scripts/generate-api.mjs
+  s_b46e68f9c35b43::t_3156d049f07ea1 24-25,27-36,59,65,118-124,127,137-139,174,176
+sdks/sandbox/javascript/src/adapters/commandsAdapter.ts
+  s_b46e68f9c35b43::t_9edbe9493e6d75 236-238,241
+sdks/sandbox/javascript/src/adapters/egressAdapter.ts
+  s_b46e68f9c35b43::t_643a837795db92 18,299-301
+sdks/sandbox/javascript/src/adapters/filesystemAdapter.ts
+  s_b46e68f9c35b43::t_d42f78020f8579 26,35,41,79,83-86,88-90,94-96,101-103,191,195-199,202-204,209,229-230,272,301,511-525,560-561,564,597-598,601,659-660,663
+sdks/sandbox/javascript/src/adapters/filesystemWatch.ts
+  s_b46e68f9c35b43::t_e597ba809145ff 2,6,8,15-18,20-38,42-47,49,51-54,56-74,77-81,83-84
+sdks/sandbox/javascript/src/adapters/isolatedFilesystemAdapter.ts
+  s_b46e68f9c35b43::t_3d21db81431004 76,80-88,90-95,98-100,382-383,386,448-449,452
+sdks/sandbox/javascript/src/adapters/isolatedSessionsAdapter.ts
+  s_b46e68f9c35b43::t_c4c2137f66e6af 139-141,218-220,223,265-267,270,308-309,312
+sdks/sandbox/javascript/src/adapters/sandboxesAdapter.ts
+  s_b46e68f9c35b43::t_e5aa006c8f37ac 341-344,347-348
+sdks/sandbox/javascript/src/adapters/sse.ts
+  s_b46e68f9c35b43::t_2043461d1a2e26 25-31,36-38,42,68,77-89,92-94,96,99-100,104-105,107-110,118-123,126-129,131-132
+sdks/sandbox/javascript/src/api/execd.ts
+  s_b46e68f9c35b43::t_01645a44461de9 2086-2091,2816-2821,2858-2864,2867-2873,3489-3494,3536-3542,3545-3551,4133-4138,4166-4172,4174-4180
+sdks/sandbox/javascript/src/api/lifecycle.ts
+  s_b46e68f9c35b43::t_49fed4cce49211 566-568,570-575,1151,1158,1175,2522,2593,3459,3486
+sdks/sandbox/javascript/src/config/connection.ts
+  s_b46e68f9c35b43::t_3799347d53b80c 15,17-21,130-132,135-140,146,176-177,222-223,305-306,310-312,420-423,440-442,448,477-479,481,488,520,629-636,639,641
+sdks/sandbox/javascript/src/config/wakeRetry.ts
+  s_b46e68f9c35b43::t_6e39740f26d529 309-311,313,315-322,324-330,332,334-354
+sdks/sandbox/javascript/src/core/endpointCache.ts
+  s_b46e68f9c35b43::t_a02af946227d6e 62
+sdks/sandbox/javascript/src/core/exceptions.ts
+  s_b46e68f9c35b43::t_30dd7d9769b501 18-19,43-44
+sdks/sandbox/javascript/src/factory/defaultAdapterFactory.ts
+  s_b46e68f9c35b43::t_152a637423aaec 179
+sdks/sandbox/javascript/src/index.ts
+  s_b46e68f9c35b43::t_98272631f9225d 68-69,84,90,99-100,129-131,222,239-240
+sdks/sandbox/javascript/src/internal.ts
+  s_b46e68f9c35b43::t_2be657cd360d4d 18-19,22-23,59-61
+sdks/sandbox/javascript/src/internal/lifecycleMetrics.ts
+  s_b46e68f9c35b43::t_d2f9c29e29535e 57,59,97-100,102,104,122
+sdks/sandbox/javascript/src/manager.ts
+  s_b46e68f9c35b43::t_1a85c2cd0ea197 164-167
+sdks/sandbox/javascript/src/models/filesystem.ts
+  s_b46e68f9c35b43::t_e8d54838d48de8 147-196
+sdks/sandbox/javascript/src/models/isolated.ts
+  s_b46e68f9c35b43::t_6812bb37090a97 74,131,136,151,153,159,162
+sdks/sandbox/javascript/src/models/sandboxes.ts
+  s_b46e68f9c35b43::t_f855421fd671e9 448,454-456,460
+sdks/sandbox/javascript/src/models/templates.ts
+  s_b46e68f9c35b43::t_531f90ca3e4d73 106
+sdks/sandbox/javascript/src/pool.ts
+  s_b46e68f9c35b43::t_e3ccfa6d4fd697 670-673,679,684,692,694,698,704,706,713,733-735,737
+sdks/sandbox/javascript/src/poolRedis.ts
+  s_b46e68f9c35b43::t_eec09b5e63772c 84,86,93-97,248-256,273-277,370-376,379,382-383,387-402
+sdks/sandbox/javascript/src/resolverAuth.ts
+  s_b46e68f9c35b43::t_9128701ab1ef7d 16-43,286-297,303-311,324,351-352,354,361-375,401,410-412,418,441-448,458-459,463-468,472-473,475,480-488,513,515-537,543,548,600,617-618,620,630,647,649,653
+sdks/sandbox/javascript/src/sandbox.ts
+  s_b46e68f9c35b43::t_92646547815e21 654-655,660-661,664-673,687-688,721,724,733,748,764-766,845-846,851-852,855-864,876-877,910,913,922,937,953-955,1104-1105,1114-1119,1137-1138,1146-1148,1150,1153-1154,1156-1163,1165-1167,1171-1176
+sdks/sandbox/javascript/src/services/filesystem.ts
+  s_b46e68f9c35b43::t_29b7e4a37a99ec 21,27,58-74
+sdks/sandbox/javascript/src/services/sandboxes.ts
+  s_b46e68f9c35b43::t_ce37ff73d8c522 68
+sdks/sandbox/javascript/tests/audit-regressions.test.mjs
+  s_b46e68f9c35b43::t_a24a9851510292 236-288
+sdks/sandbox/javascript/tests/connection.sse-timeout.test.mjs
+  s_b46e68f9c35b43::t_389aadb8de84e5 172-202
+sdks/sandbox/javascript/tests/connection.test.mjs
+  s_b46e68f9c35b43::t_983a03a49365a0 19,103-160
+sdks/sandbox/javascript/tests/endpointCache.test.mjs
+  s_b46e68f9c35b43::t_f82204ce15e50a 15-17,19-21,25-27,29-34,36-40,42-45,47-54,56-64,66-74,76-83,85-91,93-94,96-100,102-106,108-114,116-119
+sdks/sandbox/javascript/tests/filesystem.watch.test.mjs
+  s_b46e68f9c35b43::t_c7dc7a183af859 1-264
+sdks/sandbox/javascript/tests/sandbox.connect.resume.test.mjs
+  s_b46e68f9c35b43::t_95d7fc80408319 35-36,140-143
+sdks/sandbox/javascript/tests/sandboxes.lifecycle.test.mjs
+  s_b46e68f9c35b43::t_b1aae7b77a7315 57-73
+sdks/sandbox/javascript/tsconfig.json
+  s_b46e68f9c35b43::t_77f5b644702126 8
+sdks/sandbox/javascript/tsup.config.ts
+  s_b46e68f9c35b43::t_fcd5bf0c476895 31-32
+sdks/sandbox/kotlin/README.md
+  s_b46e68f9c35b43::t_5c1d4b756ec777 193,222-232
+sdks/sandbox/kotlin/code-interpreter/src/main/kotlin/com/alibaba/opensandbox/codeinterpreter/CodeInterpreter.kt
+  s_b46e68f9c35b43::t_9b8ad3db9c394c 345-346
+sdks/sandbox/kotlin/code-interpreter/src/main/kotlin/com/alibaba/opensandbox/codeinterpreter/infrastructure/adapters/service/CodesAdapter.kt
+  s_b46e68f9c35b43::t_74da51f9a15e3d 49-55,59
+sdks/sandbox/kotlin/gradle/libs.versions.toml
+  s_b46e68f9c35b43::t_50e997fc0ff9b0 66
+sdks/sandbox/kotlin/sandbox-bom/build.gradle.kts
+  s_b46e68f9c35b43::t_6fb2fc78d875fc 36
+sdks/sandbox/kotlin/sandbox-pool-redis/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/pool/RedisPoolStateStore.kt
+  s_b46e68f9c35b43::t_7183d6ccee3e30 49-66,68-84,87-103,106-126,129-133,135-137,139,142-157,160-174,177-184,186-189,193-202,205-218,220-222,225-245,247-250,252-265,268-280,284-307,311-320,323-336,338-342,347-353,355,357,359,361,363,365,367,369-376,378-394,397-410,413-415,417-418,449-450,457-459,464-465,467,472-493,495-510,525-526,538-539,548-549,559-560,567-568,588
+sdks/sandbox/kotlin/sandbox-pool-redis/src/test/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/pool/RedisPoolStateStoreTest.kt
+  s_b46e68f9c35b43::t_4030ed0a5d7619 21-23,34,276-334
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/HttpClientProvider.kt
+  s_b46e68f9c35b43::t_1bb0f33cdfc646 78-83,86,128,138-140,144,153,180-191,313
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/Sandbox.kt
+  s_b46e68f9c35b43::t_e570b54be066e8 595,607-611,917-921,930-934,942,1145,1566,1699,1741-1746,1752-1756,1765-1769,1777,1801,2055
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/SandboxManager.kt
+  s_b46e68f9c35b43::t_c6c4dfac6937ed 45,227-234,335-336,341,352,375-377
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/config/ConnectionConfig.kt
+  s_b46e68f9c35b43::t_d72c6e50449ab0 31-32,92-98,107,139,166,195,226-234,260,265-271,285-296,323,391,433-437,486,545
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/domain/exceptions/SandboxException.kt
+  s_b46e68f9c35b43::t_c4620d9d2c9d28 478-486
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/domain/models/execd/filesystem/FilesystemModels.kt
+  s_b46e68f9c35b43::t_bfa1bc83d125e3 367-433
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/domain/models/sandboxes/CredentialVaultModels.kt
+  s_b46e68f9c35b43::t_c84f710b9d102d 414,740
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/domain/models/sandboxes/SandboxModels.kt
+  s_b46e68f9c35b43::t_18300d7bc46227 62,191-204
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/domain/models/sandboxes/TemplateModels.kt
+  s_b46e68f9c35b43::t_1c04d81297475d 257
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/domain/pool/PoolConfig.kt
+  s_b46e68f9c35b43::t_0e68d71932a8da 302,358
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/domain/services/Filesystem.kt
+  s_b46e68f9c35b43::t_74f63b25c6664d 19-21,25,30,314-374
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/domain/services/Sandboxes.kt
+  s_b46e68f9c35b43::t_10c1f3531a5b2d 414-421
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/converter/ExceptionConverter.kt
+  s_b46e68f9c35b43::t_8ae7721eb0baa9 54-57,107,112,209-225,250,321-322,334-335,349-350
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/converter/SandboxModelConverter.kt
+  s_b46e68f9c35b43::t_2659fe10cb1095 435
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/CommandsAdapter.kt
+  s_b46e68f9c35b43::t_7cf75bafd57f4f 120
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/CredentialVaultJsonCodec.kt
+  s_b46e68f9c35b43::t_3bcb4b872a24f2 41,336
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/EgressAdapter.kt
+  s_b46e68f9c35b43::t_24ffabdeb5e15e 21,45,62-63,73-74,83-84,94-95,102-103,113-114,124-125,135-136,176-195
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/ExecdEventSupport.kt
+  s_b46e68f9c35b43::t_c72907999c85da 43-60,75
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/FilesystemAdapter.kt
+  s_b46e68f9c35b43::t_a36b33d9e69f40 22,26,31,35,75,79,87,255-256,269,407-435,471
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/FilesystemWatchStream.kt
+  s_b46e68f9c35b43::t_39f584e34982ef 1-176
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/HealthAdapter.kt
+  s_b46e68f9c35b43::t_97a31e1a4d8c50 39,52,59-60
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/IsolatedFilesystemAdapter.kt
+  s_b46e68f9c35b43::t_497372b5d6d10b 69-75,90-95,225-226,238,405
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/IsolatedSessionsAdapter.kt
+  s_b46e68f9c35b43::t_29e00e871e5a38 229-235,268,302,353,414,460,501,539,569,586,629
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/MetricsAdapter.kt
+  s_b46e68f9c35b43::t_658726bbc13e2e 38
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/SandboxesAdapter.kt
+  s_b46e68f9c35b43::t_057c1c7773035f 34,544-545,590-605,609
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/cache/EndpointCache.kt
+  s_b46e68f9c35b43::t_9c374dad99e032 17,130-136,148,154
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/pool/InMemoryPoolStateStore.kt
+  s_b46e68f9c35b43::t_5f10ecefee9e74 100-101,103-108,118-123
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/internal/LifecycleMetricsReporter.kt
+  s_b46e68f9c35b43::t_fe766da656d3f1 25-26,34-35,50-71,131,140,194
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/pool/SandboxPool.kt
+  s_b46e68f9c35b43::t_799fd0cd48cee0 332,721,2378-2405,2693,2739
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/transport/RetryInterceptor.kt
+  s_b46e68f9c35b43::t_45bdd45f653a36 38-41,158,160-165,173,269
+sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/transport/RetryPolicy.kt
+  s_b46e68f9c35b43::t_aab3b3899a3a38 189-203
+sdks/sandbox/kotlin/sandbox/src/test/kotlin/com/alibaba/opensandbox/sandbox/HttpClientProviderTest.kt
+  s_b46e68f9c35b43::t_f3234f84e715c9 26,39-40,43,46,53-120
+sdks/sandbox/kotlin/sandbox/src/test/kotlin/com/alibaba/opensandbox/sandbox/IsolationRunOnceTest.kt
+  s_b46e68f9c35b43::t_4779a67f0f567f 33-35,75,98,112,116-117
+sdks/sandbox/kotlin/sandbox/src/test/kotlin/com/alibaba/opensandbox/sandbox/config/ConnectionConfigUserAgentTest.kt
+  s_b46e68f9c35b43::t_bf9996c6c60812 31-51
+sdks/sandbox/kotlin/sandbox/src/test/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/converter/SandboxErrorClassificationTest.kt
+  s_b46e68f9c35b43::t_74206d16beef88 20-21,27-28,37,40-43,216-277
+sdks/sandbox/kotlin/sandbox/src/test/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/FilesystemWatchTest.kt
+  s_b46e68f9c35b43::t_a445cb712e96e7 1-420
+sdks/sandbox/kotlin/sandbox/src/test/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/SandboxesAdapterTest.kt
+  s_b46e68f9c35b43::t_c847b7349c456f 87-98
+sdks/sandbox/kotlin/sandbox/src/test/kotlin/com/alibaba/opensandbox/sandbox/pool/SandboxPoolManagerTest.kt
+  s_b46e68f9c35b43::t_223623b1afde03 22,29,32-33,95-141
+sdks/sandbox/kotlin/sandbox/src/test/kotlin/com/alibaba/opensandbox/sandbox/transport/WakeRetryInterceptorTest.kt
+  s_b46e68f9c35b43::t_3f61fba64fbefb 303-308,313
+sdks/sandbox/python/Makefile
+  s_b46e68f9c35b43::t_1d9194d323a201 1,11,13,15-16,47,49,58
+sdks/sandbox/python/README.md
+  s_b46e68f9c35b43::t_f1e3d38d5092e7 735-740
+sdks/sandbox/python/pyproject.toml
+  s_b46e68f9c35b43::t_2989a988b08b3e 57-60,77,148,159-160
+sdks/sandbox/python/scripts/generate_api.py
+  s_b46e68f9c35b43::t_6a2b80fab576b1 65,85,116,136,164,184,212,232
+sdks/sandbox/python/src/opensandbox/_async_pool_reconciler.py
+  s_b46e68f9c35b43::t_3229a3aa6429d6 79
+sdks/sandbox/python/src/opensandbox/_async_pool_store.py
+  s_b46e68f9c35b43::t_cb4b209ff0af66 98-108,115-117
+sdks/sandbox/python/src/opensandbox/_pool_reconciler.py
+  s_b46e68f9c35b43::t_af5f2165d12237 112
+sdks/sandbox/python/src/opensandbox/_pool_store.py
+  s_b46e68f9c35b43::t_6578b0307eb48b 100-110,117-119
+sdks/sandbox/python/src/opensandbox/adapters/__init__.py
+  s_b46e68f9c35b43::t_10ee880eed2bd0 27-28,30,40-41,43
+sdks/sandbox/python/src/opensandbox/adapters/command_adapter.py
+  s_b46e68f9c35b43::t_429d8c1852a753 384-385,391
+sdks/sandbox/python/src/opensandbox/adapters/converter/exception_converter.py
+  s_b46e68f9c35b43::t_10ce025ce547eb 47-50,69-74
+sdks/sandbox/python/src/opensandbox/adapters/converter/sandbox_model_converter.py
+  s_b46e68f9c35b43::t_91743f35b1162c 35,51,86-95
+sdks/sandbox/python/src/opensandbox/adapters/egress_adapter.py
+  s_b46e68f9c35b43::t_713f5aa10ba03f 37,42,104,106,274-277
+sdks/sandbox/python/src/opensandbox/adapters/filesystem_adapter.py
+  s_b46e68f9c35b43::t_d9743ca06a690b 23,30,55-59,63,77,152-161,175,177-180,438,521-525,761-774
+sdks/sandbox/python/src/opensandbox/adapters/filesystem_watch.py
+  s_b46e68f9c35b43::t_4380986f8a1419 1-219
+sdks/sandbox/python/src/opensandbox/adapters/isolated_adapter.py
+  s_b46e68f9c35b43::t_b2b62f9cab84af 24,32-35,66,253,308-310,325-327,357,372,377,400,421-424,450-453,477-479
+sdks/sandbox/python/src/opensandbox/adapters/isolated_filesystem_adapter.py
+  s_b46e68f9c35b43::t_ed7fe37c031844 87-92,122-123,125,295-296
+sdks/sandbox/python/src/opensandbox/adapters/network_policy_adapter.py
+  s_b46e68f9c35b43::t_20de1828298162 149,151-152,223
+sdks/sandbox/python/src/opensandbox/adapters/sandboxes_adapter.py
+  s_b46e68f9c35b43::t_0789ad8bab025e 691-693,706
+sdks/sandbox/python/src/opensandbox/adapters/sse.py
+  s_b46e68f9c35b43::t_05441f651f0844 53-54,63-67
+sdks/sandbox/python/src/opensandbox/api/egress/api/policy/delete_policy.py
+  s_b46e68f9c35b43::t_2dcd2b0845c8ef 25,31,35-40,44,75-78,104,120,133,147,163,177,185,201,214,226,242,257
+sdks/sandbox/python/src/opensandbox/api/egress/api/policy/patch_policy.py
+  s_b46e68f9c35b43::t_5ca9485eca050f 26,32,36-41,45,79-82,108,122,135,149,163,177,185,199,212,224,238,253
+sdks/sandbox/python/src/opensandbox/api/egress/models/credential.py
+  s_b46e68f9c35b43::t_cdf4bec94dd60b 44-46
+sdks/sandbox/python/src/opensandbox/api/egress/models/credential_source.py
+  s_b46e68f9c35b43::t_fc4635183e5e18 40-42
+sdks/sandbox/python/src/opensandbox/api/egress/models/policy_status_response.py
+  s_b46e68f9c35b43::t_17c11af4c264e7 44-47,55,70-71,85-86,110-111,118
+sdks/sandbox/python/src/opensandbox/api/execd/api/command/run_command.py
+  s_b46e68f9c35b43::t_072fd756a1aaa9 115,161,202,246
+sdks/sandbox/python/src/opensandbox/api/execd/api/filesystem/download_file.py
+  s_b46e68f9c35b43::t_76fb7f51dcad4b 19,35-37,43-51,72-74,85-88,105-108,133,149-152,168-170,177,185-187,204-207,223-225,232,241-243,254-257,273-275,282,290-292,307-310,326-328,335,345-347
+sdks/sandbox/python/src/opensandbox/api/execd/api/isolated_execution/isolated_download_file.py
+  s_b46e68f9c35b43::t_3a36e501df6a73 19,38-40,46-54,77-79,90-93,102-105,130,147-150,159-161,168,177-179,197-200,209-211,218,228-230,242-245,254-256,263,272-274,290-293,302-304,311,322-324
+sdks/sandbox/python/src/opensandbox/api/lifecycle/api/sandboxes/post_sandboxes.py
+  s_b46e68f9c35b43::t_ab7dd7b5039168 116-123
+sdks/sandbox/python/src/opensandbox/api/lifecycle/api/sandboxes/post_sandboxes_sandbox_id_pause.py
+  s_b46e68f9c35b43::t_10717833fe8125 87-94
+sdks/sandbox/python/src/opensandbox/api/lifecycle/api/snapshots/delete_snapshots_snapshot_id.py
+  s_b46e68f9c35b43::t_b125190a19e0d3 110-112,114-119,151-153,155-160,187-189,191-196,226-235
+sdks/sandbox/python/src/opensandbox/api/lifecycle/api/templates/create_template.py
+  s_b46e68f9c35b43::t_9cc611b270d0b6 119,122,129,140,166,169,176,187,208,211,218,229,253,256,263,274
+sdks/sandbox/python/src/opensandbox/api/lifecycle/models/create_fsb_template_request.py
+  s_b46e68f9c35b43::t_77fe21747edf67 43
+sdks/sandbox/python/src/opensandbox/api/lifecycle/models/credential.py
+  s_b46e68f9c35b43::t_2d4f45549f84fd 44-46
+sdks/sandbox/python/src/opensandbox/api/lifecycle/models/credential_source.py
+  s_b46e68f9c35b43::t_f59c3b8ad404a6 40-42
+sdks/sandbox/python/src/opensandbox/api/lifecycle/models/fsb_template.py
+  s_b46e68f9c35b43::t_a3162fc0aa7938 46
+sdks/sandbox/python/src/opensandbox/async_redis_pool_store.py
+  s_b46e68f9c35b43::t_644cb1fc466325 100,106,111,113,121-128,384-392,394,396-399,432-433
+sdks/sandbox/python/src/opensandbox/config/connection.py
+  s_b46e68f9c35b43::t_9fd79e973f31b4 152-157,284,289-293,295-303
+sdks/sandbox/python/src/opensandbox/config/connection_sync.py
+  s_b46e68f9c35b43::t_4d6433a3333a64 142-148,254,258-262
+sdks/sandbox/python/src/opensandbox/exceptions/sandbox.py
+  s_b46e68f9c35b43::t_f03320a794013f 44-45
+sdks/sandbox/python/src/opensandbox/internal/lifecycle_metrics.py
+  s_b46e68f9c35b43::t_35c21f5f2b5a85 20,23,84-88,92,94,114,126
+sdks/sandbox/python/src/opensandbox/internal/readiness.py
+  s_b46e68f9c35b43::t_4538d6e60dd22a 129-130,178-180
+sdks/sandbox/python/src/opensandbox/manager.py
+  s_b46e68f9c35b43::t_7d83fcd9c9f2e9 275-277,283,289-292
+sdks/sandbox/python/src/opensandbox/models/__init__.py
+  s_b46e68f9c35b43::t_06cca66bc97948 33,53,56,58,65,68,92,106-107,110-111,114-122,137,142,145,147,182-183,204-212,214-215,220
+sdks/sandbox/python/src/opensandbox/models/filesystem.py
+  s_b46e68f9c35b43::t_25c76d429a9cfa 103-170
+sdks/sandbox/python/src/opensandbox/models/sandboxes.py
+  s_b46e68f9c35b43::t_bab6ac0baa7fce 60-62,671-682,691-704,715-732,849
+sdks/sandbox/python/src/opensandbox/models/templates.py
+  s_b46e68f9c35b43::t_aa8b576d30d5c8 173
+sdks/sandbox/python/src/opensandbox/pool_async.py
+  s_b46e68f9c35b43::t_7ff9fbe13eb6a5 356,801-808,1250,1252,1254
+sdks/sandbox/python/src/opensandbox/redis_pool_store.py
+  s_b46e68f9c35b43::t_f7da70ef13eac3 95-100,105-106,108,111-128,243,249,254,256,264-269,492-494,496-504,534-535
+sdks/sandbox/python/src/opensandbox/resolver_auth/jwks.py
+  s_b46e68f9c35b43::t_722246d39b92ed 35-41,129-130,292,295-296
+sdks/sandbox/python/src/opensandbox/resolver_auth/verifier.py
+  s_b46e68f9c35b43::t_d72eb1bb0530ac 30-36
+sdks/sandbox/python/src/opensandbox/sandbox.py
+  s_b46e68f9c35b43::t_2a6b36ccbed4f4 624,783,799-804,816-843,961,1031-1032,1045,1050,1065-1068
+sdks/sandbox/python/src/opensandbox/services/__init__.py
+  s_b46e68f9c35b43::t_7b16fc6681b9b1 25-29,47
+sdks/sandbox/python/src/opensandbox/services/filesystem.py
+  s_b46e68f9c35b43::t_f95dd028690984 26,316-351
+sdks/sandbox/python/src/opensandbox/services/sandbox.py
+  s_b46e68f9c35b43::t_6991fe5455ca90 236-238,244
+sdks/sandbox/python/src/opensandbox/sync/adapters/__init__.py
+  s_b46e68f9c35b43::t_6bab3609431ac4 25-28,30,38-39,41
+sdks/sandbox/python/src/opensandbox/sync/adapters/command_adapter.py
+  s_b46e68f9c35b43::t_f0e0d9b51d9e34 348-349,355
+sdks/sandbox/python/src/opensandbox/sync/adapters/egress_adapter.py
+  s_b46e68f9c35b43::t_40121d1f4b3080 29-34,37,42,104,106,119-120,162,165,274-277
+sdks/sandbox/python/src/opensandbox/sync/adapters/filesystem_adapter.py
+  s_b46e68f9c35b43::t_f6cbb8a6980998 51,59,69,126-135,151,153-156,302-310,380,640-653
+sdks/sandbox/python/src/opensandbox/sync/adapters/isolated_adapter.py
+  s_b46e68f9c35b43::t_2ca204db4dda41 22,30-33,66,72,96,194,252-254,269-271,301,314,319,342,363-366,392-395,419-421
+sdks/sandbox/python/src/opensandbox/sync/adapters/isolated_filesystem_adapter.py
+  s_b46e68f9c35b43::t_6eb2f4179836cd 87-92,122-123,125,234-242,280-281
+sdks/sandbox/python/src/opensandbox/sync/adapters/network_policy_adapter.py
+  s_b46e68f9c35b43::t_6cc24b30dd2ab3 145,147-148,217
+sdks/sandbox/python/src/opensandbox/sync/adapters/sandboxes_adapter.py
+  s_b46e68f9c35b43::t_a768c41d0126b4 407-409,416-417
+sdks/sandbox/python/src/opensandbox/sync/manager.py
+  s_b46e68f9c35b43::t_48d07968025adf 255-257,263,269-272
+sdks/sandbox/python/src/opensandbox/sync/pool.py
+  s_b46e68f9c35b43::t_2f5025cac90174 394,399-400,402-439,490,948-955
+sdks/sandbox/python/src/opensandbox/sync/sandbox.py
+  s_b46e68f9c35b43::t_b6659d36c44a35 779-784,806,816-820,914,988-989,1002,1008,1026-1029
+sdks/sandbox/python/src/opensandbox/sync/services/__init__.py
+  s_b46e68f9c35b43::t_4738bd89fde99b 23-27,48
+sdks/sandbox/python/src/opensandbox/sync/services/filesystem.py
+  s_b46e68f9c35b43::t_62068d0d39798f 32,332-366
+sdks/sandbox/python/src/opensandbox/sync/services/isolated.py
+  s_b46e68f9c35b43::t_a896fbbf2e63d9 25-28,59
+sdks/sandbox/python/src/opensandbox/sync/services/sandbox.py
+  s_b46e68f9c35b43::t_221f706fca3662 223-225,231
+sdks/sandbox/python/tests/test_adapter_client_lifecycle.py
+  s_b46e68f9c35b43::t_3cbbeb226b01be 205,214-215,314-315,325,379
+sdks/sandbox/python/tests/test_connection_config.py
+  s_b46e68f9c35b43::t_6eb22ef7e52840 48-84
+sdks/sandbox/python/tests/test_filesystem_watch.py
+  s_b46e68f9c35b43::t_50a70f094baa04 1-315
+sdks/sandbox/python/tests/test_models_stability.py
+  s_b46e68f9c35b43::t_b16d0de168b703 649-679
+sdks/sandbox/python/tests/test_readiness_error_attribution.py
+  s_b46e68f9c35b43::t_b6868205aae0fc 79-94,96-99,101,103,105-106
+sdks/sandbox/python/tests/test_redis_pool_store.py
+  s_b46e68f9c35b43::t_5d7370bcde2e55 304-306,314-317,322-326,416,418,423-429,434-436
+sdks/sandbox/python/tests/test_resume_request.py
+  s_b46e68f9c35b43::t_6868d1f349a78b 19,24,29-60
+sdks/sandbox/python/tests/test_sandbox_business_logic.py
+  s_b46e68f9c35b43::t_2a9e94ceb187ac 1190-1193
+sdks/sandbox/python/tests/test_sandbox_service_adapter_lifecycle.py
+  s_b46e68f9c35b43::t_4ea8de57f0983e 389-392,687-690
+sdks/sandbox/python/tests/test_sandbox_sync_service_adapter_lifecycle.py
+  s_b46e68f9c35b43::t_1cc1b6bc5eefc4 57-60
+sdks/sandbox/python/tests/test_sse.py
+  s_b46e68f9c35b43::t_a5fccc406d338a 174-175,215-216,218-228
+sdks/sandbox/python/uv.lock
+  s_b46e68f9c35b43::t_8c74c8ea0666f8 10-13,621-624,628,631,643,649,653,657,660
+server/DEVELOPMENT.md
+  s_b46e68f9c35b43::t_baaeb5bccd384c 10,26,90-91,93-94
+server/configuration.md
+  s_b46e68f9c35b43::t_505167d172af8e 29-32,55-56,67-68,83-84,147,165,184,255,269,274-277,432-445,451
+server/docker-compose.example.yaml
+  s_b46e68f9c35b43::t_9cfb826d616850 19-21,24-26,52,70-72
+server/opensandbox_server/api/credential_vault.py
+  s_b46e68f9c35b43::t_a8ef01a8f29d85 17,31,35,53-67,77,86,97,105,114,128,144,154
+server/opensandbox_server/api/lifecycle.py
+  s_b46e68f9c35b43::t_57104592709503 15,51,63-66,68,84-92,114,116-117,122-136,163,166-167,170,338-340,430-431
+server/opensandbox_server/api/network_policy.py
+  s_b46e68f9c35b43::t_12d986b864f81b 38,45,54,80
+server/opensandbox_server/api/pool.py
+  s_b46e68f9c35b43::t_54175bd522b5a9 124-133
+server/opensandbox_server/api/proxy.py
+  s_b46e68f9c35b43::t_b982489cd65a2d 36,54,56-57,333-339,447-479,487,505,551-582,589,648,650-654,658-665,678,751-753,756-757,791-794,798,860
+server/opensandbox_server/api/schema.py
+  s_b46e68f9c35b43::t_e3bbc637c9d45c 85,134,154,172,183,191,267,656,677,708,739,745,749,755,813,816,820,892,899,912,919,928,964,968,976,981,1018,1022,1026,1035,1039,1071,1075,1079,1105,1109,1113,1122,1133,1137,1146,1150,1154,1158,1165,1168,1176,1183,1191,1198,1202,1208-1212,1226-1227,1330,1332,1336,1343,1347,1357,1359,1375,1377,1381,1388,1390,1394,1401,1403,1428,1432,1436,1451,1456,1488,1492,1521,1525,1529,1537,1549-1553,1570,1575,1579-1582,1588,1590,1599,1611-1615,1851,1855,1878,1885,1893,1912,1924,1929,1940,1944,1957,1977,1985,2000,2002-2003,2005,2007-2008
+server/opensandbox_server/api/templates.py
+  s_b46e68f9c35b43::t_6c35a7a13e9b55 23,43,53,57,59-60,71-91,96-97,99-100,122-125,156
+server/opensandbox_server/cli.py
+  s_b46e68f9c35b43::t_077cd8bba0ee5a 21,31,36,39-41,44,48,156,189,191,194-195,248,250-256,277-283,293-298,319-320
+server/opensandbox_server/config.py
+  s_b46e68f9c35b43::t_bc5acd1e12d783 30-31,33,85-89,91-93,194,283,404,487,510,574-578,589,623-631,636,642,723,726-736,751-759,892-899,1366,1918,1924-1941,2086,2193,2195-2272,2278,2282,2296,2310-2311,2314-2331,2334-2336,2338-2343,2345-2346,2349-2350,2353
+server/opensandbox_server/examples/example.config.k8s.toml
+  s_b46e68f9c35b43::t_5b66e84d74d2db 43,49,71-72,93-96,102,123
+server/opensandbox_server/examples/example.config.k8s.zh.toml
+  s_b46e68f9c35b43::t_7c3f5d1ccbf868 42,48,64-66,69-70,75-77,90-92,98,119
+server/opensandbox_server/examples/example.config.toml
+  s_b46e68f9c35b43::t_11fee5e8fbef4b 43,49,104,118
+server/opensandbox_server/examples/example.config.zh.toml
+  s_b46e68f9c35b43::t_07f8b56496673c 41,46-48,98,112
+server/opensandbox_server/extensions/codec.py
+  s_b46e68f9c35b43::t_381a3faeec0856 69-72
+server/opensandbox_server/extensions/validation.py
+  s_b46e68f9c35b43::t_2f40a88a6801e4 18,28-32,44-46,57-61,106,117-131,146-165,180,207-209,211
+server/opensandbox_server/integrations/idle_pause/activity.py
+  s_b46e68f9c35b43::t_53ba3859399f9b 27,78
+server/opensandbox_server/integrations/idle_pause/metrics.py
+  s_b46e68f9c35b43::t_538cc557af303d 34-52,54,57,81,84
+server/opensandbox_server/integrations/idle_pause/probe.py
+  s_b46e68f9c35b43::t_6b1d2c76a4af02 90
+server/opensandbox_server/integrations/idle_pause/redis_client.py
+  s_b46e68f9c35b43::t_d2c1b6c211cdfe 20,35-42,44,67
+server/opensandbox_server/integrations/idle_pause/sweeper.py
+  s_b46e68f9c35b43::t_6f62954e5aa6ac 87,181,208,254-259,305,647-651,715-719,748
+server/opensandbox_server/integrations/otel/metrics.py
+  s_b46e68f9c35b43::t_c165578c2af0e5 97-109,114-116,121,181,195
+server/opensandbox_server/integrations/otel/tracing.py
+  s_b46e68f9c35b43::t_729e65e3c955e1 106-108
+server/opensandbox_server/integrations/renew_intent/consumer.py
+  s_b46e68f9c35b43::t_38cd0dc86dc217 25,30,94-96,116-117,124-127,163-170,172-175,177-181,233,237,304-305
+server/opensandbox_server/integrations/renew_intent/controller.py
+  s_b46e68f9c35b43::t_9d82d924197822 121-124,126,149
+server/opensandbox_server/integrations/renew_intent/redis_client.py
+  s_b46e68f9c35b43::t_3ccb34ceaf7403 20,51-55
+server/opensandbox_server/logging_config.py
+  s_b46e68f9c35b43::t_35d0c9108ac242 86-91,141-143
+server/opensandbox_server/main.py
+  s_b46e68f9c35b43::t_8dcaedb88070ee 15,20,30,63-76,85,98,110-124,150-153,164,178-213,233,235-240,243,252-257,263,265-296,298-299,302,304,307-315,317-319,350,353-357,378-379,382,547,550
+server/opensandbox_server/middleware/auth.py
+  s_b46e68f9c35b43::t_d50f17ac3dab48 23-24,35,37-38,54-56,108,143-153,182-185
+server/opensandbox_server/middleware/date_header.py
+  s_b46e68f9c35b43::t_1e5e43c6bb74ae 17,23,37-61,70-77
+server/opensandbox_server/middleware/http_metrics.py
+  s_b46e68f9c35b43::t_c81b93d288eb3b 28-30,34,37-40,52,57-59
+server/opensandbox_server/middleware/http_tracing.py
+  s_b46e68f9c35b43::t_c8340ff13f8301 171-172,199-200,206,223,229
+server/opensandbox_server/middleware/request_id.py
+  s_b46e68f9c35b43::t_ab3bb5ca2e5566 24,38-49,67
+server/opensandbox_server/repositories/snapshots/sqlite.py
+  s_b46e68f9c35b43::t_c41291a66ce116 21-23,73,97,155,190,225,249,256,339-347,370-378,383-385,402-403,407-411
+server/opensandbox_server/repositories/templates/factory.py
+  s_b46e68f9c35b43::t_1c4faf2b7a1e85 24-29,35,37,39-41,43,45,47-55,75,87
+server/opensandbox_server/repositories/templates/postgresql.py
+  s_b46e68f9c35b43::t_9556caf6e9e7a3 134,137-138
+server/opensandbox_server/repositories/templates/sqlite.py
+  s_b46e68f9c35b43::t_df17fca33cbf82 25-26,55,69,77,102,119,134,153,163,201-209,258,262-269,273-276
+server/opensandbox_server/services/composite_service.py
+  s_b46e68f9c35b43::t_e7221f110825ed 129-131,133,135-137
+server/opensandbox_server/services/diagnostics.py
+  s_b46e68f9c35b43::t_48ceec9b6fb24c 21-22,28,30,32-33
+server/opensandbox_server/services/docker/container_ops.py
+  s_b46e68f9c35b43::t_b5f11e40d8abd1 19,21-22,39-40,53,79-83,85-101,178-181,321-324,335-345,347-352,354-380,391-395,401-402,412-417,424-438,442,582-586,623-628,636,645
+server/opensandbox_server/services/docker/docker_diagnostics.py
+  s_b46e68f9c35b43::t_7a7a18cdf5a7dd 17,38-39,44-45,60-61
+server/opensandbox_server/services/docker/docker_service.py
+  s_b46e68f9c35b43::t_efef46c8a797bc 112-113,153-155,198,206,209-215,217-230,339-341,349,370-372,428-429,510,512-514,517-528,536,554,556,565-566,586,594-597,641,643,667,673-674,689-696,709-723,749-761,764,766,779-786,801-812,819-826,880-882,905-912,1122-1123,1125,1131,1172,1190-1191,1217-1219,1275-1278,1291-1292,1618-1619,1622,1628-1629,1643-1644,1655-1657,1661,1675-1689
+server/opensandbox_server/services/docker/metadata.py
+  s_b46e68f9c35b43::t_8fc678f09d52d5 86,163-176,178-179,182-183,186-187
+server/opensandbox_server/services/docker/networking.py
+  s_b46e68f9c35b43::t_46f17e7c58ab27 22,25,90-97,147-161,317,354,452,466-468,543,697,721,745-747,749-762,764-793,840,849
+server/opensandbox_server/services/docker/ossfs_mixin.py
+  s_b46e68f9c35b43::t_7fb421b9cd1434 19-20,29,41-48,77,85,111,119,136,144,150-192,330-366,371-372,472-479,484-500,520-521,549-554,619-623
+server/opensandbox_server/services/docker/port_allocator.py
+  s_b46e68f9c35b43::t_69e219204b8ac2 80-81,85-86,94,104,106,113-116,126,128-140,167-177
+server/opensandbox_server/services/docker/runtime.py
+  s_b46e68f9c35b43::t_ea9d697db23bfe 22-24,47-64,159
+server/opensandbox_server/services/docker/snapshot_runtime.py
+  s_b46e68f9c35b43::t_59a6ae07653954 27,33-37,161,254,313-325,426,429-440
+server/opensandbox_server/services/docker/volumes.py
+  s_b46e68f9c35b43::t_bdcdfc6699d33a 17,21,57-65,67-77,133-135
+server/opensandbox_server/services/docker/windows_profile.py
+  s_b46e68f9c35b43::t_4081ddd937170c 28,127,129,143-144,209,211,225-226,294
+server/opensandbox_server/services/fast_sandbox/auth.py
+  s_b46e68f9c35b43::t_26926bf0f8000b 35,55-71,82,91-92,96,103,111,129,134-138,154,157-158,162-165,167,195-196,208,213-215,221,243,252-256,260-261,263-265
+server/opensandbox_server/services/fast_sandbox/cr_mapping.py
+  s_b46e68f9c35b43::t_e6d74eba2a95fe 63,73-74,79
+server/opensandbox_server/services/fast_sandbox/fastpath_client.py
+  s_b46e68f9c35b43::t_04d3c62d4d8d3e 444-454,535,543-544
+server/opensandbox_server/services/fast_sandbox/service.py
+  s_b46e68f9c35b43::t_b25baa6d954b3d 27-29,33,35-36,75,157,313-316,341,346,349-351,353-357,360,365,367-376,421,586-592,723-725,729-731,736,738,741-756,795,800-802,826-836,841-860,894-899,904-912,917,934-935,938-940,945-949,962
+server/opensandbox_server/services/fast_sandbox/snapshot_runtime.py
+  s_b46e68f9c35b43::t_08d99a9cc2524c 680,684-686,783-784
+server/opensandbox_server/services/helpers.py
+  s_b46e68f9c35b43::t_e5efcc5bbba2bf 24-29,33-37,40,48,60,259,261-268,368-378,525-648
+server/opensandbox_server/services/k8s/agent_sandbox_provider.py
+  s_b46e68f9c35b43::t_08340de9dfee0d 24,115-116,132,136,139,171,327-336,361-385,394,410,428,445,466,604-605,706-713,903-910,922-939
+server/opensandbox_server/services/k8s/batchsandbox_provider.py
+  s_b46e68f9c35b43::t_fbaa965c2cad7a 24,58,182-183,239,436,520,569,574,641-645,729-738,768,788,838,858,860,867,870,883,886,963,983,989,1095-1108,1293-1294,1360,1365,1372,1375,1382-1388
+server/opensandbox_server/services/k8s/create_helpers.py
+  s_b46e68f9c35b43::t_b8cd89d48da821 42,44,128,130-132
+server/opensandbox_server/services/k8s/error_helpers.py
+  s_b46e68f9c35b43::t_fffbbccb1dda55 45-48
+server/opensandbox_server/services/k8s/informer.py
+  s_b46e68f9c35b43::t_5b36427b3fc7e4 92,116-119,255-257,396-400,418-420
+server/opensandbox_server/services/k8s/k8s_diagnostics.py
+  s_b46e68f9c35b43::t_8fdd34bea0ff1b 47,79-85,94,181-186
+server/opensandbox_server/services/k8s/kubernetes_service.py
+  s_b46e68f9c35b43::t_6e316c522b33fb 72,217,224,275-277,279-315,328,410,412,419,421-423,432-435,439,445,839-843,851-853,1015-1020,1027,1243,1247-1250,1254,1256,1258-1261,1280-1282,1289,1344-1353,1363-1365,1367,1404-1405,1407,1411,1788-1789,1827-1836,1849-1858,1894-1908,2035-2039,2045-2046
+server/opensandbox_server/services/k8s/pool_service.py
+  s_b46e68f9c35b43::t_132c361a2b7ef3 19,47-51,100-103,117,119,140,181,215-222,275
+server/opensandbox_server/services/k8s/provider_common.py
+  s_b46e68f9c35b43::t_a034fad52db98d 17,174
+server/opensandbox_server/services/k8s/snapshot_runtime.py
+  s_b46e68f9c35b43::t_bd65cd2fd490a8 103,193-194,381-382,397-398,422-426,438,454-463
+server/opensandbox_server/services/k8s/template_manager.py
+  s_b46e68f9c35b43::t_1682815f36c659 63-66
+server/opensandbox_server/services/k8s/windows_profile.py
+  s_b46e68f9c35b43::t_438e6f0204d2d7 20,50,53,69
+server/opensandbox_server/services/k8s/workload_mapper.py
+  s_b46e68f9c35b43::t_b62c03c5e4806f 94,171
+server/opensandbox_server/services/k8s/workload_provider.py
+  s_b46e68f9c35b43::t_2e9d553e1e9207 21-22,25,36,40,79-93,101,169-247
+server/opensandbox_server/services/lifecycle_history.py
+  s_b46e68f9c35b43::t_ef85f8ddd22fb9 330,334,380,385-386,397-398,414,425,436
+server/opensandbox_server/services/runtime_resolver.py
+  s_b46e68f9c35b43::t_415896084c3e95 147,191,210-211
+server/opensandbox_server/services/sandbox_service.py
+  s_b46e68f9c35b43::t_1735dfd4cee1e5 33,85,125-134,140-141,143
+server/opensandbox_server/services/snapshot_models.py
+  s_b46e68f9c35b43::t_bab8b098f94c69 25,130-131
+server/opensandbox_server/services/snapshot_repository.py
+  s_b46e68f9c35b43::t_1edcbb5367d61d 66,72,78,84,97,103,109
+server/opensandbox_server/services/snapshot_runtime.py
+  s_b46e68f9c35b43::t_1907c991b6230c 109,116,122,132,144,150,167,180
+server/opensandbox_server/services/snapshot_runtime_factory.py
+  s_b46e68f9c35b43::t_b4970811b0c6e1 247
+server/opensandbox_server/services/snapshot_service.py
+  s_b46e68f9c35b43::t_fb34d584691034 297,302,661,779,796,838,1068,1247,1250,1252,1257,1259,1314,1317-1318
+server/opensandbox_server/services/templates/template_service.py
+  s_b46e68f9c35b43::t_b9a93488042b2b 21,227-228,232-233,236-239,259-263,265-271,308-310,315-317,480-481,500-505,697-714,722,724,733,736-737
+server/opensandbox_server/services/validators.py
+  s_b46e68f9c35b43::t_48ade2434d40ba 677-701,703-707,711-712,714,716-719,721-725
+server/opensandbox_server/tenants/configmap_provider.py
+  s_b46e68f9c35b43::t_181d083ac798bf 136,174-180,270-278,295-297
+server/opensandbox_server/tenants/file_provider.py
+  s_b46e68f9c35b43::t_f341417fa0f994 26,28,51,58-65,67,182-186,192,194-195,201-202,204,206,209-210
+server/opensandbox_server/tenants/http_provider.py
+  s_b46e68f9c35b43::t_1171ceb438121f 49,70-74,80,101-105,111-117,123-137,143-149,162-163,168-174,189,191-198,216,241-243,246,249-251,289-292
+server/opensandbox_server/tenants/provider.py
+  s_b46e68f9c35b43::t_53bc321b093f7e 43-45,47-51
+server/pyproject.toml
+  s_b46e68f9c35b43::t_74192cc912939a 22
+server/tests/k8s/test_kubernetes_service.py
+  s_b46e68f9c35b43::t_e74f6584c2969d 2750-2757,2834-2880,3539-3611
+server/tests/k8s/test_renew_intent_restart.py
+  s_b46e68f9c35b43::t_0ba8158de263a7 58,82,215,325,344
+server/tests/test_docker_endpoint.py
+  s_b46e68f9c35b43::t_15660f94f2e2a9 28,32-39
+server/tests/test_docker_publish_host.py
+  s_b46e68f9c35b43::t_002e1bf70f5135 25-37
+server/tests/test_docker_runtime_bootstrap.py
+  s_b46e68f9c35b43::t_82803a7c93df7f 27,31-38
+server/tests/test_docker_service.py
+  s_b46e68f9c35b43::t_2c2f326734b881 42-43,49,596-599,601-627,629-631,633-639,641-644,647,649-652,2885,3024,3027,3030-3033,3035-3036,3039-3053,3493-3496,3895-3897,3912,3918,3921-3922,3927-3953,3955,3957-3961,3965-3969,3973,3977-3980,4127,4131-4161,4164,4170,4185-4186,4219,4320-4322,5321-5325,5361-5363,5384-5388
+server/tests/test_docker_snapshot_runtime.py
+  s_b46e68f9c35b43::t_27075c596c23c9 36,102,109,119-151,501
+server/tests/test_egress_forward_mode.py
+  s_b46e68f9c35b43::t_9c7ded4af666a1 24,209-210,216-222,224,231-262
+server/tests/test_fsb_fastpath_client.py
+  s_b46e68f9c35b43::t_0b8fe1bdbd96b0 954-1076
+server/tests/test_fsb_service.py
+  s_b46e68f9c35b43::t_b9ae57aff14d29 1773-1802,2313-2316
+server/tests/test_idle_pause_lifecycle_recording.py
+  s_b46e68f9c35b43::t_8765484ece88e4 71-77
+server/tests/test_otel_tracing.py
+  s_b46e68f9c35b43::t_bc03be2a16b67a 289-295
+server/tests/test_routes_create_delete.py
+  s_b46e68f9c35b43::t_05d3e6de4e062f 722-920
+server/tests/test_server_audit_regressions.py
+  s_b46e68f9c35b43::t_8cf086b2a60428 1-1250
+server/tests/test_snapshot_models.py
+  s_b46e68f9c35b43::t_0a22ce74de36b2 15,44
+specs/execd-api.yaml
+  s_b46e68f9c35b43::t_6e3f8e7683e8a0 939-941,965-968,1652-1654,1682-1685,2369-2371,2384-2387,2706-2726
+specs/sandbox-lifecycle.yml
+  s_b46e68f9c35b43::t_4702e20e20f9f0 50,1472,1479,1561,3463,3548
+tests/csharp/OpenSandbox.E2ETests/SandboxE2ETests.cs
+  s_b46e68f9c35b43::t_e2eeba9c307c71 999-1023
+tests/go/filesystem_e2e_test.go
+  s_b46e68f9c35b43::t_24269fcbe1a9f3 287
+tests/java/src/test/java/com/alibaba/opensandbox/e2e/SandboxE2ETest.java
+  s_b46e68f9c35b43::t_8b6709a3fa5b69 27,1527-1554
+tests/javascript/tests/test_sandbox_e2e.test.ts
+  s_b46e68f9c35b43::t_5cabc587e7d7af 25,1026-1053
+tests/python/pyproject.toml
+  s_b46e68f9c35b43::t_01247b40a1027b 32,48
+tests/python/tests/test_fsb_e2e.py
+  s_b46e68f9c35b43::t_7f560619054d62 722-762
+tests/python/tests/test_sandbox_e2e.py
+  s_b46e68f9c35b43::t_680a8041a8dd06 55,1705-1730
+tests/python/tests/test_sandbox_e2e_sync.py
+  s_b46e68f9c35b43::t_75a1a080135706 57,1408-1434
+tests/python/uv.lock
+  s_b46e68f9c35b43::t_7d3d81a39839f3 5-7,12-15,82,207,213,215-275,397-402,406,412,416,420,423,437,450,456,495,515,580-581,1170-1172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "83a13f84669067d46132c39e170a4f3d90b006de",
+  "prompts": {},
+  "sessions": {
+    "s_b46e68f9c35b43": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "cdc45a48-1d4d-46f1-aa8e-45c59b4d4f4b",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
