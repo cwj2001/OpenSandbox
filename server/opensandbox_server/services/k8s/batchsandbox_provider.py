@@ -21,7 +21,7 @@ import json
 import shlex
 from copy import deepcopy
 from datetime import datetime, timezone
-from typing import TYPE_CHECKING, Callable, Dict, Iterator, List, Any, Optional
+from typing import TYPE_CHECKING, Callable, Dict, List, Any, Optional
 
 from fastapi import HTTPException, status
 
@@ -111,6 +111,7 @@ from opensandbox_server.services.k8s.windows_profile import (
 )
 from opensandbox_server.services.k8s.volume_helper import apply_volumes_to_pod_spec
 from opensandbox_server.services.k8s.workload_provider import (
+    CRDWorkloadProvider,
     EgressWorkloadSettings,
     WorkloadProvider,
 )
@@ -177,7 +178,7 @@ def _merge_security_context(
     return merged
 
 
-class BatchSandboxProvider(WorkloadProvider):
+class BatchSandboxProvider(CRDWorkloadProvider):
     def __init__(
         self,
         k8s_client: K8sClient,
@@ -997,44 +998,6 @@ class BatchSandboxProvider(WorkloadProvider):
             callback=callback,
         )
 
-    def _workload_names(self, sandbox_id: str) -> Iterator[str]:
-        yield sandbox_id
-        legacy_name = self.legacy_resource_name(sandbox_id)
-        if legacy_name != sandbox_id:
-            yield legacy_name
-
-    def get_workload(
-        self,
-        sandbox_id: str,
-        namespace: str,
-        *,
-        allow_informer_start: bool = True,
-    ) -> Optional[Dict[str, Any]]:
-        for name in self._workload_names(sandbox_id):
-            workload = self.k8s_client.get_custom_object(
-                group=self.group,
-                version=self.version,
-                namespace=namespace,
-                plural=self.plural,
-                name=name,
-                allow_informer_start=allow_informer_start,
-            )
-            if workload:
-                return workload
-        return None
-
-    def get_workload_with_source(
-        self, sandbox_id: str, namespace: str
-    ) -> tuple[Optional[Dict[str, Any]], bool]:
-        """Return the matching workload and the cache source of that exact read."""
-        for name in self._workload_names(sandbox_id):
-            workload, from_cache = self.k8s_client.get_custom_object_with_source(
-                self.group, self.version, namespace, self.plural, name
-            )
-            if workload:
-                return workload, from_cache
-        return None, False
-    
     @staticmethod
     def _deletion_propagation_policy(batchsandbox: Dict[str, Any]) -> str:
         # Keep executor and main containers alive until the task cleanup finalizer

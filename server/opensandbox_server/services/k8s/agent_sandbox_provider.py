@@ -66,6 +66,7 @@ from opensandbox_server.services.k8s.provider_common import (
 )
 from opensandbox_server.services.k8s.volume_helper import apply_volumes_to_pod_spec
 from opensandbox_server.services.k8s.workload_provider import (
+    CRDWorkloadProvider,
     EgressWorkloadSettings,
     WorkloadProvider,
 )
@@ -109,7 +110,7 @@ def _find_condition(
     return None
 
 
-class AgentSandboxProvider(WorkloadProvider):
+class AgentSandboxProvider(CRDWorkloadProvider):
     """Workload provider for agent-sandbox Sandbox CRDs."""
 
     def __init__(
@@ -448,30 +449,6 @@ class AgentSandboxProvider(WorkloadProvider):
             names=self._resource_name_candidates(sandbox_id),
             callback=callback,
         )
-
-    def get_workload(
-        self,
-        sandbox_id: str,
-        namespace: str,
-        *,
-        allow_informer_start: bool = True,
-    ) -> Optional[Dict[str, Any]]:
-        """Get Sandbox CRD by sandbox ID, trying all candidate resource names."""
-        candidates = self._resource_name_candidates(sandbox_id)
-
-        for name in candidates:
-            workload = self.k8s_client.get_custom_object(
-                group=self.group,
-                version=self.version,
-                namespace=namespace,
-                plural=self.plural,
-                name=name,
-                allow_informer_start=allow_informer_start,
-            )
-            if workload:
-                return workload
-
-        return None
 
     def delete_workload(self, sandbox_id: str, namespace: str) -> None:
         """Delete the Sandbox CRD for the given sandbox ID."""
@@ -873,7 +850,7 @@ class AgentSandboxProvider(WorkloadProvider):
         if ingress_endpoint:
             return ingress_endpoint
 
-        status = workload.get("status", {})
+        status = workload.get("status") or {}
         selector = status.get("selector")
         namespace = workload.get("metadata", {}).get("namespace")
         if selector and namespace:
@@ -890,8 +867,30 @@ class AgentSandboxProvider(WorkloadProvider):
             except Exception as e:
                 logger.warning(f"Failed to resolve pod endpoint: {e}")
 
-        service_fqdn = status.get("serviceFQDN")
-        if service_fqdn:
-            return Endpoint(endpoint=f"{service_fqdn}:{port}")
+        return self._service_endpoint(workload, port)
 
-        return None
+    def get_endpoint_info_after_refresh(
+        self, previous: Dict[str, Any], workload: Dict[str, Any], port: int, sandbox_id: str
+    ) -> Optional[Endpoint]:
+        # Only the built-in resolver is known to have tried this exact Pod LIST.
+        # A custom resolver can reject the endpoint or supply a different address.
+        if (
+            "get_endpoint_info" in vars(self)
+            or type(self).get_endpoint_info is not AgentSandboxProvider.get_endpoint_info
+        ):
+            return self.get_endpoint_info(workload, port, sandbox_id)
+        selector = (previous.get("status") or {}).get("selector")
+        namespace = previous.get("metadata", {}).get("namespace")
+        if (
+            selector
+            and namespace
+            and selector == (workload.get("status") or {}).get("selector")
+            and namespace == workload.get("metadata", {}).get("namespace")
+        ):
+            return self._service_endpoint(workload, port)
+        return self.get_endpoint_info(workload, port, sandbox_id)
+
+    @staticmethod
+    def _service_endpoint(workload: Dict[str, Any], port: int) -> Optional[Endpoint]:
+        fqdn = (workload.get("status") or {}).get("serviceFQDN")
+        return Endpoint(endpoint=f"{fqdn}:{port}") if fqdn else None
