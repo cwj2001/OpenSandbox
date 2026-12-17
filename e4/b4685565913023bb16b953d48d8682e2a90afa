@@ -1,0 +1,21 @@
+oseps/0037-classic-domain-port-egress.md
+  s_bd1695d1bce4ad::t_c5b3ea694c1dcb 127
+  s_bd1695d1bce4ad::t_2eefb1ca8d27bc 26,65,84,87,113-114,133,137,165,175,177
+  s_bd1695d1bce4ad::t_c7993e66b86313 30,63,67,82-83,107,109,138,140,144,148-150,159,166,168,174,176
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e4b4685565913023bb16b953d48d8682e2a90afa",
+  "prompts": {},
+  "sessions": {
+    "s_bd1695d1bce4ad": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "0d272cd8-0ad4-4dd3-a689-58622828ad81",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": null
+    }
+  }
+}
