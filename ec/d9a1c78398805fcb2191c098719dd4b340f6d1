@@ -1,0 +1,151 @@
+kubernetes/internal/controller/batchsandbox_pause_resume.go
+  s_b46e68f9c35b43::t_2cb179972d1d85 19,111-112,121,210-221,268-270,282,322-326,473-486,534-548,568-579,591,593-599,641-645,662,679-723,805
+  s_b46e68f9c35b43::t_8f0b06fb42c801 724-726
+  s_b46e68f9c35b43::t_f35e0a9f3a4b3c 803-804
+kubernetes/config/crd/patches/batchsandbox-dedicated-only-fields.yaml
+  s_c6bee8fbb16471::t_243f9dc46e6113 1-15,17,19-28
+kubernetes/internal/controller/batchsandbox_pod_replacement_test.go
+  s_c6bee8fbb16471::t_d871fc74400ed3 70,72,425,1026-1028
+  s_c6bee8fbb16471::t_5fd6cd71b768c7 1-69,71,73-101,104-128,130-160,162-163,165-167,169-218,224-400,402-412,414-415,419,423,426-457,462-465,467-469,472,477-478,482,497-498,501,507-508,511,513-515,518,521-523,525-529,532-536,538-539,543-551,559,573-618,621-622,626-627,629,631-633,636-638,657,662,670,672,674,676-677,881,886,888,890,896,900,904,906-908,912-918,921-923,928,931,934-946,949-954,959-965,968-1005,1008,1010-1025,1029-1047,1049-1058,1062-1106
+  s_b46e68f9c35b43::t_0521673e2eb4e4 486,630,641,651-653,663,665,667,671,675,678-879,889
+  s_c6bee8fbb16471::t_c2b61bfbbea7a1 102-103
+  s_c6bee8fbb16471::t_38888be4640031 129
+  s_c6bee8fbb16471::t_4e8c67ee2b0283 161
+  s_c6bee8fbb16471::t_9161c8a578ca95 164
+  s_c6bee8fbb16471::t_d504857d5ca043 168
+  s_c6bee8fbb16471::t_2327d75e5d2cc1 219-223
+  s_c6bee8fbb16471::t_123c042d0512d5 401
+  s_c6bee8fbb16471::t_4b1fb73dc48128 413
+  s_c6bee8fbb16471::t_832b982322c924 416-418
+  s_c6bee8fbb16471::t_41980d53c47d95 420-422
+  s_c6bee8fbb16471::t_ae386565949455 424
+  s_c6bee8fbb16471::t_ba41c5c0e8d3b2 458-461
+  s_c6bee8fbb16471::t_cb01155140afc3 466
+  s_c6bee8fbb16471::t_ee3218754014f9 470-471
+  s_c6bee8fbb16471::t_e635dd5596e068 473-476
+  s_c6bee8fbb16471::t_abe80dab1b0ed2 479-481
+  s_c6bee8fbb16471::t_38b5714b4f0061 499-500
+  s_c6bee8fbb16471::t_3cb97c7abd32b8 502-506
+  s_c6bee8fbb16471::t_e7f9d3bea5ea65 509-510
+  s_c6bee8fbb16471::t_ac54997021c0ae 512
+  s_c6bee8fbb16471::t_cfadab84178092 516-517
+  s_c6bee8fbb16471::t_7e11eab955b7b1 519-520
+  s_c6bee8fbb16471::t_19dcdea577073f 524
+  s_c6bee8fbb16471::t_40da73b15c96d9 530-531
+  s_c6bee8fbb16471::t_ca7f8410716310 537
+  s_c6bee8fbb16471::t_3e00f1539a07b2 540-542
+  s_c6bee8fbb16471::t_be8f5c55457a5b 552-554,556-558
+  s_c6bee8fbb16471::t_b620e7bc42819c 560-562,570-572
+  s_c6bee8fbb16471::t_79248435ee7737 619-620
+  s_c6bee8fbb16471::t_8cce05c0c2f744 623-625
+  s_c6bee8fbb16471::t_f8529766295efc 628
+  s_c6bee8fbb16471::t_4fbc34d4c2079b 634-635
+  s_b46e68f9c35b43::t_dc8978f77208d1 642-644,648-650
+  s_c6bee8fbb16471::t_14b3a44e22843c 658-661
+  s_b46e68f9c35b43::t_e684245d8badb8 664
+  s_b46e68f9c35b43::t_573d5184c0e9c8 666
+  s_c6bee8fbb16471::t_72d3b960eac80d 673
+  s_c6bee8fbb16471::t_497fa4140fc40b 882-885
+  s_c6bee8fbb16471::t_78727392850645 887
+  s_c6bee8fbb16471::t_786f3ba8c5728b 891-895
+  s_c6bee8fbb16471::t_4af00ac440b0b8 897-899
+  s_c6bee8fbb16471::t_e17d56a838feb0 901-903
+  s_c6bee8fbb16471::t_7d517d9d73328d 905
+  s_c6bee8fbb16471::t_59a2f5ec5c1891 909-911
+  s_c6bee8fbb16471::t_eee0878489f165 919-920
+  s_c6bee8fbb16471::t_96905f49e22e43 924-927
+  s_c6bee8fbb16471::t_2ec5816cd0f451 929-930
+  s_c6bee8fbb16471::t_12ff96e9e45447 932-933
+  s_c6bee8fbb16471::t_45a91fc60be962 947-948
+  s_c6bee8fbb16471::t_e94db127177624 955-958
+  s_c6bee8fbb16471::t_7f146d712d933a 966-967
+  s_c6bee8fbb16471::t_b58b71c0579f4a 1006-1007
+  s_c6bee8fbb16471::t_42966e7cc361d8 1009
+  s_c6bee8fbb16471::t_b2bfafeed4bc68 1048
+  s_c6bee8fbb16471::t_1f04c9b6f3c1ab 1059-1061
+kubernetes/internal/controller/batchsandbox_status.go
+  s_b46e68f9c35b43::t_134975f8c04401 479,482,507,539-543,552,585,734,895,898
+  s_b46e68f9c35b43::t_2e5e0c259cd4a4 476-478
+  s_b46e68f9c35b43::t_a3f372146da3c7 480-481
+  s_b46e68f9c35b43::t_71cd605320baf5 506
+  s_b46e68f9c35b43::t_f76c483882e0a0 508-510
+  s_b46e68f9c35b43::t_bb3df20f22fa14 549-551
+  s_b46e68f9c35b43::t_5f2a9d77faeb3d 582-584
+  s_b46e68f9c35b43::t_d75f43b2a97397 731-733
+  s_b46e68f9c35b43::t_98f4719b02ea8f 735-737
+  s_b46e68f9c35b43::t_a7652382975ea0 893-894
+  s_b46e68f9c35b43::t_7902515f7eb381 896-897
+kubernetes/internal/controller/batchsandbox_pod_replacement.go
+  s_b46e68f9c35b43::t_347ada9bc667b6 39-47
+  s_c6bee8fbb16471::t_6341419129917c 1-38,48-98,104-125,133-147,149-150,158-166,169-170,172-176,178-183,185-187,189-194,196,199-209,211-218,220,228,230-248
+  s_c6bee8fbb16471::t_200c13030dc681 99-103
+  s_c6bee8fbb16471::t_f9a526fe043d7a 126-128,130-132
+  s_c6bee8fbb16471::t_3efdcff852c8d9 148
+  s_c6bee8fbb16471::t_3a24766961f17c 151-153,155-157
+  s_c6bee8fbb16471::t_64d4ccd86a3f14 167-168
+  s_c6bee8fbb16471::t_57b374c16e81b1 171
+  s_c6bee8fbb16471::t_191ef74c00af69 177
+  s_c6bee8fbb16471::t_99c2793c47fb78 184
+  s_c6bee8fbb16471::t_5f491d4c7c9154 188
+  s_c6bee8fbb16471::t_ac840b3d9e0207 195
+  s_c6bee8fbb16471::t_cc80205d19093e 197-198
+  s_c6bee8fbb16471::t_cdb4dba3fb376d 210
+  s_c6bee8fbb16471::t_1411d9b20a155f 219
+  s_c6bee8fbb16471::t_704d70a4493412 221-223,225-227
+  s_c6bee8fbb16471::t_4575b3decad406 229
+kubernetes/apis/sandbox/v1alpha1/zz_generated.deepcopy.go
+  s_c6bee8fbb16471::t_edd807a7549fe6 164-177,186-188,190
+  s_c6bee8fbb16471::t_7d2ed67c2174ca 163,189
+manifests/charts/base/files/crds.yaml
+  s_c6bee8fbb16471::t_edd807a7549fe6 89-103,130-138,265-286
+kubernetes/config/crd/bases/sandbox.opensandbox.io_batchsandboxes.yaml
+  s_c6bee8fbb16471::t_edd807a7549fe6 90-104,131-139,266-287
+docs/architecture/control-plane/operator.md
+  s_a6904cd2fdb837::t_af7adb2cf8ea9b 33-40
+kubernetes/Makefile
+  s_a6904cd2fdb837::t_4d7d79ac5f581b 45
+kubernetes/apis/sandbox/v1alpha1/batchsandbox_types.go
+  s_a6904cd2fdb837::t_7a28494335cf96 21,86-94,116-120,176-186,230-234
+sdks/sandbox/javascript/src/api/lifecycle.ts
+  s_c6bee8fbb16471::t_07b8c4bd9d1f0e 1502-1505,1947-1951
+sdks/sandbox/python/src/opensandbox/api/lifecycle/models/create_sandbox_request.py
+  s_c6bee8fbb16471::t_e7953f78da4308 205-209
+sdks/sandbox/python/src/opensandbox/api/lifecycle/models/create_sandbox_request_extensions.py
+  s_c6bee8fbb16471::t_adf18bf2d895dc 42-46
+sdks/sandbox/python/src/opensandbox/api/lifecycle/models/sandbox_status.py
+  s_c6bee8fbb16471::t_e1175ec65ea33d 74-77
+specs/sandbox-lifecycle.yml
+  s_a6904cd2fdb837::t_c58e547d08e597 2165-2168,2689-2693
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ecd9a1c78398805fcb2191c098719dd4b340f6d1",
+  "prompts": {},
+  "sessions": {
+    "s_a6904cd2fdb837": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "e6c6aeb6-4625-4c07-9d0c-87ef1c66391a",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_b46e68f9c35b43": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "cdc45a48-1d4d-46f1-aa8e-45c59b4d4f4b",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_c6bee8fbb16471": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "66c45b30-39a6-4d2a-953b-6250bdebf919",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
