@@ -1,0 +1,31 @@
+docs/guides/pause-resume.md
+  s_b46e68f9c35b43::t_aad1592b011918 201
+kubernetes/internal/controller/sandboxsnapshot_controller.go
+  s_b46e68f9c35b43::t_848ad92b7bc755 96-97
+kubernetes/cmd/controller/main.go
+  s_b46e68f9c35b43::t_7b6e045c0ff8ab 22,25,328,577,662-667,672,681
+kubernetes/internal/controller/sandboxsnapshot_controller_test.go
+  s_b46e68f9c35b43::t_12786d52392b35 976-986,1022-1023,1052,1120,1184,1220,1228,1245,1283,1326,1340-1382
+kubernetes/internal/controller/sandboxsnapshot_lifecycle.go
+  s_b46e68f9c35b43::t_560a3886b6bb68 60,112-114,474-481,493,988-990,1001,1003
+manifests/release/test-helm-options.py
+  s_b46e68f9c35b43::t_5b1d1db00ab1ba 376-377
+kubernetes/cmd/controller/main_test.go
+  s_b46e68f9c35b43::t_168f2fe1839498 180,184
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f46fc66277139411d90d77e35b5a0ca486a23d9a",
+  "prompts": {},
+  "sessions": {
+    "s_b46e68f9c35b43": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "cdc45a48-1d4d-46f1-aa8e-45c59b4d4f4b",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
