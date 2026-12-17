@@ -1,0 +1,23 @@
+kubernetes/internal/controller/sandboxsnapshot_lifecycle.go
+  s_b46e68f9c35b43::t_184d7d17b3c0e4 127,1045-1047,1051-1053,1081-1084
+docs/guides/pause-resume.md
+  s_b46e68f9c35b43::t_cbae9dfce3a7c0 191
+kubernetes/internal/controller/sandboxsnapshot_controller_test.go
+  s_b46e68f9c35b43::t_2086f7e27cde1d 1585,1587-1591,1593-1598,1602,1619-1665,1672
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fea313b4799da077e65a6cc5332ec438d85e1cf1",
+  "prompts": {},
+  "sessions": {
+    "s_b46e68f9c35b43": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "cdc45a48-1d4d-46f1-aa8e-45c59b4d4f4b",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}

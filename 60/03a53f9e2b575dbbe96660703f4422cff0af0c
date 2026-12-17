@@ -1,0 +1,91 @@
+components/egress/pkg/nftables/established_drop_test.go
+  s_bd1695d1bce4ad::t_1b893b1f6cd328 842
+  s_bd1695d1bce4ad::t_b9e08b8d4a505f 882
+  s_bd1695d1bce4ad::t_bfb6d6f0bcd66e 881,883-892
+  h_80542e13e8372a 843-880,893
+components/egress/pkg/policy/domain_ports.go
+  s_bd1695d1bce4ad::t_af4284c2f26ba7 20,33-38,40-42,44-45,47-48,50,53,59-68,71,79,84-88,91-92,94-97,99,105,112-155,157,160,162,164,167-170,175-176,185,188-190,192,195-198,200,203-206
+  h_80542e13e8372a 1-19,21-32,39,43,46,49,51-52,54-58,69-70,72-78,80-83,89-90,93,98,100-104,106-111,156,158-159,161,163,165-166,171-174,177-181,191,193-194,199,201-202,208-248
+  s_bd1695d1bce4ad::t_abbaabca5a1cd2 182-184,186-187
+  s_bd1695d1bce4ad::t_8c152868aa0e8e 207
+components/egress/pkg/policy/coverage.go
+  s_bd1695d1bce4ad::t_3bb77f96871af1 42
+  h_80542e13e8372a 23-25,38
+components/egress/pkg/policy/policy_test.go
+  h_80542e13e8372a 147-159,161,163-169,171
+  s_bd1695d1bce4ad::t_41475ca9b33efc 160,162,170,172-175
+components/egress/pkg/policy/policy.go
+  h_80542e13e8372a 19,72-73,85-90,92-105,121,124-132,140,369
+  s_bd1695d1bce4ad::t_fefff7f3c7d0b2 123,138-139,142,155-156,161-163,165,168
+  s_bd1695d1bce4ad::t_27d993425077a4 157
+  s_bd1695d1bce4ad::t_5c9048fa2a581b 151-154
+components/egress/pkg/policy/coverage_test.go
+  h_80542e13e8372a 19,50-53,59,84,88,99
+components/egress/pkg/credentialvault/vault.go
+  h_80542e13e8372a 526,529-532,1277-1281
+  s_bd1695d1bce4ad::t_d086ffbecf72f4 527-528
+components/egress/pkg/policy/domain_ports_test.go
+  s_bd1695d1bce4ad::t_3048fefe51ef75 106-108
+  h_80542e13e8372a 1-35,47-49,73-86,111,121-126,128-130
+  s_bd1695d1bce4ad::t_9b816bc500f9ae 36-46,50-72,87-105,109-110,112-120,127
+components/egress/pkg/nftables/manager.go
+  h_80542e13e8372a 203-212,251-255
+  h_80542e13e8372a 213,256
+components/egress/pkg/fastsandboxnft/fastsandboxnft_test.go
+  s_bd1695d1bce4ad::t_46fb22d5f99b48 1708,1710-1712,1714-1715,1717-1719
+  s_bd1695d1bce4ad::t_ccfa28384315c3 1701,1704-1706
+  h_80542e13e8372a 447-448,487-488,501-502,536-537,1353-1354,1363-1364,1654-1667,1674-1678,1685,1688-1692,1699-1700,1720
+  s_bd1695d1bce4ad::t_bbf6c98c2cd93e 1686-1687,1693-1694,1696-1697,1709,1713,1716
+  s_bd1695d1bce4ad::t_ee3ebd88d6524c 1702-1703,1707
+  s_bd1695d1bce4ad::t_4a0fdfae4666c6 1668-1673,1679-1684,1695,1698
+components/egress/pkg/policy/domain_index.go
+  s_bd1695d1bce4ad::t_ed4140e10228ae 25-29,34,47,49,82,84,92,98,109,120-122,143-147,150,162,180-184,194-198
+  s_bd1695d1bce4ad::t_8811c5e94c710b 45
+  s_bd1695d1bce4ad::t_23d33256296aca 78-81,123
+  h_80542e13e8372a 32-33,35-36,48,50-52,97,99,124-142,148-149,151-161,163-179,185-193,199,201
+  s_8b987055336051::t_09708a3eb6eb96 46
+components/egress/pkg/nftables/dynamic.go
+  h_80542e13e8372a 102
+components/egress/pkg/policy/domain_index_test.go
+  s_bd1695d1bce4ad::t_db80cb79c42ec5 74,79,82-84,89-94,97-100
+  h_80542e13e8372a 1-73,75-78,80-81,85-88,95-96,103-132
+  s_bd1695d1bce4ad::t_4ede16ff1f58c4 101-102
+components/egress/pkg/credentialvault/policy_snapshot_test.go
+  h_80542e13e8372a 25-26,112-132
+components/egress/pkg/fastsandboxnft/fastsandboxnft.go
+  s_bd1695d1bce4ad::t_5bf3b21e056de1 348,358,386,535,552
+  s_bd1695d1bce4ad::t_7d8461611881d1 392
+  s_bd1695d1bce4ad::t_baeaacbe6d3361 343-345,515-517
+  s_bd1695d1bce4ad::t_7fad716aa107ba 354
+  s_bd1695d1bce4ad::t_7a800907569828 353,522-523
+  h_80542e13e8372a 355,389,391,518-521,524-525
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6003a53f9e2b575dbbe96660703f4422cff0af0c",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  },
+  "sessions": {
+    "s_8b987055336051": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "c33aa884-ae56-45e6-b7f6-cefeefe7b836",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_bd1695d1bce4ad": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "0d272cd8-0ad4-4dd3-a689-58622828ad81",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": null
+    }
+  }
+}

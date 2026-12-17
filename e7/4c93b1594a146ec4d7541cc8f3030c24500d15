@@ -1,0 +1,122 @@
+components/egress/pkg/policy/policy.go
+  s_bd1695d1bce4ad::t_aa78a96b143b2f 85-87,93,100-103,113,162,183-184,186-193,218,236-237
+  h_80542e13e8372a 19,72-73,88-91,94-99,119,125-133,141,383
+  s_bd1695d1bce4ad::t_d2832fe04723ae 120-122
+  s_bd1695d1bce4ad::t_fefff7f3c7d0b2 124,139-140,143,156-157,163-164,166,169
+  s_bd1695d1bce4ad::t_5c9048fa2a581b 152-155
+  s_bd1695d1bce4ad::t_27d993425077a4 158
+components/egress/pkg/fastsandboxnft/fastsandboxnft_test.go
+  s_bd1695d1bce4ad::t_ee3ebd88d6524c 1723-1724,1728
+  h_80542e13e8372a 1648-1661,1668,1706,1709-1713,1720-1721,1777
+  s_bd1695d1bce4ad::t_9b2e965caa1396 1741-1742,1756,1759-1760,1774
+  s_bd1695d1bce4ad::t_ccfa28384315c3 1722,1725-1727
+  s_bd1695d1bce4ad::t_6fe59c9b2dc3a0 1669-1705
+  s_bd1695d1bce4ad::t_428c0f9dce6695 1743-1746,1748-1753,1755,1757-1758,1761-1773,1775-1776
+  s_bd1695d1bce4ad::t_bbf6c98c2cd93e 1707-1708,1714-1715,1717-1718,1730,1734,1737
+  s_bd1695d1bce4ad::t_61a61378926ee4 1747,1754
+  s_bd1695d1bce4ad::t_46fb22d5f99b48 1729,1731-1733,1735-1736,1738-1740
+  s_bd1695d1bce4ad::t_4a0fdfae4666c6 1662-1667,1716,1719
+components/egress/pkg/policy/domain_ports_test.go
+  h_80542e13e8372a 1-17,21-38,51,65-66,93-106,131,159-163,165
+  s_bd1695d1bce4ad::t_d89cd3e581a190 45,52-64,85-87
+  s_bd1695d1bce4ad::t_0b01b876f78cc3 20
+  s_bd1695d1bce4ad::t_851d4f82b585a7 18-19,303-333
+  s_bd1695d1bce4ad::t_574adc7e8c929e 294-298
+  s_bd1695d1bce4ad::t_82dc492ed00f6a 168-293,299-302,334-335
+  s_bd1695d1bce4ad::t_7f8de368e6af10 140
+  s_bd1695d1bce4ad::t_3048fefe51ef75 126-128
+  s_bd1695d1bce4ad::t_385f27184f4676 135,141-158,166-167
+  s_bd1695d1bce4ad::t_9b816bc500f9ae 39-44,46-50,67-84,88-92,107-125,129-130,132-134,136-139,164
+components/egress/pkg/credentialvault/vault.go
+  s_bd1695d1bce4ad::t_c545aeeb3ae81a 541-544
+  s_bd1695d1bce4ad::t_04344c5ea6f6c8 529-536,1315,1317
+  h_80542e13e8372a 540,545-548,1310-1311,1313
+  s_bd1695d1bce4ad::t_125763046b7e3c 619,1298-1301,1309,1312
+  s_bd1695d1bce4ad::t_b53add088972cf 560,599-602
+components/egress/pkg/nftables/manager.go
+  h_80542e13e8372a 195-205,243-248
+components/egress/pkg/policy/merge_test.go
+  s_bd1695d1bce4ad::t_8ee628b20f7742 75-86
+components/egress/pkg/nftables/established_drop_test.go
+  s_bd1695d1bce4ad::t_c144d93aa1330f 858,862-868
+  s_bd1695d1bce4ad::t_b9e08b8d4a505f 888
+  h_80542e13e8372a 842-857,859-861,869-886,899
+  s_bd1695d1bce4ad::t_1b893b1f6cd328 841
+  s_bd1695d1bce4ad::t_bfb6d6f0bcd66e 887,889-898
+components/egress/pkg/policy/coverage.go
+  h_80542e13e8372a 153-160
+  s_bd1695d1bce4ad::t_234ded65a7cb66 33,36,39-40,43,89-90,93-94,112-113,116,151-152
+  s_bd1695d1bce4ad::t_421a5f12f6eb3d 161
+  s_bd1695d1bce4ad::t_33c8a4de4e0641 23-32,34-35,37-38,41-42,45-88,91-92,95-111,114-115,117,124,127-128,132-133,136,150
+components/egress/pkg/policy/domain_ports.go
+  s_bd1695d1bce4ad::t_413aa54ebcf032 76,277-281,296,299,310-313
+  s_bd1695d1bce4ad::t_abbaabca5a1cd2 293-295,297
+  s_bd1695d1bce4ad::t_3dfd2cabd45907 154-183,303,321
+  s_bd1695d1bce4ad::t_af4284c2f26ba7 20,33-36,38-39,41-42,44,47,53-57,61-63,66,149-150,185,190-194,197-198,200-203,205,211,218-261,263,266,268,270,273-276,286-287,298,300-301,306-309,314,317-320
+  s_bd1695d1bce4ad::t_4086de99f8d44d 58-60,67-75,77-148
+  h_80542e13e8372a 1-19,21-32,37,40,43,45-46,48-52,64-65,151-153,184,186-189,195-196,199,204,206-210,212-217,262,264-265,267,269,271-272,282-285,288-292,302,304-305,315-316,322-362
+components/egress/pkg/fastsandboxnft/fastsandboxnft.go
+  h_80542e13e8372a 419,697,699,827-830,833-834
+  s_bd1695d1bce4ad::t_8b04053aadd1eb 457,535,539,548,575
+  s_bd1695d1bce4ad::t_2f88fd428cebc7 683-685
+  s_bd1695d1bce4ad::t_7d8461611881d1 700
+  s_bd1695d1bce4ad::t_7fad716aa107ba 418
+  s_bd1695d1bce4ad::t_baeaacbe6d3361 412,824-826
+  s_bd1695d1bce4ad::t_7a800907569828 417,831-832
+  s_bd1695d1bce4ad::t_5bf3b21e056de1 694,844,861
+components/egress/pkg/policy/domain_index_test.go
+  h_80542e13e8372a 1-73,75-78,80-81,85-88,95-96,103-132
+  s_bd1695d1bce4ad::t_db80cb79c42ec5 74,79,82-84,89-94,97-100
+  s_bd1695d1bce4ad::t_4ede16ff1f58c4 101-102
+components/egress/pkg/credentialvault/policy_snapshot_test.go
+  h_80542e13e8372a 25-26,112-125,178-184
+  s_bd1695d1bce4ad::t_d9135a9cee5a7a 126-142
+  s_bd1695d1bce4ad::t_3b9ec2f9746c42 143-177
+components/egress/pkg/credentialvault/policy_snapshot.go
+  s_bd1695d1bce4ad::t_18259ce1a9a501 54-58
+  s_bd1695d1bce4ad::t_be96a5aef10289 63
+components/egress/pkg/policy/domain_index.go
+  s_bd1695d1bce4ad::t_8811c5e94c710b 45
+  s_8b987055336051::t_09708a3eb6eb96 46
+  s_bd1695d1bce4ad::t_23d33256296aca 78-81,123
+  h_80542e13e8372a 32-33,35-36,48,50-52,97,99,124-142,148-149,151-161,163-179,185-193,199,201
+  s_bd1695d1bce4ad::t_ed4140e10228ae 25-29,34,47,49,82,84,92,98,109,120-122,143-147,150,162,180-184,194-198
+components/egress/pkg/policy/coverage_test.go
+  s_bd1695d1bce4ad::t_11d03d407460b2 105-204
+  h_80542e13e8372a 19,50-53,59,84,88,99
+components/egress/pkg/nftables/dynamic.go
+  h_80542e13e8372a 102
+components/egress/pkg/policy/policy_test.go
+  s_bd1695d1bce4ad::t_54fc05c63198a6 176-181
+  h_80542e13e8372a 147-159,161,163-169,171
+  s_bd1695d1bce4ad::t_41475ca9b33efc 160,162,170,172-175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e74c93b1594a146ec4d7541cc8f3030c24500d15",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  },
+  "sessions": {
+    "s_8b987055336051": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "c33aa884-ae56-45e6-b7f6-cefeefe7b836",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_bd1695d1bce4ad": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "0d272cd8-0ad4-4dd3-a689-58622828ad81",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": null
+    }
+  }
+}

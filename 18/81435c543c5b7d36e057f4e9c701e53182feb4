@@ -1,0 +1,105 @@
+manifests/charts/opensandbox/README.md
+  s_19b47b279a2565::t_399357b8570e2c 93
+manifests/charts/controller/templates/deployment.yaml
+  s_b46e68f9c35b43::t_d5e761a1841472 121-123
+kubernetes/internal/controller/sandboxsnapshot_controller_test.go
+  s_b46e68f9c35b43::t_79f41a1a0b9155 1583
+  s_b46e68f9c35b43::t_4d0cb653f4257b 1111-1115
+  s_b46e68f9c35b43::t_25158ceff08dac 1106-1108
+  s_b46e68f9c35b43::t_c285d498b8bac3 1585-1587,1594
+  s_b46e68f9c35b43::t_beaaef77c45eea 1132-1135,1542-1550
+  s_b46e68f9c35b43::t_dda8ead6218149 1105,1492,1591-1593,1702,1851-1936
+  s_b46e68f9c35b43::t_75fc1274d1b0d0 1117-1119,1204-1206
+  s_b46e68f9c35b43::t_e942c5da987281 1938
+  s_b46e68f9c35b43::t_9b2dd5353771f4 1209
+  s_b46e68f9c35b43::t_72adc4c119c079 1109-1110,1116,1136-1137,1139,1142-1143,1148,1150,1153,1155,1157,1159-1160,1163-1164,1175,1184,1187-1191,1193-1197,1199-1200,1207-1208,1468,1487,1551,1584,1595-1701,1703-1850,1937
+  s_b46e68f9c35b43::t_1e8f585581fe30 1104
+  s_b46e68f9c35b43::t_8519daf5d44c72 1120-1122,1129-1131
+  s_b46e68f9c35b43::t_89b5e9d959a227 1138
+  s_b46e68f9c35b43::t_ef7031681b8816 1140-1141
+  s_b46e68f9c35b43::t_fb3c1c7be1dd5a 1144-1147
+  s_b46e68f9c35b43::t_0e998bdf92b8a0 1149
+  s_b46e68f9c35b43::t_bb2c0da082be8a 1151-1152
+  s_b46e68f9c35b43::t_f8bb0e38b36ae9 1154
+  s_b46e68f9c35b43::t_cb81eb2d89511d 1156
+  s_b46e68f9c35b43::t_d39f7b46a6a957 1158
+  s_b46e68f9c35b43::t_42e3b3a7c0dc18 1161-1162
+  s_b46e68f9c35b43::t_89cdf65f48ca5e 1165-1167,1172-1174
+  s_b46e68f9c35b43::t_f9930d663f34c9 1176-1178,1181-1183
+  s_b46e68f9c35b43::t_015d387752a52e 1185-1186
+  s_b46e68f9c35b43::t_27dfe6f009b6b5 1192
+  s_b46e68f9c35b43::t_b26ca7199b6449 1198
+  s_b46e68f9c35b43::t_69f56b8ec251b9 1201-1203
+  s_b46e68f9c35b43::t_bbfcb87d4a291f 1466-1467
+  s_b46e68f9c35b43::t_a83d82ac699892 1484-1486
+  s_b46e68f9c35b43::t_90c3395a2b4c4f 1488-1491
+  s_b46e68f9c35b43::t_08fca88ab7a0d1 1552-1553
+  s_b46e68f9c35b43::t_c6f38d1f18af12 1588-1590
+kubernetes/internal/controller/batchsandbox_controller.go
+  s_634dd0012a9765::t_e3b5296ce72962 761-763,787-801
+docs/guides/pause-resume.md
+  s_b46e68f9c35b43::t_91f002efa2c253 191
+  s_b46e68f9c35b43::t_ee184d16033957 192-193
+manifests/charts/controller/README.md
+  s_19b47b279a2565::t_20936969300eb1 106
+manifests/release/test-helm-options.py
+  s_b46e68f9c35b43::t_b979c3b7cfa242 115-118
+  s_634dd0012a9765::t_32c68c98593ffd 93-114,119-126,317-321,342-346
+kubernetes/internal/controller/sandboxsnapshot_lifecycle.go
+  s_b46e68f9c35b43::t_4d1da680b13f4c 1169-1170
+  s_b46e68f9c35b43::t_49255bc8d7ad2b 1164-1167
+  s_b46e68f9c35b43::t_cef5bc475c1dd2 1154-1157
+  s_b46e68f9c35b43::t_22876e7b92d0db 65
+  s_b46e68f9c35b43::t_f6d7ad363fe4c7 1180-1181
+  s_b46e68f9c35b43::t_c7691972ef466d 66-68,109,111,131,141-142,144-147,1018-1085,1087-1094,1096-1097,1107-1114,1117,1153,1158,1160,1163,1168,1171-1172,1174
+  s_b46e68f9c35b43::t_41b7ef192682c0 1175-1177
+  s_b46e68f9c35b43::t_d4c1172bd2d595 1118-1120
+  s_b46e68f9c35b43::t_367b637c0edd2d 106-108,113-114,116-130,132-133,140,143,150,159-164,166,1086,1095,1098-1106
+  s_b46e68f9c35b43::t_37baa302a1c5a1 1115-1116
+  s_b46e68f9c35b43::t_f2d0975fadf5cd 1159
+  s_b46e68f9c35b43::t_c92776bc542383 1173
+  s_b46e68f9c35b43::t_334a5f8c993bb8 1183
+  s_b46e68f9c35b43::t_a09773f06cce23 1161-1162
+  s_b46e68f9c35b43::t_9ad9c7ef527a93 1150-1152
+  s_3e12d67ec9c1cd::t_f3551fa24b5f76 22,47-48,1137-1142,1144-1145,1147-1149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1881435c543c5b7d36e057f4e9c701e53182feb4",
+  "prompts": {},
+  "sessions": {
+    "s_19b47b279a2565": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "7f8ed70b-00eb-44d7-89e8-378a22688b4e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_3e12d67ec9c1cd": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a23ac1-c34a-774d-811f-b0be88e555aa",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_634dd0012a9765": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "f4a94a0d-10be-4f13-b84f-3e0490deb592",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_b46e68f9c35b43": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "cdc45a48-1d4d-46f1-aa8e-45c59b4d4f4b",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": null
+    }
+  }
+}

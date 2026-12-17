@@ -1,0 +1,34 @@
+components/workspace-publisher/go.mod
+  h_80542e13e8372a 1-10
+components/workspace-publisher/pkg/journal/io_linux.go
+  h_80542e13e8372a 1-129
+  h_80542e13e8372a 130-183
+components/workspace-publisher/pkg/journal/journal.go
+  h_80542e13e8372a 1-587
+  h_80542e13e8372a 588-619
+components/workspace-publisher/pkg/journal/io_other.go
+  h_80542e13e8372a 1-86
+  h_80542e13e8372a 87-150
+components/workspace-publisher/pkg/protocol/protocol_test.go
+  h_80542e13e8372a 1-234
+  h_80542e13e8372a 235-267
+components/workspace-publisher/go.sum
+  h_80542e13e8372a 1-6
+components/workspace-publisher/pkg/protocol/protocol.go
+  h_80542e13e8372a 1-695
+  h_80542e13e8372a 696-770
+components/workspace-publisher/pkg/journal/journal_test.go
+  h_80542e13e8372a 1-294
+  h_80542e13e8372a 295-317
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1879f70a1a02c6fb986704eac256f76b8d3d77c3",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}

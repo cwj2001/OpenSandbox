@@ -1,0 +1,49 @@
+docs/architecture/control-plane/operator.md
+  s_b46e68f9c35b43::t_62690e2864174f 115-116
+docs/guides/pause-resume.md
+  s_b46e68f9c35b43::t_83be945fb14182 178,186-189,199
+kubernetes/cmd/controller/main.go
+  s_b46e68f9c35b43::t_12422d5f870fb0 38,255-257,320-328,572,658-687
+kubernetes/cmd/controller/main_test.go
+  s_b46e68f9c35b43::t_fb30893fd36f0e 168-215
+kubernetes/config/manager/manager.yaml
+  s_b46e68f9c35b43::t_4c72a4221e76ee 72-73
+kubernetes/internal/controller/batchsandbox_pause_resume_test.go
+  s_b46e68f9c35b43::t_9cf1608c0e1503 3907-4042
+kubernetes/internal/controller/sandboxsnapshot_controller.go
+  s_b46e68f9c35b43::t_b44d841c93eabe 95-101
+kubernetes/internal/controller/sandboxsnapshot_controller_test.go
+  s_b46e68f9c35b43::t_ef4b11271f3d84 932-1584
+kubernetes/internal/controller/sandboxsnapshot_lifecycle.go
+  s_b46e68f9c35b43::t_18836ef19d0c02 44-45,110-131,982-1051
+manifests/charts/controller/README.md
+  s_b46e68f9c35b43::t_5c76b5c3df4318 103,106,205
+manifests/charts/controller/README.md.gotmpl
+  s_b46e68f9c35b43::t_51af023d723e72 139
+manifests/charts/controller/templates/deployment.yaml
+  s_b46e68f9c35b43::t_2e8bbff16eb6a9 108-126
+manifests/charts/controller/values.yaml
+  s_b46e68f9c35b43::t_509fbcce3f528c 110-111
+manifests/charts/opensandbox/README.md
+  s_b46e68f9c35b43::t_72a7627320cc66 91,93,117
+manifests/charts/opensandbox/README.md.gotmpl
+  s_b46e68f9c35b43::t_40d7857eb781d0 94
+manifests/charts/opensandbox/values.yaml
+  s_b46e68f9c35b43::t_e22582037dea61 34-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "31e51f18cc9b07faeaa4bdfe6bda8354be0508f5",
+  "prompts": {},
+  "sessions": {
+    "s_b46e68f9c35b43": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "cdc45a48-1d4d-46f1-aa8e-45c59b4d4f4b",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}

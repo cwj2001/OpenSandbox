@@ -1,0 +1,21 @@
+server/opensandbox_server/services/k8s/kubernetes_service.py
+  s_cdc3ba31531a44::t_452371c75e4963 68,73,1917-1932
+server/tests/k8s/test_kubernetes_service.py
+  s_cdc3ba31531a44::t_f82d1ae1634b48 35,47,4063-4163
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "01b194d5d5f07c19dab323621d9641517bf769c8",
+  "prompts": {},
+  "sessions": {
+    "s_cdc3ba31531a44": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a278fa-240e-714e-94a8-6641bcb019a8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cwj2001 <74065082+cwj2001@users.noreply.github.com>"
+    }
+  }
+}

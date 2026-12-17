@@ -1,0 +1,16 @@
+server/opensandbox_server/services/k8s/kubernetes_service.py
+  h_ccf8ab871ccace 68,73,1917-1932
+server/tests/k8s/test_kubernetes_service.py
+  h_ccf8ab871ccace 35,47,4063-4163
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8ffeaeef7b2b7b1a5b60d950aa977bf71ef6736f",
+  "prompts": {},
+  "humans": {
+    "h_ccf8ab871ccace": {
+      "author": "cwj2001 <74065082+cwj2001@users.noreply.github.com>"
+    }
+  }
+}

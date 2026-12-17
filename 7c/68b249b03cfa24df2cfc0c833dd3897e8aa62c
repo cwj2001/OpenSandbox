@@ -1,0 +1,17 @@
+components/workspace-publisher/pkg/slot/worker_linux.go
+  h_80542e13e8372a 1-704
+  h_80542e13e8372a 705-1311
+components/workspace-publisher/pkg/slot/worker_linux_test.go
+  h_80542e13e8372a 1-280
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7c68b249b03cfa24df2cfc0c833dd3897e8aa62c",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}

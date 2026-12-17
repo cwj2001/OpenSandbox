@@ -1,0 +1,39 @@
+components/execd/pkg/workspace/init_linux.go
+  s_2784d2538bb4da::t_86d303d36024e7 1-1352
+components/execd/pkg/workspace/init_other.go
+  s_8b987055336051::t_3a7bdf80b727bb 1-25
+components/execd/pkg/workspace/workspace_linux_test.go
+  s_ad9196a56e9693::t_c2dd2ecaeed50b 1-554
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "66fd397f37f8e4f73b14ad6e8965b20fbab53c5f",
+  "prompts": {},
+  "sessions": {
+    "s_2784d2538bb4da": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "98403509-46ed-4896-83cc-ace59381cedc",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_8b987055336051": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "c33aa884-ae56-45e6-b7f6-cefeefe7b836",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_ad9196a56e9693": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "ca7b7fdd-d1fb-45c3-9970-f68cd725141a",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}

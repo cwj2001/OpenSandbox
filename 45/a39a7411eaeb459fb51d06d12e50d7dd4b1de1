@@ -1,0 +1,32 @@
+components/execd/Dockerfile
+  h_80542e13e8372a 171-172
+components/execd/main.go
+  h_80542e13e8372a 43,82-87
+components/execd/pkg/workspace/init_linux.go
+  h_80542e13e8372a 1-683
+components/execd/pkg/workspace/init_other.go
+  h_80542e13e8372a 1-26
+components/execd/pkg/workspace/mount_linux.go
+  h_80542e13e8372a 1-621
+components/execd/pkg/workspace/protocol.go
+  h_80542e13e8372a 1-164
+components/execd/pkg/workspace/workspace_linux_test.go
+  h_80542e13e8372a 1-370
+oseps/0007-fast-sandbox-runtime-support.md
+  h_80542e13e8372a 37,83-84,482-493
+server/opensandbox_server/services/templates/template_service.py
+  h_80542e13e8372a 57-64,335-351,362,494-506
+server/tests/test_templates.py
+  h_80542e13e8372a 288-351
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "45a39a7411eaeb459fb51d06d12e50d7dd4b1de1",
+  "prompts": {},
+  "humans": {
+    "h_80542e13e8372a": {
+      "author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
