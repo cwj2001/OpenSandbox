@@ -1,0 +1,19 @@
+kubernetes/internal/controller/sandboxsnapshot_controller_test.go
+  s_b46e68f9c35b43::t_749be6e9a511c4 1128,1143,1145-1146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5c97bac3e949a501e6ec6d67ac2592e5f7c9b62d",
+  "prompts": {},
+  "sessions": {
+    "s_b46e68f9c35b43": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "cdc45a48-1d4d-46f1-aa8e-45c59b4d4f4b",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
