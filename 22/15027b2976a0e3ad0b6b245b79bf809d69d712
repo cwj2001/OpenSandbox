@@ -1,0 +1,19 @@
+docs/architecture/control-plane/operator.md
+  s_b46e68f9c35b43::t_38401d536b23fa 55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2215027b2976a0e3ad0b6b245b79bf809d69d712",
+  "prompts": {},
+  "sessions": {
+    "s_b46e68f9c35b43": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "cdc45a48-1d4d-46f1-aa8e-45c59b4d4f4b",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
