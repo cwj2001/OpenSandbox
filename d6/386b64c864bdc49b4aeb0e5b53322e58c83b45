@@ -1,0 +1,53 @@
+server/opensandbox_server/services/k8s/agent_sandbox_provider.py
+  s_7e10092a5da4d2::t_e3f2c45076ed64 66-67,498,500-512,514-515,926
+server/opensandbox_server/services/k8s/batchsandbox_provider.py
+  s_7e10092a5da4d2::t_715517ca6f7411 24,102-103,1037-1042,1051,1056,1058-1068,1072-1073
+server/opensandbox_server/services/k8s/client.py
+  s_594191461a4b48::t_f010cddc0c7570 256-273,283,297,300
+server/opensandbox_server/services/k8s/kubernetes_service.py
+  s_a89da1666f69a0::t_7dbf1b8a4cd8b5 113-114,2131-2135,2137,2139,2142-2149
+server/opensandbox_server/services/k8s/provider_common.py
+  s_594191461a4b48::t_20df11bf7c48df 17,44-46,67-102
+server/opensandbox_server/services/k8s/workload_access.py
+  s_594191461a4b48::t_3615ee5493860a 55-56,59-78,81
+server/opensandbox_server/services/k8s/workload_provider.py
+  s_7e10092a5da4d2::t_86e52ca7732c82 86-94,150-165
+server/tests/k8s/fixtures/k8s_fixtures.py
+  s_a89da1666f69a0::t_f95c3b3e2b5593 16,25-32,46,211,215-217
+server/tests/k8s/test_batchsandbox_pause_runtime.py
+  s_594191461a4b48::t_e2a6dc2aa6a8c9 36,51
+server/tests/k8s/test_kubernetes_service.py
+  s_7e10092a5da4d2::t_063c304904a70f 23-26,29,32,40,53,69,4078-4089,4091-4092,4095,4109,4126,4144,4159,4224,4237,4574-5237,5385
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d6386b64c864bdc49b4aeb0e5b53322e58c83b45",
+  "prompts": {},
+  "sessions": {
+    "s_594191461a4b48": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "50298252-4ac9-4136-bb93-405a98bea2cf",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_7e10092a5da4d2": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "7d3e48a4-c386-4fee-a127-f570bae25dde",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_a89da1666f69a0": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "7566dab8-899d-418d-acc2-15249d3817a7",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
