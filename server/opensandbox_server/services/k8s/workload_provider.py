@@ -83,6 +83,15 @@ class WorkloadProvider(ABC):
     plural: str
     expiration_field: Optional[str] = None
 
+    def __init_subclass__(cls, **kwargs: Any) -> None:
+        super().__init_subclass__(**kwargs)
+        # An inherited source-aware read would bypass custom filtering or name mapping.
+        if (
+            "get_workload" in cls.__dict__
+            and "get_workload_with_source" not in cls.__dict__
+        ):
+            cls.get_workload_with_source = WorkloadProvider.get_workload_with_source
+
     def __init__(
         self,
         k8s_client: Optional["K8sClient"] = None,
@@ -138,7 +147,22 @@ class WorkloadProvider(ABC):
     ) -> Optional[Any]:
         """Get workload by sandbox ID; returns None when not found."""
         pass
-    
+
+    def get_workload_with_source(
+        self, sandbox_id: str, namespace: str, *, allow_informer_start: bool = True
+    ) -> tuple[Any, bool]:
+        """Return (workload, from_cache). Custom reads are authoritative by default.
+
+        Providers reporting a cache hit must support ``get_live_workload_by_name``
+        for the returned CRD's exact metadata.name.
+        """
+        # Older providers only accept sandbox_id and namespace.
+        if allow_informer_start:
+            return self.get_workload(sandbox_id=sandbox_id, namespace=namespace), False
+        return self.get_workload(
+            sandbox_id=sandbox_id, namespace=namespace, allow_informer_start=False
+        ), False
+
     @abstractmethod
     def delete_workload(self, sandbox_id: str, namespace: str) -> Optional[Any]:
         """Delete a workload resource, raising ApiException on failure.
