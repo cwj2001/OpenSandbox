@@ -245,13 +245,14 @@ func (r *Runtime) Start(parent context.Context, run Runner, bind Binder, onPacke
 		}, func(err error) {
 			healthMu.Lock()
 			report := ready && ctx.Err() == nil
+			transient := !ready && ctx.Err() == nil && isTransientReceiveError(err)
 			if report {
 				telemetry.SetDropSampler(false, "receive")
-			} else if !ready && startupErr == nil {
+			} else if !ready && !transient && startupErr == nil {
 				startupErr = err
 			}
 			healthMu.Unlock()
-			if report {
+			if report || transient {
 				log.Warnf("drop telemetry receiver: %v", err)
 			}
 		})

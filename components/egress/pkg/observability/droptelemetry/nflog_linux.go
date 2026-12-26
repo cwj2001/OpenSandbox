@@ -30,6 +30,10 @@ import (
 	"github.com/florianl/go-nflog/v2"
 )
 
+func isTransientReceiveError(err error) bool {
+	return errors.Is(err, syscall.ENOBUFS)
+}
+
 func Bind(ctx context.Context, c Config, onPacket func(Packet), onError func(error)) (func(), error) {
 	nf, err := nflog.Open(&nflog.Config{Group: c.Group, Copymode: nflog.CopyPacket, Bufsize: 128, QThresh: 1, Timeout: 10})
 	if err != nil {
