@@ -1,0 +1,57 @@
+.github/workflows/egress-test.yml
+  s_431c4ccddc8b86::t_cd4bcc1e7c8412 143
+components/egress/internal/shared/drop_telemetry_test.go
+  s_42cbc1d7a19531::t_cbf7829d492e9a 24,117,119-125,127-133,135-136,138-142,156,160-167,182
+components/egress/pkg/firewall/fastsandboxnft/fastsandboxnft.go
+  s_42cbc1d7a19531::t_c9867e33fd05d9 276-277,286
+components/egress/pkg/observability/droptelemetry/kernel_linux_test.go
+  s_8c3fbb27614ae5::t_85773f90091d35 71,74,76-79,81,97-99,102,104-112,127,194-200,220
+components/egress/pkg/observability/droptelemetry/nflog_linux.go
+  s_8c3fbb27614ae5::t_50a61c8629e9a5 61,66-67
+components/egress/pkg/observability/droptelemetry/rules.go
+  s_8c3fbb27614ae5::t_99cd1b940b556f 48-56,61-65,79-84,88,97-106
+components/egress/pkg/observability/droptelemetry/runtime.go
+  s_8c3fbb27614ae5::t_ee7ec764692a9e 40-46,52,113-117,120-128,131,140,149-159,162-163,176,179-180,185,192-211,215-224,226-229,231-238,240-242,246-256,261,263-275,279,286-301,304-324,326
+components/egress/pkg/observability/droptelemetry/runtime_test.go
+  s_8c3fbb27614ae5::t_400f91e6aa308c 26,103-147,149-173,176-177,179-180,182-206,208-211,214-282,286,312,317-319,433-445,449-543,555,557,559,561,564-565,612-632,634-636,638-643,645-649,654-656,896-899
+components/egress/pkg/observability/droptelemetry/sidecar_kernel_linux_test.go
+  s_8c3fbb27614ae5::t_1519b275c7b132 101
+components/egress/scripts/test_ci_privileged_go_test.py
+  s_8c3fbb27614ae5::t_50a4ee97132daf 56
+docs/architecture/network/egress-drop-telemetry.md
+  s_42cbc1d7a19531::t_6970423028abe0 15,19,21-23
+docs/guides/egress-drop-telemetry.md
+  s_8c3fbb27614ae5::t_fe9f21a69b387e 16-17,20-21,40,51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2f10ce3cdd8ef49e950f8a1a2513a2d80fbafa88",
+  "prompts": {},
+  "sessions": {
+    "s_42cbc1d7a19531": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "868ae7e6-aa05-480e-a92e-bd41359a4aa9",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_431c4ccddc8b86": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "00f3f1ca-7244-4948-ab8a-8b29eb02b1c6",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    },
+    "s_8c3fbb27614ae5": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "2f13cc02-4880-4bb6-b446-cbb0f3c5af3f",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "cwj2001 <2965241316@qq.com>"
+    }
+  }
+}
